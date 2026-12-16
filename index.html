@@ -3416,7 +3416,7 @@ function oneZoneHTML(z){
 /* ================= 🎬 첫 장면: 판 전체를 훑어 본 뒤 1대로 =================
    우리 집 말이 출발에서 1858년까지 길을 따라 달리고 화면이 따라간다 → 판 전체를 한눈에 → 서서히 사라졌다가 1대가 나타난다. 누르면 건너뛴다. */
 async function tour(){
-  if(SKIP || !G) return; const me = G.players.find(P => mine(P)) || G.players[0];
+  if(!G) return; /* 설명 건너뛰기를 눌러도 첫 장면은 나온다 (연출 안에 건너뛰기 단추가 따로 있다) */ const me = G.players.find(P => mine(P)) || G.players[0];
   const ov = document.createElement('div'); ov.id = 'tour'; const W = Math.round(Math.max(1500, innerWidth * (innerWidth < 700 ? 3.4 : 1.75)));
   let h = ''; for(let z = 0; z < 4; z++){ const a = ZSTART[z], n = ZEND[z] - a + 1, C = Math.ceil((n + 1) / 2), cells = []; for(let i = 0; i < 2 * C; i++) cells.push(i < n ? tileHTML(a + i).replace(/ id="sp(\d+)"/, ' data-i="$1"') : i === n ? '<div class="tile ghost"><span>' + (z < 3 ? '▼' : '🏁') + '</span></div>' : '<div class="tile ghost blank"></div>');
     h += '<div class="zRow z' + z + '" data-z="' + z + '"><div class="zLab"><b>' + (z + 1) + '대</b><span>' + esc(ZONES[z].king) + '</span><small>' + esc(ZONES[z].era) + '</small></div><div class="zBody"><div class="zTiles" style="--cols:' + C + '">' + cells.slice(0, C).join('') + '</div><div class="zIn" style="--cols:' + C + '"><i></i></div><div class="zTiles" style="--cols:' + C + '">' + cells.slice(C).reverse().join('') + '</div></div></div>'; }
@@ -3435,6 +3435,7 @@ async function tour(){
       const k = 1 - Math.pow(.0035, dt / 1000), ox = cx, oy = cy; cx += (x - cx) * k; cy += (y - cy) * k; clampCam(); cam(cx, cy, 1); tok.style.transform = 'translate(' + x + 'px,' + (y - Math.abs(Math.sin(u * Math.PI)) * 16) + 'px)';
       if(i !== li){ li = i; const e = world.querySelector('[data-i="' + i + '"]'); if(e){ e.classList.add('tourOn'); setTimeout(() => e.classList.remove('tourOn'), 520); } if(i % 2) tone([392 * Math.pow(1.0595, [0, 2, 4, 7, 9][i % 5] + zi * 2)], .16, 'triangle', .05); }
       const z = ZONE_OF(Math.max(1, i + 1)); if(z !== zi){ zi = z; say('<b>' + (z + 1) + '대</b> ' + esc(ZONES[z].king) + ' · ' + esc(ZONES[z].era) + '<small>' + esc(ZONES[z].n) + '</small>'); sPage(); } } }
+  else { tok.style.display = 'none'; await until(1200); for(let z = 0; z < 4 && !stop; z++){ const e = world.querySelector('.zRow[data-z="' + z + '"]'), s = Math.min(1, (vw - 24) / W); cam(W / 2, e.offsetTop + e.offsetHeight / 2, s); say('<b>' + (z + 1) + '대</b> ' + esc(ZONES[z].king) + ' · ' + esc(ZONES[z].era) + '<small>' + esc(ZONES[z].n) + '</small>'); sPage(); await until(2000); } }
   if(!stop){ say('4대를 걸어 <b>1858년</b>까지! 우리 집은 어디까지 오를까?'); world.style.transition = 'transform 1.3s cubic-bezier(.5,0,.2,1)'; cam(W / 2, H / 2 + 44 / fit, fit); sRoll(1, .08); await until(still ? 2600 : 2700); }
   ov.classList.add('out'); await at(720); /* 화면이 한지색으로 덮인 뒤 1대가 서서히 나타난다 */
   const bb = $('#boardBox'); bb.classList.add('reveal'); ov.classList.add('gone'); sGong(); await at(950); ov.remove(); await at(900); bb.classList.remove('reveal');
