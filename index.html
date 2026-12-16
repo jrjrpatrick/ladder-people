@@ -3311,7 +3311,7 @@ function moneyHelpHTML(me){
 function helpHTML(tab){
   const me = viewer(); const tabs = [['ladder', '🪜 내 신분 상승'], ['money', '💰 돈 버는 법'], ['how', '게임 방법'], ['icons', '칸 아이콘'], ['screen', '화면 읽기'], ['tip', '목표 달성 팁'], ['score', '점수와 상'], ['words', '낱말 풀이']];
   let body = '';
-  if(tab === 'how') body = '<ol class="hl"><li>🎲 <b>주사위</b>를 던진 만큼 말이 움직인다.</li><li>⏱ <b>제한 시간</b>: 1대는 한 차례에 <b>60초</b>, 2대는 <b>40초</b>, 3~4대는 <b>30초</b>. 시간이 지나면 주사위가 저절로 던져지고, 고를 것은 <b>무조건 첫 번째</b>가 골라진다.</li><li><b>지나쳐도 적용</b>: ⛔ 역사 칸, 🏮 장날, 🌾 추수 마당, 💰 녹봉 지급, 👶 자식 칸, 🏛 과거 시험장은 <b>멈추지 않고 지나가기만 해도</b> 일이 생긴다. (과거 시험장은 볼 수 있는 시험이 있을 때만 창이 뜬다)</li><li><b>멈춰야 적용</b>: 🏫 서당, 📜 족보 장수, 🏡 집 짓기, ☁ 운, 🏢 아전은 딱 멈춰야 카드가 나온다.</li><li><b>멈춤 칸</b>: 💍 혼인, 🕯 대 잇기, 🏁 도착은 주사위 수가 남아도 반드시 멈춘다.</li><li>한 대(구역)는 한 가장의 일생: 생업으로 돈을 벌고 → 혼인 → 자식 → 대 잇기(유언·결산·호적 심사) → 다음 대.</li><li><b>🏡 재산 정리</b>: 대 잇기 때 세금을 낸 뒤 대마다 한 번, 집을 고치거나 땅을 사고, 집·땅을 팔 수 있다. 세금을 못 내면 땅 → 집 순서로 헐값에 강제 처분되고, 그래도 모자라면 옥에 갇힌다.</li><li>💸 <b>빚</b>: 돈이 0냥 아래로 내려가면 빚이다. 빚이 있으면 돈 드는 일을 고를 수 없고, 대 잇기 때 <b>빚부터 갚는다</b>(곡식 → 땅 → 집 순서로 팔기). 그래도 못 갚으면 인정 −5.</li><li><b>세금은 대마다 결산</b>: 🧵 군포(상민, 1대 4냥 → 1750년 균역법 뒤 2냥) · ⛓ 신공(노비, 사노비 6냥·공노비 5냥) · 🌾 전세(영정법, 땅 4마지기마다 1석) · 🍚 대동미(대동법, 땅 2마지기마다 1석) · 🌾 <b>결작</b>(2대부터, 땅이 있으면 신분에 상관없이 땅 8마지기까지 1냥). 땅에 매긴 세금은 <b>게임용으로 실제보다 크게 잡은 값</b>이다. 서얼·기술직 중인·유학·양반·권세가는 군포가 없다. 19세기 ⛔ 삼정의 문란은 양반·권세가는 피하고 노비까지 피해를 본다.</li><li>1858년에 모두 도착하면 <b>호적 발표식</b> → 마지막에 <b>게임 소감</b>(새롭게 배운 점, 깨닫거나 느낀 점)을 <b>30자 이상</b> 쓴다.</li><li>판의 칸을 누르면 그 칸에서 무슨 일이 생기는지 미리 볼 수 있다.</li><li>🗺 판 위의 <b>작은 지도</b>에는 네 집의 자리가 보인다. <b>[전체 대 보기] · [지금 대 크게]</b> 단추로 화면을 바꾼다.</li><li>고를 것이 없는 창은 <b>저절로 닫힌다</b>. 더 읽고 싶으면 <b>[📌 더 읽기]</b>를 누른다.</li></ol>';
+  if(tab === 'how') body = '<ol class="hl"><li>🎲 <b>주사위</b>를 던진 만큼 말이 움직인다.</li><li>⏱ <b>제한 시간</b>: 주사위는 1대 <b>60초</b>, 2대 <b>40초</b>, 3~4대 <b>30초</b> 안에 던진다. <b>고르는 창은 창마다 60초</b>씩 새로 준다. 시간이 지나면 주사위는 저절로 던져지고, 고를 것은 <b>무조건 첫 번째</b>가 골라진다.</li><li><b>지나쳐도 적용</b>: ⛔ 역사 칸, 🏮 장날, 🌾 추수 마당, 💰 녹봉 지급, 👶 자식 칸, 🏛 과거 시험장은 <b>멈추지 않고 지나가기만 해도</b> 일이 생긴다. (과거 시험장은 볼 수 있는 시험이 있을 때만 창이 뜬다)</li><li><b>멈춰야 적용</b>: 🏫 서당, 📜 족보 장수, 🏡 집 짓기, ☁ 운, 🏢 아전은 딱 멈춰야 카드가 나온다.</li><li><b>멈춤 칸</b>: 💍 혼인, 🕯 대 잇기, 🏁 도착은 주사위 수가 남아도 반드시 멈춘다.</li><li>한 대(구역)는 한 가장의 일생: 생업으로 돈을 벌고 → 혼인 → 자식 → 대 잇기(유언·결산·호적 심사) → 다음 대.</li><li><b>🏡 재산 정리</b>: 대 잇기 때 세금을 낸 뒤 대마다 한 번, 집을 고치거나 땅을 사고, 집·땅을 팔 수 있다. 세금을 못 내면 땅 → 집 순서로 헐값에 강제 처분되고, 그래도 모자라면 옥에 갇힌다.</li><li>💸 <b>빚</b>: 돈이 0냥 아래로 내려가면 빚이다. 빚이 있으면 돈 드는 일을 고를 수 없고, 대 잇기 때 <b>빚부터 갚는다</b>(곡식 → 땅 → 집 순서로 팔기). 그래도 못 갚으면 인정 −5.</li><li><b>세금은 대마다 결산</b>: 🧵 군포(상민, 1대 4냥 → 1750년 균역법 뒤 2냥) · ⛓ 신공(노비, 사노비 6냥·공노비 5냥) · 🌾 전세(영정법, 땅 4마지기마다 1석) · 🍚 대동미(대동법, 땅 2마지기마다 1석) · 🌾 <b>결작</b>(2대부터, 땅이 있으면 신분에 상관없이 땅 8마지기까지 1냥). 땅에 매긴 세금은 <b>게임용으로 실제보다 크게 잡은 값</b>이다. 서얼·기술직 중인·유학·양반·권세가는 군포가 없다. 19세기 ⛔ 삼정의 문란은 양반·권세가는 피하고 노비까지 피해를 본다.</li><li>1858년에 모두 도착하면 <b>호적 발표식</b> → 마지막에 <b>게임 소감</b>(새롭게 배운 점, 깨닫거나 느낀 점)을 <b>30자 이상</b> 쓴다.</li><li>판의 칸을 누르면 그 칸에서 무슨 일이 생기는지 미리 볼 수 있다.</li><li>🗺 판 위의 <b>작은 지도</b>에는 네 집의 자리가 보인다. <b>[전체 대 보기] · [지금 대 크게]</b> 단추로 화면을 바꾼다.</li><li>고를 것이 없는 창은 글 길이에 따라 <b>7~10초</b> 뒤 <b>저절로 닫힌다</b>. <b>[계속]</b>을 누르면 바로 넘어가고, 더 읽고 싶으면 <b>[📌 더 읽기]</b>를 누른다.</li></ol>';
   if(tab === 'icons') body = '<div class="icG">' + [['🏮', '장날', '지나쳐도 생업 수입'], ['🌾', '추수 마당', '지나쳐도 수확·생업 수입'], ['💰', '녹봉 지급', '지나쳐도 녹봉(권세가·양반·기술직 중인)'], ['⛔', '역사 칸', '지나쳐도 사건 카드'], ['👶', '자식', '지나쳐도 아이가 태어남(혼인했다면)'], ['💍', '혼인', '멈춤 칸, 혼처 고르기'], ['🕯', '대 잇기', '멈춤 칸, 결산·자식 고르기·호적 심사'], ['🔀', '갈림길', '지나갈 때 길 고르기'], ['🎲', '역전의 장터', '크게 벌거나 크게 잃는 길'], ['🏫', '서당', '자식 공부, 글 배우기, 상소'], ['🏛', '과거 시험장', '지나쳐도 잡과·무과·문과 (볼 수 있을 때만)'], ['📜', '족보 장수', '족보 사기(유학)'], ['🏡', '집 짓기', '집 고치기, 땅 사기'], ['☁', '운', '불운·행운 + 재주 기회'], ['🏢', '아전의 방', '호적 위조, 납속'], ['🎫', '공명첩·납속', '신분 사기, 집·땅 팔기'], ['📣', '소문', '실제 인물 이야기'], ['🛑', '멈춤 표지판', '반드시 멈추는 칸']].map(([a, b, c]) => '<div><span>' + a + '</span><b>' + b + '</b><small>' + c + '</small></div>').join('') + '</div>';
   if(tab === 'screen') body = '<ul class="hl"><li>🪙 돈 = <b>상평통보</b>(동전, 냥) · 🍚 곡식(석). <b>1석 = 4냥</b>으로 바꿔 셈한다. (18세기 시세: 쌀 1석 = 동전 4냥 = 은화 1냥 = 면포 2필. 쌀 1석은 어른 한 명이 1년 동안 먹는 양이다.) · 🌾 내 땅(마지기) · 🏡 집 · 신분 칸. 땅 수확과 농사 일은 <b>곡식</b>으로 들어온다. 공명첩은 돈, 납속은 곡식, 족보·호적 위조는 돈이나 곡식으로 낸다.</li><li>📖 글 · 💪 힘 · 🧮 셈: 재주. 생업 조건, 과거, 재주 기회 이벤트에 쓰인다.</li><li><b>인정 막대</b>: 이웃 양반들이 우리 집을 양반처럼 대해 주는 정도(0~100). <b>노비는 인정을 쌓을 수 없고, 상민부터 쌓는다.</b> 인정이 꼭 필요한 신분은 기술직 중인·서얼·유학·양반·권세가다. 눈금 <b>30 체면선</b>(유학인데 이보다 낮으면 호적 심사에서 상민으로 내려 적힐 수 있다) · <b>55 양반 인정선</b>(유학이 이 선을 넘는 순간 <b>바로 양반</b>이 된다) · <b>75 명문가선</b></li><li>인정은 <b>배움</b>(서당·서원·훈장), <b>예절과 체면</b>(제사·손님 대접, 기와집, 양자), <b>혼인과 벼슬</b>(높은 집안과 혼인, 과거 급제, 검서관)으로 얻는다. 서얼과 양반은 서당에서 배움 효과가 2배다. 공명첩·족보·향리 매수로 산 이름으로는 오르지 않는다.</li><li>말 옆의 작은 핀: 분홍 = 아내, 다른 색 = 자식(색이 그 자식의 신분)</li><li>📜 문서 카드: 땅문서·공명첩·속량 문서·족보·홍패</li></ul>';
   if(tab === 'tip') body = (me ? '<p class="hl"><b>' + esc(me.fam) + '</b> 🎯 ' + esc(CARDS.find(c => c.id === me.card).goal) + '</p><p class="tipMe">' + esc(TIPS[me.card]) + '</p>' : '') + '<details><summary>다른 집안의 팁도 보기</summary>' + CARDS.map(c => '<p><b>' + esc(c.fam) + '</b> (' + esc(c.goal) + ') ' + esc(TIPS[c.id]) + '</p>').join('') + '</details>';
@@ -3605,7 +3605,7 @@ const kicker = P => esc(P.fam) + ' · ' + P.gen + '대 가장 · ' + esc(ZONES[Z
 function optsHTML(opts, P, pass){ return '<div class="opts">' + opts.map((o, k) => { const can = canPay(P, o);
     return '<button class="opt" data-k="' + k + '"' + (can ? '' : ' disabled') + '><span class="k">' + (k + 1) + '</span><span class="cost' + (o.cost ? '' : ' free') + '">' + (o.cost ? '🪙 ' + costTxt(o) + ' 지불' + (can ? '' : ' (부족)') : '돈 안 듦') + '</span><b>' + esc(o.n) + '</b><small>' + fmt(o.d) + '</small></button>'; }).join('')
     + (pass ? '<button class="opt pass" data-k="-1"><span class="k">0</span><b>' + esc(pass) + '</b><small>아무것도 하지 않는다.</small></button>' : '') + '</div>'; }
-function pickFrom(sel){ return new Promise(res => { document.querySelectorAll(sel).forEach(b => b.onclick = () => { if(!b.disabled) res(+b.dataset.k); }); modalCB = n => { const b = document.querySelector(sel + '[data-k="' + n + '"]'); if(b && !b.disabled) res(n); }; }); }
+function pickFrom(sel){ return ttWait('pick', new Promise(res => { document.querySelectorAll(sel).forEach(b => b.onclick = () => { if(!b.disabled) res(+b.dataset.k); }); modalCB = n => { const b = document.querySelector(sel + '[data-k="' + n + '"]'); if(b && !b.disabled) res(n); }; })); }
 async function cardFlow(P, card, extraLines){
   await pauseGate();
   if(!P.ai) await drainRolls(P); else P.rolls = [];
@@ -3627,7 +3627,7 @@ async function cardFlow(P, card, extraLines){
     await aiOk();
     closeModal(); if(o) log(P.fam + ': ' + o.n); return;
   }
-  if(!opts.length){ modal(head + gl + '<div class="btnRow"><button class="btn" id="mOk">계속 →</button></div>'); renderSide(); await autoOk(readMs(!!(card.voice || String(card.txt || '').length > 40))); closeModal(); return; }
+  if(!opts.length){ modal(head + gl + '<div class="btnRow"><button class="btn" id="mOk">계속 →</button></div>'); renderSide(); await autoOk(readMs()); closeModal(); return; }
   modal(head + '<h3 class="optQ">' + (card.forced && opts.length === 1 ? '룰렛을 돌려 보자!' : '어떻게 할까?') + '</h3>' + optsHTML(opts, P, card.forced ? '' : '그냥 지나가기') + gl);
   renderSide();
   const k = await pickFrom('#mBox .opt'); modalCB = null;
@@ -3669,14 +3669,13 @@ async function spinWheel(segs, key, ms){
   const near = Math.random() < .55; const f = near ? (Math.random() < .5 ? .07 + Math.random() * .1 : .83 + Math.random() * .1) : .22 + Math.random() * .56; /* 칸 끝에 아슬아슬하게 서는 때도 있다 */
   const ang = s.a + s.w * f, turns = SKIP ? 3 : ms && ms < 5000 ? 5 : 6, total = 360 * turns + (360 - ang), dur = SKIP ? 1500 : ms || 5200;
   const pos = t => 1 - Math.pow(1 - t, 3.4); let lastNail = 0, lastSnd = 0, tense = false, beat = 0; const t0 = performance.now();
-  if(TT) TT.hold = true; if(say) say.textContent = '돌아간다…!'; if(!SKIP) sRoll(1.3, .12);
+  if(say) say.textContent = '돌아간다…!'; if(!SKIP) sRoll(1.3, .12);
   await new Promise(res => { const step = now => { const t = Math.min(1, (now - t0) / dur), d = total * pos(t); rot.setAttribute('transform', 'rotate(' + (d % 360) + ' 400 400)');
       const nail = Math.floor(d / 15); if(nail !== lastNail){ lastNail = nail; if(now - lastSnd > 48){ lastSnd = now; sTock(.45 + t * .75); wh.classList.add('tick'); setTimeout(() => wh.classList.remove('tick'), t > .7 ? 90 : 40); } }
       if(!tense && !SKIP && total - d < 62){ tense = true; wrap.classList.add('tense'); if(say) say.textContent = '멈출까… 한 칸만 더…!'; }
       if(tense && now - beat > 620){ beat = now; sHeart(); }
       if(t < 1) requestAnimationFrame(step); else res(); }; requestAnimationFrame(step); });
   await sleep(SKIP ? 60 : 380); wrap.classList.add('stop'); wrap.classList.remove('tense'); const g = $('#wSeg' + j); if(g) g.classList.add('win');
-  if(TT) TT.hold = false;
 }
 /* 결과: mood = good(팡파르·색종이) / bad(슬픈 나팔·눈물) / soso */
 function wheelResult(mood, text, big){
@@ -3689,13 +3688,13 @@ function confetti(box, n){ const C = ['#c98a1f', '#a33324', '#34627f', '#5f7d4a'
   box.insertAdjacentHTML('beforeend', '<i class="conf" style="background:' + C[i % 6] + ';--x:' + Math.round(Math.cos(a) * r) + 'px;--y:' + Math.round(Math.sin(a) * r * .8 + 60) + 'px;--r:' + Math.round(rnd(-720, 720)) + 'deg;animation-delay:' + rnd(0, .18) + 's"></i>'); } setTimeout(() => box.querySelectorAll('.conf').forEach(x => x.remove()), 2200); }
 const oddsHTML = L => '<div class="odds">' + L.map(x => '<span style="background:' + x[1] + '">' + esc(x[0]) + '</span>').join('') + '</div>';
 const RL_BTN = '<div class="btnRow"><button class="btn big rlPush" id="rlBtn">🎡 룰렛 돌리기</button><button class="btn hidden" id="mOk">계속 →</button></div>';
-async function rlPush(){ await new Promise(res => $('#rlBtn').onclick = res); $('#rlBtn').disabled = true; $('#rlBtn').classList.add('hidden'); }
+async function rlPush(){ await ttWait('roul', new Promise(res => $('#rlBtn').onclick = res)); $('#rlBtn').disabled = true; $('#rlBtn').classList.add('hidden'); }
 async function rlClose(ms){ $('#mOk').classList.remove('hidden'); await autoOk(ms || 2600); }
 
 /* ================= ⏱ 저절로 닫히는 알림: 고를 것이 없는 창 =================
-   결과만 알리는 짧은 창은 1.5초. 글이 길면(역사 사건·결산) 읽을 시간만큼 더 떠 있고, [📌 더 읽기]를 누르면 멈춘다. */
-function readMs(hist){ const b = $('#mBox'); if(!b) return 1500; let n = 0; b.querySelectorAll('.newsMsg,.voice,.will,.jailBox,.mGrid p,.ledger td:first-child').forEach(e => n += e.textContent.trim().length);
-  return hist ? clamp(n * 100, 6000, 15000) : n <= 30 ? 1500 : clamp(1500 + (n - 30) * 70, 1500, 7000); }
+   글 길이에 따라 7~10초 떠 있다(50자까지 7초, 110자부터 10초). 결산·도착 창은 줄이 많아 15초까지. [계속]을 누르면 바로, [📌 더 읽기]를 누르면 멈춘다. */
+function readMs(long){ const b = $('#mBox'); if(!b) return 7000; let n = 0; b.querySelectorAll('.newsMsg,.voice,.will,.jailBox,.mGrid p,.ledger td:first-child').forEach(e => n += e.textContent.trim().length);
+  return clamp(7000 + (n - 50) * 50, 7000, long ? 15000 : 10000); }
 /* 컴퓨터 차례의 창: 누르지 않아도 3초 뒤 저절로 넘어간다 ([컴퓨터 빠르게]를 켜면 0.7초) */
 const AI_MS = 3000;
 function aiOk(){
@@ -3707,8 +3706,8 @@ function autoOk(ms){ /* #mOk를 누르거나 ms가 지나면 끝. 선생님이 �
   const ok = $('#mOk'); if(!ok) return Promise.resolve(); if(SKIP) ms = Math.min(ms, 1200);
   return new Promise(res => { const row = ok.parentNode; row.classList.add('autoRow'); let left = ms, last = performance.now(), done = false, pin = false;
     const bar = document.createElement('span'); bar.className = 'autoBar'; bar.innerHTML = '<i></i>'; const pb = document.createElement('button'); pb.className = 'btn pinBtn'; pb.textContent = '📌 더 읽기';
-    row.insertBefore(bar, ok); row.insertBefore(pb, ok); const fin = () => { if(done) return; done = true; clearInterval(iv); if(TT) TT.hold = false; res(); };
-    pb.onclick = () => { pin = true; bar.remove(); pb.remove(); if(TT) TT.hold = false; }; ok.onclick = fin; if(TT) TT.hold = true;
+    row.insertBefore(bar, ok); row.insertBefore(pb, ok); const fin = () => { if(done) return; done = true; clearInterval(iv); ttDone(); res(); };
+    pb.onclick = () => { pin = true; bar.remove(); pb.remove(); ttStart('pin'); }; ok.onclick = fin; ttDone();
     const iv = setInterval(() => { const now = performance.now(), dt = now - last; last = now; if(!ok.isConnected){ fin(); return; } if(pin || isPaused()) return; left -= dt; const i = bar.firstChild; if(i) i.style.width = Math.max(0, left / ms * 100) + '%'; if(left <= 0) fin(); }, 60); }); }
 
 async function drainRolls(P){ let done = '';
@@ -3752,7 +3751,7 @@ async function royalFlow(P){
   if(P.ai){ const m = royalAccept(P); log(P.fam + ': ' + m); toast(P.fam + ' · 왕실과 혼인해 권세가가 되었다'); renderSide(); return; }
   modal('<div class="kick">' + esc(P.fam) + '</div><h2>👑 왕실에서 혼인 이야기가 왔다!</h2><p>2대 이상 과거에 합격한 데다 이웃의 큰 인정을 받는 우리 집안에, 왕실이 혼인을 청했다. 왕실과 혼인하면 왕비의 친척인 <b>외척</b>이 되어 <b>권세가</b>가 된다.</p><div class="opts"><button class="opt" data-k="0"><span class="k">1</span><b>👑 혼인하겠다</b><small>외척이 되어 권세가로 오른다. (인정 +10)</small></button><button class="opt pass" data-k="1"><span class="k">2</span><b>사양하겠다</b><small>지금 그대로 양반으로 지낸다.</small></button></div>');
   const k = await pickFrom('#mBox .opt'); modalCB = null;
-  if(k === 0){ const m = royalAccept(P); sFanfare(true); log(P.fam + ': ' + m); $('#mBox').innerHTML = '<h2>👑 외척, 권세가가 되다</h2><div class="newsMsg">' + fmt(m) + '</div><div class="btnRow"><button class="btn" id="mOk">계속 →</button></div>'; await autoOk(5000); }
+  if(k === 0){ const m = royalAccept(P); sFanfare(true); log(P.fam + ': ' + m); $('#mBox').innerHTML = '<h2>👑 외척, 권세가가 되다</h2><div class="newsMsg">' + fmt(m) + '</div><div class="btnRow"><button class="btn" id="mOk">계속 →</button></div>'; await autoOk(readMs()); }
   else { P.royalAsked = true; }
   closeModal(); renderSide(); renderTokens();
 }
@@ -3785,7 +3784,7 @@ async function jobFlow(P, title){
   modal('<div class="kick">' + esc(P.fam) + ' · ' + P.gen + '대 가장 · ' + statsTxt(P) + '</div><h2>🧰 ' + esc(title) + '</h2><p>장날·추수 마당을 지날 때마다 생업 수입을 받는다. 조건(신분·재주)을 채운 생업만 고를 수 있다.</p>'
     + '<div class="jobs">' + JOB_ORDER.map(k => { const J = JOBS[k]; const ok = list.includes(k);
       return '<button class="job' + (k === P.job ? ' cur' : '') + '" data-k="' + k + '"' + (ok ? '' : ' disabled') + '>' + pic(J.img, J.ico) + '<b>' + J.ico + ' ' + esc(J.n) + (k === P.job ? ' (지금)' : '') + '</b><small>조건: ' + esc(J.need) + (J.cost && k !== P.job ? ' · ' + J.cost + '냥' : '') + '</small><small class="inc">' + incTxt(J) + '</small>' + (jobPen(P, k) ? '<small class="penW">⚠ 체면: 장날·추수마다 인정 −' + jobPen(P, k) + '</small>' : '') + '<small>' + esc(J.d || '') + '</small></button>'; }).join('') + '</div>');
-  const k = await new Promise(res => document.querySelectorAll('#mBox .job').forEach(b => b.onclick = () => { if(!b.disabled) res(b.dataset.k); }));
+  const k = await ttWait('pick', new Promise(res => document.querySelectorAll('#mBox .job').forEach(b => b.onclick = () => { if(!b.disabled) res(b.dataset.k); })));
   if(k !== P.job){ if(JOBS[k].cost) P.money -= JOBS[k].cost; if(k === 'gaekju') P.meth.push('객주'); log(P.fam + ': 생업 → ' + JOBS[k].n); }
   P.job = k; if(k === 'sojak' && !P.rent) P.rent = RULE.rentNew; sPage(); renderSide();
 }
@@ -3833,7 +3832,7 @@ async function animDice(v){
 async function animThrow(th){ return animDice(th.steps); }
 const throwWord = () => '🎲 주사위';
 async function waitTurn(P){
-  if(!P.ai){ $('#throwBtn').disabled = false; $('#throwBtn').textContent = '🎲 기다리며 주사위 (제사·장사·족보)'; await new Promise(r => $('#throwBtn').onclick = r); $('#throwBtn').disabled = true; }
+  if(!P.ai){ $('#throwBtn').disabled = false; $('#throwBtn').textContent = '🎲 기다리며 주사위 (제사·장사·족보)'; await ttWait('throw', new Promise(r => $('#throwBtn').onclick = r)); $('#throwBtn').disabled = true; }
   else await sleep(FAST ? 150 : 500);
   const r = waitSpin(P, R); await animDice(r.v); log(P.fam + '(도착): ' + r.t); toast(P.fam + ' · ' + r.t); renderSide(); await sleep(FAST ? 200 : 700);
 }
@@ -3845,18 +3844,28 @@ async function firstTurn(P){
 const isPaused = () => !!(NET.on && typeof NS !== 'undefined' && NS.gid && typeof RDOC !== 'undefined' && RDOC && RDOC.pause && RDOC.pause[NS.gid]);
 function applyPause(){ const el = $('#pauseOv'); if(!el) return; const on = isPaused(); el.classList.toggle('hidden', !on); }
 async function pauseGate(){ if(!isPaused()) return; applyPause(); while(isPaused()) await sleep(400); applyPause(); }
-/* ⏱ 차례 제한 시간: 1대 60초, 2대 40초, 3~4대 30초. 시간이 지나면 주사위는 자동으로 던지고, 선택은 첫 번째로 고른다. */
+/* ⏱ 제한 시간: 차례 전체가 아니라 '누를 것'마다 따로 잰다. 고르는 창은 창마다 새로 60초라서, 앞에서 오래 생각해도 다음 선택 시간이 줄지 않는다.
+   주사위는 1대 60초 · 2대 40초 · 3~4대 30초. 결과를 보여 주거나 말이 움직이는 동안에는 시계가 가지 않는다.
+   시간이 다 되면 그 창 하나만 첫 번째 것으로 고른다. 고르기·주사위를 두 번 잇달아 놓치는 동안 화면을 한 번도 만지지 않으면 자리를 비운 것으로 보고 10초씩만 기다린다(만지면 원래 시간으로). */
 const TURN_SEC = gen => gen <= 1 ? 60 : gen === 2 ? 40 : 30;
-let TT = null;
-function turnTimerStart(P){ turnTimerStop(); if(P.ai) return; TT = {end:Date.now() + (P.done ? 15 : TURN_SEC(P.gen)) * 1000, expired:false, P, last:0}; TT.iv = setInterval(turnTimerTick, 250); turnTimerTick(); }
+const PICK_SEC = Math.max(2, +(new URLSearchParams(location.search).get('picksec') || 60)), AWAY_SEC = Math.min(10, PICK_SEC);
+let TT = null, AWAY = false, MISS = 0;
+const TT_WORD = {throw:'🎲 주사위 던지기', pick:'🤔 고르는 시간', roul:'🎡 룰렛 돌리기', pin:'📌 더 읽는 시간'};
+function ttFull(){ return TT.kind === 'throw' ? (TT.P.done ? 15 : TURN_SEC(TT.P.gen)) : TT.kind === 'roul' ? 30 : PICK_SEC; }
+function ttStart(kind){ if(!TT) return; TT.kind = kind; TT.hold = false; TT.expired = false; TT.beep = 0; TT.last = 0; TT.tick = Date.now(); TT.end = TT.tick + (AWAY ? Math.min(AWAY_SEC, ttFull()) : ttFull()) * 1000; turnTimerTick(); }
+function ttDone(){ if(!TT) return; TT.hold = true; TT.expired = false; const el = $('#turnTimer'); if(el) el.classList.add('hidden'); }
+async function ttWait(kind, pr){ ttStart(kind); try { return await pr; } finally { ttDone(); } }
+['pointerdown', 'pointermove', 'keydown', 'wheel'].forEach(t => addEventListener(t, e => { if(!e.isTrusted) return; MISS = 0; if(!AWAY) return; AWAY = false; if(TT && !TT.hold) ttStart(TT.kind); }, {capture:true, passive:true}));
+function turnTimerStart(P){ turnTimerStop(); if(P.ai) return; TT = {end:0, expired:false, hold:true, P, last:0, tick:Date.now()}; TT.iv = setInterval(turnTimerTick, 250); }
 function turnTimerStop(){ if(TT){ clearInterval(TT.iv); TT = null; } const el = $('#turnTimer'); if(el) el.classList.add('hidden'); }
-function turnTimerTick(){ if(!TT) return; const el = $('#turnTimer'); const now = Date.now(); if(isPaused()){ TT.end += now - (TT.tick || now); TT.tick = now; el.classList.remove('hidden', 'warn'); el.innerHTML = '⏸ 선생님이 잠시 멈췄어요'; return; } if(TT.hold && !TT.expired) TT.end += now - (TT.tick || now); TT.tick = now; const left = Math.ceil((TT.end - now) / 1000);
-  el.classList.remove('hidden');
-  if(left > 0){ el.classList.toggle('warn', left <= 10); el.innerHTML = '⏱ ' + esc(TT.P.fam) + ' · ' + TT.P.gen + '대 · 남은 시간 <b>' + left + '</b>초'; if(left <= 5 && left !== TT.beep){ TT.beep = left; sTick(); } return; }
-  if(!TT.expired){ TT.expired = true; const hb = $('#helpBox'); if(hb) hb.classList.add('hidden'); hideTip(); toast('⏱ 시간이 다 되었어요! 주사위와 선택이 자동으로 진행됩니다 (첫 번째 선택).'); log(TT.P.fam + ': ⏱ 제한 시간 초과 → 자동 진행'); }
-  el.classList.add('warn'); el.innerHTML = '⏱ 시간 끝! <b>자동 진행 중</b> (첫 번째 선택)';
-  if(Date.now() - TT.last < 900) return;
-  if(turnAutoStep()) TT.last = Date.now(); }
+function turnTimerTick(){ if(!TT) return; const el = $('#turnTimer'), now = Date.now(), dt = now - TT.tick; TT.tick = now;
+  if(isPaused()){ TT.end += dt; el.classList.remove('hidden', 'warn'); el.innerHTML = '⏸ 선생님이 잠시 멈췄어요'; return; }
+  if(TT.hold){ el.classList.add('hidden'); return; }
+  const left = Math.ceil((TT.end - now) / 1000); el.classList.remove('hidden');
+  if(left > 0){ el.classList.toggle('warn', left <= 10); el.innerHTML = AWAY ? '💤 화면을 누르면 시간을 다시 드려요 <b>' + left + '</b>초' : TT_WORD[TT.kind] + ' <b>' + left + '</b>초'; if(left <= 5 && left !== TT.beep){ TT.beep = left; sTick(); } return; }
+  if(!TT.expired){ TT.expired = true; if((TT.kind === 'pick' || TT.kind === 'throw') && ++MISS >= 2) AWAY = true; const hb = $('#helpBox'); if(hb) hb.classList.add('hidden'); hideTip(); if(TT.kind === 'pick' || TT.kind === 'throw'){ toast(TT.kind === 'pick' ? '⏱ 시간이 다 되어 첫 번째 것으로 골랐어요.' : '⏱ 시간이 다 되어 주사위를 저절로 던졌어요.'); log(TT.P.fam + ': ⏱ 제한 시간 초과 → ' + (TT.kind === 'pick' ? '첫 번째 선택' : '주사위 자동')); } }
+  if(now - TT.last < 900) return;
+  if(turnAutoStep() && TT) TT.last = now; }
 function turnAutoStep(){
   if(!$('#modal').classList.contains('hidden')){ const box = $('#mBox');
     const b = box.querySelector('#rlBtn:not([disabled]):not(.hidden)') || box.querySelector('.opt[data-k="0"]:not([disabled])') || box.querySelector('.opt:not([disabled])') || box.querySelector('.job:not([disabled])') || box.querySelector('#mOk:not([disabled])');
@@ -3881,7 +3890,7 @@ async function playTurnBody(){
 async function oneTurnMove(P){
   await pauseGate();
   hideTip(); setBanner(P.ai ? 'ai' : 'me', P);
-  if(!P.ai){ $('#throwBtn').disabled = false; $('#throwBtn').textContent = throwWord() + ' ' + P.fam + ' 던지기'; { const tl = teachOnce(P, 'throw'); if(tl) teachBar(tl, 12000); } await new Promise(r => $('#throwBtn').onclick = r); $('#throwBtn').disabled = true; }
+  if(!P.ai){ $('#throwBtn').disabled = false; $('#throwBtn').textContent = throwWord() + ' ' + P.fam + ' 던지기'; { const tl = teachOnce(P, 'throw'); if(tl) teachBar(tl, 12000); } await ttWait('throw', new Promise(r => $('#throwBtn').onclick = r)); $('#throwBtn').disabled = true; }
   else { $('#throwBtn').disabled = true; $('#throwBtn').textContent = '컴퓨터가 던지는 중…'; await sleep(FAST ? 150 : 600); }
   hideTip(); const th = throwOf(G, R); await animThrow(th); log(P.fam + ': 주사위 ' + th.steps + '칸');
   G.lastThrow = {who:G.cur, name:th.name, steps:th.steps, again:th.again}; await NET.pub(P.fam + ': 주사위 ' + th.steps);
