@@ -962,6 +962,24 @@ h1,h2,.panel h3,.card h3,.cerStep h3,.btn,.big,.chip,.hTabs button,.seg button,.
 #tour.gone{opacity:0;transition:opacity .9s;pointer-events:none}
 #boardBox.reveal{animation:reveal 1.3s cubic-bezier(.2,.7,.2,1)}@keyframes reveal{from{opacity:0;transform:scale(1.12)}}
 .pcS .debt{color:#b3241c;font-weight:700;background:#fbe0d8;border-radius:999px;padding:0 9px}
+
+/* ㉒ 중간 발표: 한 집씩 극적으로 · 컴퓨터 차례 창 */
+.aiNote{font-size:14.5px;color:#7a5a38}
+#midOv{background:rgba(40,24,10,.78)}
+.midBox{width:min(860px,100%)}
+#midT{min-height:1.25em;font-size:clamp(24px,3.6vw,38px)}#midT b{color:#b3241c;font-weight:400}#midT.pop{animation:midPop .5s cubic-bezier(.2,1.6,.4,1)}@keyframes midPop{from{transform:scale(1.35);opacity:0}}
+.midSay{margin:2px 0 0!important;min-height:1.75em}
+.midG{position:relative}.midC,.midN,.midCur{transition:opacity .45s,filter .45s,background-color .45s}
+.midG .dim{opacity:.28;filter:grayscale(.6)}
+.midCur{z-index:4;display:grid;place-items:center;background:repeating-linear-gradient(90deg,#8d2a1c 0 12px,#a33a29 12px 24px);border-left:2px solid #f0cf95;border-right:2px solid #f0cf95;font-family:var(--disp);font-size:56px;color:#ffe9b0;transform-origin:50% 0;transition:transform .7s cubic-bezier(.5,0,.2,1),opacity .45s,filter .45s}
+.midCur.open{transform:scaleY(0)}
+.midTok{transition:transform .62s cubic-bezier(.4,0,.2,1)}.midTok .tok{width:40px;height:40px}
+.midTok.hit .tok{animation:midHit .6s ease-in-out 3}@keyframes midHit{50%{transform:scale(1.35);box-shadow:0 0 0 8px rgba(255,205,80,.85),0 0 30px 12px rgba(255,205,80,.7)}}
+.midTok.fall .tok{animation:midFall .12s linear 7}@keyframes midFall{50%{transform:translateX(6px) rotate(8deg)}}
+.midN.win{background:#ffe08a;box-shadow:inset 0 0 0 4px #c98a1f}.midD span{font-size:.95em}
+.midC .conf{position:absolute}
+.midN{min-height:78px}@media(max-width:600px){.midN{min-height:84px}#midT{min-height:2.5em;display:grid;place-items:center;font-size:22px}#midT b{display:inline}.midCur{font-size:38px}.midTok .tok{width:32px;height:32px}}
+.midCur.dim{opacity:1!important;filter:brightness(.6) saturate(.55)!important}
 </style></head><body>
 <div id="bg"></div>
 
@@ -3449,21 +3467,35 @@ let MID_SEEN = 1, MID_OPEN = false;
 /* 네 집이 모두 다음 대로 넘어갔을 때 한 번 */
 async function midCheck(){ const g = minGen(); if(g <= MID_SEEN || g > 4){ return; } MID_SEEN = g; await midShow(g - 1); }
 async function midShow(gen){
-  const L = G.players.map(P => { const a = P.hist[gen - 1] || P.hist[0], b = P.hist[gen] || a; return {P, a, b, d:rungOf(b.st) - rungOf(a.st)}; });
-  const row = r => RUNGS.findIndex(x => x[0] === r); const ov = document.createElement('div'); ov.id = 'midOv'; MID_OPEN = true;
-  ov.innerHTML = '<div class="midBox card"><div class="kick">📣 중간 발표</div><h2>' + gen + '대가 끝났다! 네 집은 사다리 어디에 있을까?</h2><div class="midG" style="--n:' + L.length + '">' + RUNGS.map(([r, n], y) => '<div class="midR">' + n + '</div>' + L.map((o, x) => '<div class="midC" data-x="' + x + '" data-y="' + y + '"></div>').join('')).join('')
-    + '<div class="midR last">집안</div>' + L.map(o => '<div class="midN' + (mine(o.P) ? ' me' : '') + '"><b>' + esc(o.P.fam) + '</b><span class="midD">' + esc(ST[o.a.st].n === '호적상 양반(유학)' ? '유학' : ST[o.a.st].n) + '</span></div>').join('') + '</div><div class="btnRow"><button class="btn" id="midOk">다음 대로 →</button></div></div>';
-  document.body.appendChild(ov); sDrum();
-  const cell = (x, y) => ov.querySelector('.midC[data-x="' + x + '"][data-y="' + y + '"]');
-  L.forEach((o, x) => { const y0 = row(rungOf(o.a.st)); cell(x, y0).insertAdjacentHTML('beforeend', '<span class="midTok" id="mt' + x + '">' + tokHTML(Object.assign({}, o.P, {st:o.a.st})) + '</span>'); });
-  let closed = false; const end = new Promise(res => { const c = () => { if(!closed){ closed = true; res(); } }; ov.querySelector('#midOk').onclick = c; setTimeout(c, SKIP ? 1600 : 9000); });
-  const run = (async () => { await sleep(SKIP ? 200 : 900);
-    for(let x = 0; x < L.length && !closed; x++){ const o = L[x], t = ov.querySelector('#mt' + x), y0 = row(rungOf(o.a.st)), y1 = row(rungOf(o.b.st)); const c0 = cell(x, y0), c1 = cell(x, y1);
-      t.style.transform = 'translate(-50%,calc(-50% + ' + (c1.offsetTop - c0.offsetTop) + 'px))'; if(o.d > 0) tone([392, 523, 659], .3, 'triangle', .1, .12); else if(o.d < 0) tone([330, 262, 208], .35, 'sawtooth', .05, .14); else sTick();
-      ov.querySelectorAll('.midD')[x].innerHTML = esc(o.b.st === 'yuhak' ? '유학' : ST[o.b.st].n) + '<br>' + (o.d > 0 ? '<span class="midUp">▲ 올라갔다!</span>' : o.d < 0 ? '<span class="midDn">▼ 내려갔다</span>' : '그대로') ; await sleep(SKIP ? 120 : 950); } })();
-  await end; ov.remove(); MID_OPEN = false; void run;
+  const L = G.players.map((P, i) => { const a = P.hist[gen - 1] || P.hist[0], b = P.hist[gen] || a; return {P, i, a, b, d:rungOf(b.st) - rungOf(a.st)}; });
+  const row = st => RUNGS.findIndex(x => x[0] === rungOf(st)); const stN = st => st === 'yuhak' ? '유학' : ST[st].n; const me = P => mine(P) ? ' me' : '';
+  L.forEach(o => { o.y0 = row(o.a.st); o.y1 = row(o.b.st); o.up = o.y0 - o.y1; });
+  const ov = document.createElement('div'); ov.id = 'midOv'; MID_OPEN = true;
+  ov.innerHTML = '<div class="midBox card"><div class="kick">📣 중간 발표</div><h2 id="midT">' + gen + '대가 모두 끝났다!</h2><p class="midSay" id="midSay">네 집은 사다리를 얼마나 올랐을까?</p><div class="midG" style="--n:' + L.length + '">' + RUNGS.map(([r, n], y) => '<div class="midR" style="grid-area:' + (y + 1) + '/1">' + n + '</div>' + L.map((o, x) => '<div class="midC" data-x="' + x + '" data-y="' + y + '" style="grid-area:' + (y + 1) + '/' + (x + 2) + '"></div>').join('')).join('')
+    + '<div class="midR last" style="grid-area:7/1">집안</div>' + L.map((o, x) => '<div class="midN' + me(o.P) + '" data-x="' + x + '" style="grid-area:7/' + (x + 2) + '"><b>' + esc(o.P.fam) + '</b><span class="midD">' + esc(stN(o.a.st)) + '</span></div>').join('')
+    + L.map((o, x) => '<div class="midCur" data-x="' + x + '" style="grid-column:' + (x + 2) + ';grid-row:1/7"><span>?</span></div>').join('') + '</div><div class="btnRow autoRow"><button class="btn pinBtn" id="midOk">⏩ 한 번에 보기</button></div></div>';
+  document.body.appendChild(ov); const $o = q => ov.querySelector(q), all = q => ov.querySelectorAll(q); const cell = (x, y) => $o('.midC[data-x="' + x + '"][data-y="' + y + '"]');
+  L.forEach((o, x) => cell(x, o.y0).insertAdjacentHTML('beforeend', '<span class="midTok" id="mt' + x + '">' + tokHTML(Object.assign({}, o.P, {st:o.a.st})) + '</span>'));
+  let quick = SKIP, left = false; $o('#midOk').onclick = () => { quick = true; };
+  const z = async ms => { const t = performance.now(); while(performance.now() - t < ms && !quick) await sleep(40); while(isPaused()) await sleep(300); }; /* 한 번에 보기를 누르면 바로 넘어간다 */
+  const say = (h, p) => { const a = $o("#midT"), b = $o("#midSay"); a.innerHTML = "<span>" + h + "</span>"; b.innerHTML = p || '&nbsp;'; a.classList.remove('pop'); void a.offsetWidth; a.classList.add('pop'); };
+  const spot = x => all('[data-x]').forEach(e => e.classList.toggle('dim', x >= 0 && +e.dataset.x !== x));
+  const done = o => { const t = $o('#mt' + o.i); t.style.transitionDuration = '0s'; move(o, o.y1); $o('.midCur[data-x="' + o.i + '"]').classList.add('open'); $o('.midN[data-x="' + o.i + '"] .midD').innerHTML = esc(stN(o.b.st)) + '<br>' + (o.up > 0 ? '<span class="midUp">▲ ' + o.up + '칸 올라감</span>' : o.up < 0 ? '<span class="midDn">▼ ' + (-o.up) + '칸 내려감</span>' : '<span>그대로</span>'); };
+  const move = (o, y) => { $o('#mt' + o.i).style.transform = 'translate(-50%,calc(-50% + ' + (cell(o.i, y).offsetTop - cell(o.i, o.y0).offsetTop) + 'px))'; };
+  sGong(); await z(1900);
+  /* 내려간 집 → 그대로인 집 → 가장 많이 오른 집 차례로 한 집씩. 모든 기기에서 순서가 같다 */
+  for(const o of L.slice().sort((a, b) => a.up - b.up || a.i - b.i)){
+    if(!quick){ spot(o.i); say(esc(o.P.fam) + '는…', '처음 신분: <b>' + esc(stN(o.a.st)) + '</b>'); sRoll(1.5, .13); await z(700); if(!quick) sHeart(); await z(850); if(!quick) sHeart(); await z(500); }
+    $o('.midCur[data-x="' + o.i + '"]').classList.add('open'); if(!quick) sPage(); await z(750);
+    const dir = Math.sign(o.y1 - o.y0); for(let y = o.y0; y !== o.y1 && !quick;){ y += dir; move(o, y); tone([dir < 0 ? 330 * Math.pow(1.19, o.y0 - y) : 392 / Math.pow(1.19, y - o.y0)], .4, dir < 0 ? 'triangle' : 'sawtooth', dir < 0 ? .2 : .08); await z(760); }
+    const jump = quick; done(o); if(!jump){ const t = $o('#mt' + o.i); if(o.up > 0){ say('▲ ' + esc(o.P.fam) + ', <b>' + esc(stN(o.b.st)) + '</b>!', o.up + (o.up > 1 ? '칸이나' : '칸') + ' 올라갔다!'); t.classList.add('hit'); sFanfare(o.up > 1); confetti(cell(o.i, o.y1), 16); }
+      else if(o.up < 0){ say('▼ ' + esc(o.P.fam) + ', <b>' + esc(stN(o.b.st)) + '</b>…', (-o.up) + '칸 내려갔다.'); t.classList.add('fall'); sSad(false); } else { say(esc(o.P.fam) + ', 그대로 <b>' + esc(stN(o.b.st)) + '</b>', '이번 대에는 신분이 바뀌지 않았다.'); sSoso(); } await z(o.up ? 2300 : 1500); } }
+  spot(-1); L.forEach(done); const mx = Math.max(...L.map(o => o.up)), win = L.filter(o => o.up === mx);
+  if(mx > 0){ say('🪜 이번 대에 가장 많이 오른 집은 <b>' + win.map(o => esc(o.P.fam)).join(', ') + '</b>!', mx + '칸 올라갔다. 다음 대에는 누가 오를까?'); win.forEach(o => $o('.midN[data-x="' + o.i + '"]').classList.add('win')); if(!SKIP) sFanfare(true); } else { say('이번 대에는 아무도 오르지 못했다', '신분의 벽은 높았다. 다음 대에는 오를 수 있을까?'); sSoso(); }
+  const ok = $o('#midOk'); ok.className = 'btn'; ok.textContent = '다음 대로 →'; ok.insertAdjacentHTML('beforebegin', '<span class="autoBar"><i></i></span>');
+  await new Promise(res => { const ms = SKIP ? 1500 : 12000; let r = ms, last = performance.now(); const iv = setInterval(() => { const n = performance.now(); if(!isPaused()) r -= n - last; last = n; $o('.autoBar i').style.width = Math.max(0, r / ms * 100) + '%'; if(r <= 0 || left) { clearInterval(iv); res(); } }, 60); ok.onclick = () => { left = true; }; });
+  ov.remove(); MID_OPEN = false;
 }
-
 
 function buildBoard(){ VIEW = 'one'; TAUGHT = {}; TEACH_NOW = ''; MID_SEEN = Math.min(4, minGen()); VPEEK = -1; VGO = -1; teachBar(''); drawBoard(); }
 function drawBoard(){
@@ -3592,7 +3624,7 @@ async function cardFlow(P, card, extraLines){
     let msg = ''; if(o){ payCost(P, o); msg = o.run(P); P.picks.push(o.n); P.rolls = []; }
     if(msg) $('#mBox').insertAdjacentHTML('beforeend', '<div class="newsMsg">' + fmt(msg) + '</div>');
     renderSide(); renderTokens();
-    await Promise.race([new Promise(r => $('#mOk').onclick = r), sleep(FAST ? 700 : 2600)]);
+    await aiOk();
     closeModal(); if(o) log(P.fam + ': ' + o.n); return;
   }
   if(!opts.length){ modal(head + gl + '<div class="btnRow"><button class="btn" id="mOk">계속 →</button></div>'); renderSide(); await autoOk(readMs(!!(card.voice || String(card.txt || '').length > 40))); closeModal(); return; }
@@ -3664,6 +3696,13 @@ async function rlClose(ms){ $('#mOk').classList.remove('hidden'); await autoOk(m
    결과만 알리는 짧은 창은 1.5초. 글이 길면(역사 사건·결산) 읽을 시간만큼 더 떠 있고, [📌 더 읽기]를 누르면 멈춘다. */
 function readMs(hist){ const b = $('#mBox'); if(!b) return 1500; let n = 0; b.querySelectorAll('.newsMsg,.voice,.will,.jailBox,.mGrid p,.ledger td:first-child').forEach(e => n += e.textContent.trim().length);
   return hist ? clamp(n * 100, 6000, 15000) : n <= 30 ? 1500 : clamp(1500 + (n - 30) * 70, 1500, 7000); }
+/* 컴퓨터 차례의 창: 누르지 않아도 3초 뒤 저절로 넘어간다 ([컴퓨터 빠르게]를 켜면 0.7초) */
+const AI_MS = 3000;
+function aiOk(){
+  const ok = $('#mOk'); if(!ok) return Promise.resolve(); const ms = FAST ? 700 : AI_MS, row = ok.parentNode; row.classList.add('autoRow');
+  ok.className = 'btn pinBtn'; ok.textContent = '바로 넘기기 ⏭'; row.insertAdjacentHTML('afterbegin', '<span class="aiNote">🤖 컴퓨터 차례예요. 저절로 넘어갑니다.</span><span class="autoBar"><i></i></span>');
+  return new Promise(res => { let left = ms, last = performance.now(), end = false; const bar = row.querySelector('.autoBar i'); ok.onclick = () => { end = true; };
+    const iv = setInterval(() => { const n = performance.now(); if(!isPaused()) left -= n - last; last = n; bar.style.width = Math.max(0, left / ms * 100) + '%'; if(left <= 0 || end || !ok.isConnected){ clearInterval(iv); res(); } }, 60); }); }
 function autoOk(ms){ /* #mOk를 누르거나 ms가 지나면 끝. 선생님이 멈추면 같이 멈춘다 */
   const ok = $('#mOk'); if(!ok) return Promise.resolve(); if(SKIP) ms = Math.min(ms, 1200);
   return new Promise(res => { const row = ok.parentNode; row.classList.add('autoRow'); let left = ms, last = performance.now(), done = false, pin = false;
@@ -3727,7 +3766,7 @@ async function laneFlow(P, i){
   log(P.fam + ': ' + ln.n + (msg ? ' — ' + msg : ''));
   if(msg){ if(!P.ai || !FAST){ modal('<div class="kick">' + esc(P.fam) + '</div><h2>' + esc(ln.n) + '</h2>' + (rl || '') + '<div class="newsMsg">' + fmt(msg) + '</div><div class="btnRow"><button class="btn" id="mOk">계속 →</button></div>', 'notice'); renderSide();
     if(!rl) (/세 배|45냥|도망칠|풀려|유학/.test(msg) ? sGood : /잃|빼앗|붙잡|들켜/.test(msg) ? sBad : sPage)();
-    if(P.ai) await Promise.race([new Promise(r => $('#mOk').onclick = r), wait(P, 1800)]); else await autoOk(readMs()); closeModal(); } }
+    if(P.ai) await aiOk(); else await autoOk(readMs()); closeModal(); } }
   renderSide(); renderTokens();
 }
 
@@ -3735,7 +3774,7 @@ async function laneFlow(P, i){
 async function talentFlow(P, title){
   const k = talentRoll(P, R), C = {g:WC.blue, h:WC.red, s:WC.safe}, segs = []; for(let t = 0; t < 2; t++) ['g', 'h', 's'].forEach(x => segs.push({n:STAT[x].ico + ' ' + STAT[x].n, p:1, c:C[x], k:x}));
   const res = '재능: <b>' + STAT[k].ico + ' ' + STAT[k].n + ' +2</b> → ' + statsTxt(P);
-  if(P.ai){ log(P.fam + ': ' + P.gen + '대 가장의 재주 ' + STAT[k].ico + ' ' + STAT[k].n + ' +2'); if(!FAST){ modal('<div class="kick">' + esc(P.fam) + ' · ' + P.gen + '대 가장</div><h2>🎡 ' + esc(title) + '</h2><div class="newsMsg">' + res + '</div><div class="btnRow"><button class="btn" id="mOk">계속 →</button></div>', 'notice ai'); await Promise.race([new Promise(r => $('#mOk').onclick = r), wait(P, 1200)]); } renderSide(); return; }
+  if(P.ai){ log(P.fam + ': ' + P.gen + '대 가장의 재주 ' + STAT[k].ico + ' ' + STAT[k].n + ' +2'); if(!FAST){ modal('<div class="kick">' + esc(P.fam) + ' · ' + P.gen + '대 가장</div><h2>🎡 ' + esc(title) + '</h2><div class="newsMsg">' + res + '</div><div class="btnRow"><button class="btn" id="mOk">계속 →</button></div>', 'notice ai'); await aiOk(); } renderSide(); return; }
   modal('<div class="kick">' + esc(P.fam) + ' · ' + P.gen + '대 가장</div><h2>' + esc(title) + '</h2><p>새 가장은 무엇을 잘할까? <b>📖 글</b>은 과거와 서당, <b>💪 힘</b>은 농사·무과, <b>🧮 셈</b>은 장사에 쓰인다.</p>' + wheelHTML(segs) + RL_BTN, 'rollBox');
   await rlPush(); await spinWheel(segs, k, 3800); wheelResult('good', STAT[k].ico + ' ' + STAT[k].n + ' +2', false); renderSide(); await rlClose(2200);
 }
@@ -3765,7 +3804,7 @@ async function genFlow(P){
     + '<div class="will">"' + esc(r.will) + '"</div>' + lineRows(r.lines) + '<p style="text-align:right;font-weight:900">한 대 결산: ' + (r.sum < 0 ? (-r.sum) + ' 지불' : r.sum + ' 획득') + ' <small>(🪙 냥이나 🍚 석으로, 게임에서는 1석 = ' + RULE.rice + '냥)</small></p>' + (r.jail ? '<div class="jailBox">⛓ 관아 옥에 갇힘 · 한 번 쉰다</div>' : '')
     + r.msgs.map(m => '<div class="newsMsg">' + fmt(m) + '</div>').join('') + '<div class="btnRow"><button class="btn" id="mOk">대를 이을 자식 고르기 →</button></div></div></div>');
   renderSide(); log(P.fam + ': ' + P.gen + '대 마무리');
-  if(P.ai) await Promise.race([new Promise(res => $('#mOk').onclick = res), wait(P, 2600)]); else await autoOk(readMs(true));
+  if(P.ai) await aiOk(); else await autoOk(readMs(true));
   if(!r.jail) await estateFlow(P);
   const L = heirChoices(P); let ch;
   if(P.ai) ch = aiPickHeir(P, L);
@@ -3774,7 +3813,7 @@ async function genFlow(P){
     ch = L[await pickFrom('#mBox .opt')]; modalCB = null; }
   const msgs = applyHeir(G, P, ch, R); if(!P.ai) await drainRolls(P); else P.rolls = [];
   if(msgs.length && (!P.ai || !FAST)){ modal('<div class="kick">' + esc(P.fam) + ' · ' + (P.gen + 1) + '대 가장</div><h2>👪 ' + esc(ch.n) + '(이)가 집안을 잇다</h2>' + msgs.map(m => '<div class="newsMsg">' + fmt(m) + '</div>').join('') + '<div class="btnRow"><button class="btn" id="mOk">계속 →</button></div>', 'notice');
-    /양인|해방|양반으로/.test(msgs.join('')) ? sGood() : sPage(); if(P.ai) await Promise.race([new Promise(r => $('#mOk').onclick = r), wait(P, 2200)]); else await autoOk(readMs()); }
+    /양인|해방|양반으로/.test(msgs.join('')) ? sGood() : sPage(); if(P.ai) await aiOk(); else await autoOk(readMs()); }
   await cardFlow(P, reviewCard(G, P)); renderSide();
   P.gen++; await talentFlow(P, (P.gen) + '대 가장의 재주 룰렛'); P.gen--;
   await jobFlow(P, P.gen + 1 + '대 가장의 생업 고르기');
@@ -3864,7 +3903,7 @@ async function oneTurnMove(P){
   if(S.t === 'finish'){ const r = settle(G, P); P.done = true; renderSide(); renderTokens(); P.ai ? sGood() : sFanfare(false);
     if(ROOM && mine(P)){ P.endKey = endingOf(P); saveResult(); } /* 60칸에 도착하면 바로 교사 화면으로 결과를 보낸다 (발표식 때 상·점수를 다시 보냄) */
     modal('<h2>🏁 ' + esc(P.fam) + ' 1858년 도착!</h2><div class="will">"' + esc(r.will) + '"</div>' + lineRows(L.concat(r.lines)) + r.msgs.map(m => '<div class="newsMsg">' + fmt(m) + '</div>').join('') + '<p>4대의 인생길을 다 걸었다. ' + (RULE.bonusOn ? '다른 집안이 도착할 때까지 차례마다 <b>🎁 도착 보너스 룰렛</b>을 돌린다. ' : '다른 집안이 도착할 때까지 기다린다. ') + '모두 도착하면 <b>호적 발표식</b>이 자동으로 열린다.</p><div class="btnRow"><button class="btn" id="mOk">확인</button></div>');
-    if(P.ai) await Promise.race([new Promise(r2 => $('#mOk').onclick = r2), wait(P, 1500)]); else await autoOk(readMs(true)); closeModal(); await NET.pub(P.fam + ': 1858년 도착!'); return false; }
+    if(P.ai) await aiOk(); else await autoOk(readMs(true)); closeModal(); await NET.pub(P.fam + ': 1858년 도착!'); return false; }
   if(S.t === 'event' && !eventRelevant(G, P, S) && !L.length){ TEACH_NOW = ''; log(P.fam + ': ' + S.n + ' — 우리 집안과는 상관없는 일'); if(!P.ai) toast('⛔ ' + S.n + ': 우리 집안과는 상관없는 일이라 지나간다.'); await royalFlow(P); await NET.pub(P.fam + ': ' + S.n); renderSide(); renderTokens(); return G.lastThrow && G.lastThrow.again && !S.stop; }
   const c = landCard(G, P, true); await cardFlow(P, c, L); await royalFlow(P); await NET.pub(P.fam + ': ' + (c.title || S.n));
   renderSide(); renderTokens();
