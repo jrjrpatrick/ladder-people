@@ -3624,7 +3624,7 @@ async function cardFlow(P, card, extraLines){
     let msg = ''; if(o){ payCost(P, o); msg = o.run(P); P.picks.push(o.n); P.rolls = []; }
     if(msg) $('#mBox').insertAdjacentHTML('beforeend', '<div class="newsMsg">' + fmt(msg) + '</div>');
     renderSide(); renderTokens();
-    await aiOk();
+    await aiOk(!!o);
     closeModal(); if(o) log(P.fam + ': ' + o.n); return;
   }
   if(!opts.length){ modal(head + gl + '<div class="btnRow"><button class="btn" id="mOk">계속 →</button></div>'); renderSide(); await autoOk(readMs()); closeModal(); return; }
@@ -3695,10 +3695,10 @@ async function rlClose(ms){ $('#mOk').classList.remove('hidden'); await autoOk(m
    글 길이에 따라 7~10초 떠 있다(50자까지 7초, 110자부터 10초). 결산·도착 창은 줄이 많아 15초까지. [계속]을 누르면 바로, [📌 더 읽기]를 누르면 멈춘다. */
 function readMs(long){ const b = $('#mBox'); if(!b) return 7000; let n = 0; b.querySelectorAll('.newsMsg,.voice,.will,.jailBox,.mGrid p,.ledger td:first-child').forEach(e => n += e.textContent.trim().length);
   return clamp(7000 + (n - 50) * 50, 7000, long ? 15000 : 10000); }
-/* 컴퓨터 차례의 창: 누르지 않아도 3초 뒤 저절로 넘어간다 ([컴퓨터 빠르게]를 켜면 0.7초) */
-const AI_MS = 3000;
-function aiOk(){
-  const ok = $('#mOk'); if(!ok) return Promise.resolve(); const ms = FAST ? 700 : AI_MS, row = ok.parentNode; row.classList.add('autoRow');
+/* 컴퓨터 차례의 창: 누르지 않아도 3초 뒤 저절로 넘어간다. 컴퓨터가 무언가를 고른 창(카드 결심·갈림길·대 잇기)은 5초 ([컴퓨터 빠르게]를 켜면 0.7초) */
+const AI_MS = 3000, AI_PICK_MS = 5000;
+function aiOk(pick){
+  const ok = $('#mOk'); if(!ok) return Promise.resolve(); const ms = FAST ? 700 : pick ? AI_PICK_MS : AI_MS, row = ok.parentNode; row.classList.add('autoRow');
   ok.className = 'btn pinBtn'; ok.textContent = '바로 넘기기 ⏭'; row.insertAdjacentHTML('afterbegin', '<span class="aiNote">🤖 컴퓨터 차례예요. 저절로 넘어갑니다.</span><span class="autoBar"><i></i></span>');
   return new Promise(res => { let left = ms, last = performance.now(), end = false; const bar = row.querySelector('.autoBar i'); ok.onclick = () => { end = true; };
     const iv = setInterval(() => { const n = performance.now(); if(!isPaused()) left -= n - last; last = n; bar.style.width = Math.max(0, left / ms * 100) + '%'; if(left <= 0 || end || !ok.isConnected){ clearInterval(iv); res(); } }, 60); }); }
@@ -3765,7 +3765,7 @@ async function laneFlow(P, i){
   log(P.fam + ': ' + ln.n + (msg ? ' — ' + msg : ''));
   if(msg){ if(!P.ai || !FAST){ modal('<div class="kick">' + esc(P.fam) + '</div><h2>' + esc(ln.n) + '</h2>' + (rl || '') + '<div class="newsMsg">' + fmt(msg) + '</div><div class="btnRow"><button class="btn" id="mOk">계속 →</button></div>', 'notice'); renderSide();
     if(!rl) (/세 배|45냥|도망칠|풀려|유학/.test(msg) ? sGood : /잃|빼앗|붙잡|들켜/.test(msg) ? sBad : sPage)();
-    if(P.ai) await aiOk(); else await autoOk(readMs()); closeModal(); } }
+    if(P.ai) await aiOk(true); else await autoOk(readMs()); closeModal(); } }
   renderSide(); renderTokens();
 }
 
@@ -3812,7 +3812,7 @@ async function genFlow(P){
     ch = L[await pickFrom('#mBox .opt')]; modalCB = null; }
   const msgs = applyHeir(G, P, ch, R); if(!P.ai) await drainRolls(P); else P.rolls = [];
   if(msgs.length && (!P.ai || !FAST)){ modal('<div class="kick">' + esc(P.fam) + ' · ' + (P.gen + 1) + '대 가장</div><h2>👪 ' + esc(ch.n) + '(이)가 집안을 잇다</h2>' + msgs.map(m => '<div class="newsMsg">' + fmt(m) + '</div>').join('') + '<div class="btnRow"><button class="btn" id="mOk">계속 →</button></div>', 'notice');
-    /양인|해방|양반으로/.test(msgs.join('')) ? sGood() : sPage(); if(P.ai) await aiOk(); else await autoOk(readMs()); }
+    /양인|해방|양반으로/.test(msgs.join('')) ? sGood() : sPage(); if(P.ai) await aiOk(L.length > 1); else await autoOk(readMs()); }
   await cardFlow(P, reviewCard(G, P)); renderSide();
   P.gen++; await talentFlow(P, (P.gen) + '대 가장의 재주 룰렛'); P.gen--;
   await jobFlow(P, P.gen + 1 + '대 가장의 생업 고르기');
