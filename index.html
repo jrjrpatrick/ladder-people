@@ -1083,6 +1083,56 @@ body.tut .rollBox .wh{width:min(250px,60vw,34dvh)!important;height:auto;aspect-r
 #side .pc .pcH .tok{width:40px;height:40px;font-size:18px}#side .pc .pcH .tok img+b{width:17px;height:17px;font-size:11px}.midTok .tok{width:54px;height:54px}.midTok .tok img+b{width:19px;height:19px;font-size:12px}
 @media(max-width:980px){#board.one .meTok.oth{--h:80px}}
 @media(max-width:600px){#board.one .meTok{--st:36px;bottom:70%}#board.one .meTok.oth{--h:70px}#board.one .meTok.oth .meFlag{font-size:14px;padding:2px 8px 3px}#board:not(.one) .meTok{--st:22px}#board:not(.one) .meTok.oth{--h:42px}#board:not(.one) .meTok.oth .meFlag{font-size:10px;padding:0 5px 1px}#side .pc .pcH .tok{width:34px;height:34px}.midTok .tok{width:42px;height:42px}}
+
+/* 튜토리얼: 주사위가 구르거나 말이 걷는 동안에도 다른 단계와 똑같이 그 자리만 밝게 비춘다(말풍선은 숨김) */
+#coach.look .cBox{opacity:0;pointer-events:none}@media(min-width:981px){body.tut #throwShow{min-width:190px}}
+
+/* ================= 10차: 인터페이스 다듬기 ================= */
+/* ① 창의 단추는 늘 보이게, 룰렛은 낮은 화면에서 판과 글을 나란히 */
+#mBox .btnRow{position:sticky;bottom:-20px;z-index:4;margin:8px -10px -20px;padding:8px 10px 18px;background:linear-gradient(180deg,rgba(243,231,204,0),#f3e7cc 26%)}
+.moreHint{position:sticky;bottom:calc(-20px + var(--up,0px));z-index:5;display:none;width:calc(100% + 20px);margin:-58px -10px -20px;height:58px;padding:16px 0 0;align-items:center;justify-content:center;font:inherit;font-family:var(--disp);font-size:15.5px;color:#8d1d14;background:linear-gradient(180deg,rgba(240,228,199,0),rgba(240,228,199,.97) 48%);border:0;cursor:pointer}.moreHint.on{display:flex}
+.mBox.rollBox{display:flex;flex-direction:column}.rlSide{display:contents}.rollBox .rlSide>*{order:1}.rollBox .whWrap{order:2;width:100%}.rollBox .btnRow{order:3}.rollBox .moreHint{order:4}
+.wh{width:min(380px,74vw,max(190px,calc(100vh - 450px)));width:min(380px,74vw,max(190px,calc(100dvh - 450px)))}
+@media(min-width:760px) and (max-height:900px){
+ .mBox.rollBox{flex-direction:row;align-items:stretch;gap:20px;width:min(940px,100%)!important}
+ .rollBox .rlSide{display:flex;flex-direction:column;justify-content:center;flex:1 1 0;min-width:0;order:2}.rollBox .whWrap{order:1;flex:0 0 54%;width:auto;margin:0;align-content:center}
+ .rollBox .btnRow{position:static;background:none;margin:16px 0 0;padding:0}.rollBox p{margin:8px 0;line-height:1.55}.rollBox .odds{flex-direction:column;align-items:center;margin:8px 0}.rollBox .teachLine{text-align:left}.rollBox .moreHint{display:none}
+ .wh,body.tut .rollBox .wh{width:min(400px,38vw,calc(100vh - 236px))!important;width:min(400px,38vw,calc(100dvh - 236px))!important}body.tut .rollBox .wh{width:min(340px,36vw,calc(100dvh - 320px))!important}
+}
+@media(min-width:760px) and (max-height:760px){
+ #modal{padding:50px 12px 14px}.mBox{max-height:calc(100vh - 70px);max-height:calc(100dvh - 70px);padding-top:14px}
+ .mBox .mGrid{grid-template-columns:minmax(0,27%) 1fr;gap:14px}.mBox h2{margin:2px 0 4px}.mBox .mGrid p{line-height:1.5;margin:4px 0}.teachLine{padding:6px 12px;font-size:15px;margin-bottom:8px}.ruleNote{margin-top:5px;padding:4px 10px}.optQ{margin:8px 0 4px!important}.opt{padding-top:8px;padding-bottom:8px}
+ body.mOpen #toast{top:auto;bottom:4px;font-size:14px;padding:6px 14px}
+}
+/* ③ 우리 집 형편 한 줄 */
+.optQ{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 14px;position:sticky;top:-20px;z-index:3;background:#f6ecd4;margin-left:-6px!important;margin-right:-6px!important;padding:5px 6px}
+.wallet{display:inline-flex;flex-wrap:wrap;align-items:center;gap:3px 11px;font-family:var(--sans);font-size:15.5px;font-weight:500;color:#3a2413;background:#fffaf0;border:1.5px solid #d6b678;border-radius:14px;padding:4px 12px}.wallet em{font-style:normal;font-family:var(--disp);color:#8d1d14}.wallet b{font-size:17px;color:#8d1d14}.wallet .st{border:1.5px solid;border-radius:999px;padding:0 9px;font-size:14px}.wallet .debt{color:#b3241c}.stw{white-space:nowrap}
+/* ⑦ 못 고르는 것은 뒤로, 이유는 또렷하게 */
+.noHead{font-family:var(--disp);font-size:15.5px;color:#6a4a28;margin:6px 0 5px}.opt.no,.opt.no[disabled]{opacity:1;background:#eadfc6;border:1.5px dashed #b79f72;color:#5a4426}.opt.no .k{background:#9a8560;color:#fff8e6}.opt.no b{color:#5a4426}.opt.no small{color:#6a5535}.opt.no[disabled] .cost{background:#f7dfd6;color:#7d160e;font-weight:500}.opt.no .cost b{display:inline;font-size:inherit;color:#a3180f;font-weight:800}
+/* ⑥ 생업 */
+.jobs{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}.job{padding:10px}.job b{font-size:16.5px}.job small{font-size:14px}.job .pic{aspect-ratio:16/9}.jobNo{margin-top:10px}.jobNo ul{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px}.jobNo li{background:#eadfc6;border-radius:10px;padding:7px 12px;font-size:14.5px;color:#5a4426;display:flex;flex-direction:column}.jobNo li span{color:#8d1d14;font-weight:700}.jobNo li small{font-size:13px;color:#6a5535}
+/* ② 점수표: 합계를 이름 옆에 */
+.scoreT th{vertical-align:bottom;white-space:nowrap}.scoreT th small{display:block;font-size:13px;font-weight:400;color:#6b5636;white-space:normal;min-width:86px;line-height:1.35}.scoreT td small{font-size:13.5px}.scoreT .sum{background:#fff1c4;text-align:center}.scoreT td.sum b{font-size:21px;color:#8d1d14}.scoreT tr.top td.sum{background:#f3cf72}.swipe{display:none;font-size:14px;color:#6b5636;margin:6px 0}
+@media(max-width:760px){.swipe{display:block}.scoreT td{white-space:nowrap}.scoreT tr>:first-child{position:sticky;left:0;z-index:1;background:#f7eed9;min-width:96px;width:96px}.scoreT tr>.sum{position:sticky;left:96px;z-index:1;min-width:56px;box-shadow:3px 0 5px rgba(90,60,20,.18)}}
+/* ④ 집안 카드: 남은 시간 띠는 위에 */
+.readMsg{position:sticky;top:8px;bottom:auto;z-index:8;margin:6px auto 22px;padding:8px 18px;width:fit-content;max-width:min(700px,calc(100vw - 32px));animation:readEdge 1s ease-in-out infinite alternate}.readMsg b{font-size:24px}@keyframes readEdge{to{border-color:#ffb300;box-shadow:0 0 0 5px rgba(255,42,26,.28)}}
+#suInner .mineCard{scroll-margin-top:96px}.goalTag{margin:2px 0 8px}
+@media(min-width:760px) and (max-height:820px){.bc .pic{aspect-ratio:16/8}.birthCards .goalTag{font-size:15px;padding:7px 12px;line-height:1.42}#setup .suInner{padding-top:12px}}
+@media(max-width:760px){.readMsg{top:56px;font-size:16.5px;padding:7px 14px}.readMsg b{font-size:20px}#suInner .mineCard{scroll-margin-top:134px}}
+/* ⑪ 작은 글씨 */
+.tagH,.tagR{font-size:13.5px}.card .tie{font-size:13.5px}.note,.cnt{font-size:13.5px!important}.form .room{font-size:15px}.pcS.small,.pcS .due{font-size:13.5px}.pcS .st{font-size:13.5px}.midD,.midD span,.midR{font-size:13.5px!important}.aw small{font-size:13.5px!important}.linkTxt{font-size:13.5px}#ver{color:#6b5636}
+@media(max-width:600px){#board.one .stone>.tile .passTag,#board.one .tile .passTag{font-size:10.5px;line-height:1.15;padding:1px 3px;margin-top:0;letter-spacing:-.08em}#board.one .stone>.tile .yr{font-size:10.5px;line-height:1;margin-top:0}#board.one .stone>.tile.lg .ic,#board.one .stone>.tile.lg .ic img{width:22px;height:22px}.midD,.midD span{font-size:12.5px!important}}
+/* ⑫ 금색 딱지는 진한 글씨 */
+.odds span{font-size:15px}.odds .dk{color:#2a1605}
+/* ⑭ 자식 핀: 크게, 글자를 넣어서 */
+.pin{display:inline-grid;place-items:center;flex:none;width:21px;height:21px;border:1.5px solid #fff6dc;font:700 12.5px/1 var(--sans);font-style:normal;color:#fff;letter-spacing:0;text-shadow:none}.pin.dk{color:#2a1605}.pin.wife{background:#c2456a}.pin.big{width:27px;height:27px;font-size:15px}.meFlag .pins{gap:1px;margin-left:1px!important}.meFlag .pin{width:18px;height:18px;font-size:11.5px;border-width:1px}
+@media(max-width:600px){.meFlag .pin{width:16px;height:16px;font-size:10.5px}}
+.opt b .pin.big{display:inline-grid;width:27px;min-width:27px;height:27px;padding:0}
+@media(max-width:760px){.mBox.ask .mGrid .pic{max-height:12vh}.mBox.ask .mGrid{gap:6px}.wh{width:min(380px,74vw,max(186px,calc(100vh - 570px)));width:min(380px,74vw,max(186px,calc(100dvh - 570px)))}.odds span{font-size:14px;padding:2px 9px}
+ .jobs{grid-template-columns:1fr}.job{display:grid;grid-template-columns:78px 1fr;column-gap:12px;row-gap:1px;padding:8px 10px}.job .pic{grid-row:1/span 6;aspect-ratio:1;margin:0;align-self:start}.job>:not(.pic){grid-column:2}.job .pic .fb{font-size:30px}}
+@media(max-width:760px) and (max-height:700px){.rollBox .teachLine,.rollBox p{display:none}.wh{width:min(380px,66vw,max(170px,calc(100dvh - 400px)))}}
+#turnBox .tok img+b{color:#fff;font-size:11px;line-height:1}
+@media(max-width:370px){#board.one .stone>.tile .passTag{font-size:9.5px}#board.one .stone>.tile .yr{font-size:9.5px}#board.one .stone>.tile .ic,#board.one .stone>.tile .ic img{width:22px;height:22px}}
 </style></head><body>
 <div id="bg"></div>
 
@@ -2412,11 +2462,14 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp
 /* 돈·곡식 표시: +N냥 → N냥 획득, −N냥 → N냥 지불 */
 const moneyWords = t => String(t).replace(/[+＋](\d+)\s?(냥·석|냥|석)/g, '$1$2 획득').replace(/(^|[^\d~])[−-](\d+)\s?(냥·석|냥|석)/g, '$1$2$3 지불');
 const wonTxt = (v, u) => v > 0 ? v + (u || '냥') + ' 획득' : v < 0 ? (-v) + (u || '냥') + ' 지불' : '';
-const fmt = s => moneyWords(esc(s)).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/&lt;br&gt;/g, '<br>');
+/* 재주 그림에는 늘 글자를 붙인다: 📖4 → 📖 글 4 */
+const STATW = {'📖':'글', '💪':'힘', '🧮':'셈'};
+const statWords = s => String(s).replace(/(📖|💪|🧮)\s?(?=\+?\d|[을이를])/gu, (m, i) => i + '\u00a0' + STATW[i] + ' ').replace(/([글힘셈]) (?=[을이를])/g, '$1');
+const fmt = s => statWords(moneyWords(esc(s))).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/&lt;br&gt;/g, '<br>');
 const pick = a => a[Math.floor(Math.random()*a.length)];
 const rnd = (a,b) => a + Math.random()*(b - a);
 let toastT = null;
-function toast(msg, ms){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), ms || 3800); }
+function toast(msg, ms){ if(document.getElementById('midOv')) return; /* 중간 발표 중에는 단추를 가리지 않게 알림을 띄우지 않는다 (기록에는 남는다) */ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), ms || 3800); }
 const ls = { get(k,d){ try{ const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); }catch(e){ return d; } }, set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} } };
 const nowStr = t => { const d = new Date(t); const p = n => String(n).padStart(2,'0'); return d.getFullYear() + '-' + p(d.getMonth()+1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()); };
 
@@ -2507,7 +2560,7 @@ const HOUSE = [{n:'집 없음', v:0, img:'house_1'}, {n:'움막', v:2, img:'hous
 const HOUSE_COST = {1:2, 2:8, 3:12, 4:20};
 const DOCS = {land:{n:'땅문서', img:'doc_land'}, gm:{n:'공명첩', img:'doc_gongmyeong'}, sok:{n:'속량 문서', img:'doc_sokryang'}, jokbo:{n:'족보', img:'doc_jokbo'}, hong:{n:'홍패', img:'doc_hongpae'}};
 
-const GOALV = {dolsoe:EV('gd', 6), kim:EV('gk', 18), park:EV('gp', 4), lee:EV('gl', 6), choi:EV('gc', 55), han:EV('gh', 30), jeong:EV('gj', 66)}; /* 집안 목표의 기준 값 (목표 달성률이 비슷하도록 시뮬레이션으로 맞춤) */
+const GOALV = {dolsoe:EV('gd', 5), kim:EV('gk', 13), park:EV('gp', 4), lee:EV('gl', 5), choi:EV('gc', 55), han:EV('gh', 25), jeong:EV('gj', 58)}; /* 집안 목표의 기준 값 (목표 달성률이 비슷하도록 시뮬레이션으로 맞춤) */
 /* w = 선생님 방의 기본 뽑기 가중치 (2026-11-04: 양반↓·유학↑↑·중인·서얼≈·상민↓·노비↓가 나오고, 집안별 목표 달성률·종합 1등 확률 차이가 10%p 안이 되도록 시뮬레이션으로 맞춤) */
 const CARDS = [
   {id:'dolsoe', fam:'돌쇠네', tk:'돌', color:'#8b6b52', st:'nobi_s', money:4, grain:2, land:0, rent:0, honor:0, g:0, h:3, s:1, job:'oegeo', house:1, w:5, img:'birth_dolsoe',
@@ -2785,7 +2838,7 @@ function jobOpts(P, free){ return JOB_ORDER.filter(k => k !== P.job && JOBS[k].o
 /* 혼인 STOP: 혼처 카드 */
 function marryOpts(P){
   const before1731 = P.pos < JONGMO_I;
-  const L = [O('m_same', '같은 처지의 집안과 혼인', '혼수 2냥. 아내가 길쌈으로 장날마다 +1냥.', 2, !P.wife, () => { P.wife = true; P.wifeFree = !isNobi(P.st); return '이웃 마을 같은 처지의 집안과 혼인했다.'; })];
+  const L = [O('m_same', '같은 처지의 집안과 혼인', '혼수 2냥(곡식도 된다). 아내가 길쌈으로 장날마다 +1냥.', 2, !P.wife, () => { P.wife = true; P.wifeFree = !isNobi(P.st); return '이웃 마을 같은 처지의 집안과 혼인했다.'; }, 'a')]; /* 혼수는 곡식으로도 낼 수 있다: 돈이 없어 혼인을 못 하는 일이 너무 잦았다 */
   if(isNobi(P.st)) L.push(O('m_free', '양인 집안의 딸과 혼인', before1731 ? '아직은 부모 한쪽만 노비여도 자식은 노비다(일천즉천). 1731년부터 달라진다.' : '노비종모법! 어머니가 양인이면 자식은 양인으로 태어난다.', 4, !P.wife,
     () => { P.wife = true; P.wifeFree = true; return before1731 ? '양인 집안의 딸과 혼인했다. 하지만 아직 법은 아이를 노비로 정한다…' : '양인 집안의 딸과 혼인했다. 우리 아이는 양인으로 태어날 것이다!'; }));
   else L.push(O('m_up', '한 단계 높은 집안과 혼인', '혼수 8냥. 인정 +6. (인정 30 체면선 이상)', 8, !P.wife && P.honor >= RULE.faceLine, () => { P.wife = true; P.wifeFree = true; P.honor += 6; return '우리보다 형편이 나은 집안과 사돈이 되었다.'; }));
@@ -2941,7 +2994,7 @@ function landCard(G, P, landing){
       card.txt = P.wife ? '이미 혼인한 가장이다. 잔치에 손님으로 다녀왔다.' : '중매쟁이가 혼처 카드를 들고 왔다. 어느 집안과 혼인할까?';
       card.opts.push(...marryOpts(P)); break;
     case 'baby': card.title = '자식'; card.img = 'stop_birth';
-      if(!P.wife){ card.txt = '아직 혼인하지 않아 아이가 없다. 아이가 없으면 대를 이을 때 양자를 들여야 한다.'; break; }
+      if(!P.wife){ card.txt = '아직 혼인하지 않아 아이가 없다. 아이가 없으면 대를 이을 때 양자를 들여야 한다. (' + ADOPT.cost + '냥' + (adoptPen(P) ? ', 인정 −' + ADOPT.honor : '') + ')'; break; }
       { const n = (P.kids.length < 3 ? 1 : 0) + (P.kids.length < 2 && pct(R, .4) ? 1 : 0); const st = kidStatus(P);
         for(let k = 0; k < n; k++) P.kids.push({st, edu:0});
         card.txt = n ? '대문에 금줄을 걸었다. 아이 ' + n + '명이 태어났다! (자식 핀 +' + n + ')' : '집안이 아이들로 북적인다.';
@@ -3106,14 +3159,17 @@ function settle(G, P){
 }
 /* 자식이 태어난 뒤 집안 신분이 바뀌면(둘 다 노비가 아닐 때) 지금 집안의 신분을 보여 준다 */
 const kidSt = (P, k) => !isNobi(k.st) && !isNobi(P.st) ? P.st : k.st;
+/* 양자: 혼인해서 자식을 두는 것보다 불리해야 한다. 늘 3냥이 들고(모자라면 빚), 혼인하지 않은 집은 인정도 깎인다(노비는 인정이 없다). 유학·양반의 인정 +5는 없앴다 */
+const ADOPT = {cost:EV('xc', 3), honor:EV('xh', 5)};
+const adoptPen = P => !P.wife && !isNobi(P.st) ? ADOPT.honor : 0;
 function heirChoices(P){
   const L = P.kids.map((k, n) => { const risk = !isNobi(P.st) && isNobi(k.st); return {k:'kid' + n, kid:k, risk, n:(n + 1) + '째 자식', d:ST[kidSt(P, k)].n + (k.edu ? ' · 서당 ' + k.edu + '번' : '') + (risk ? ' · ⚠ 아직 노비 문서에 있다. 고르면 우리 집은 다시 노비가 된다!' : ''), cost:0}; });
-  if(!L.length || (isUpper(P.st) && !v2('4')) || (!isNobi(P.st) && P.kids.every(k => isNobi(k.st)))) L.push({k:'adopt', n:'큰집 조카를 양자로 들이기', d:isUpper(P.st) ? '양반들처럼 아버지 쪽 핏줄로 대를 잇는다. (인정 +5)' : '자식이 없어 친척 아이를 들여 대를 잇는다.', cost:L.length ? 3 : 0, kid:{st:P.st, edu:0}});
+  if(!L.length || (isUpper(P.st) && !v2('4')) || (!isNobi(P.st) && P.kids.every(k => isNobi(k.st)))) L.push({k:'adopt', n:'큰집 조카를 양자로 들이기', d:(L.length ? '노비 문서에 오른 자식 대신 친척 아이로 대를 잇는다.' : '자식이 없어 친척 아이를 들여 대를 잇는다.') + (adoptPen(P) ? ' 혼인하지 않은 가장은 어른 대접을 받기 어려웠다. (인정 −' + ADOPT.honor + ')' : isNobi(P.st) ? ' 신분은 그대로 노비다.' : ''), cost:ADOPT.cost, must:!L.length, kid:{st:P.st, edu:0}});
   return L;
 }
 function applyHeir(G, P, ch, R){
   const msgs = []; const kid = ch.kid;
-  if(ch.k === 'adopt'){ P.money -= ch.cost; P.adopt = true; if(isUpper(P.st)){ P.honor += 5; } msgs.push('양자를 들여 대를 이었다.'); }
+  if(ch.k === 'adopt'){ const pen = adoptPen(P); P.money -= ch.cost; P.adopt = true; P.honor -= pen; msgs.push('양자를 들여 대를 이었다. (−' + ch.cost + '냥' + (pen ? ', 인정 −' + pen : '') + ')'); }
   if(!isNobi(P.st) && isNobi(kid.st)){ const was = ST[P.st].n; P.st = kid.st; P.exempt = false; P.honor = 0; P.office = null; P.passed = false; P.meth.push('노비 자식이 대를 이음'); if(!JOBS[P.job].ok(P)) P.job = 'oegeo';
     msgs.push('⛓ 노비인 자식이 가장이 되었다. (' + (P.pos <= JONGMO_I ? '일천즉천' : '노비종모법: 어머니를 따름') + ') 우리 집안은 ' + was + '에서 **' + ST[P.st].n + '**로 내려가 노비 문서에 올랐다…'); }
   if(isNobi(P.st) && !isNobi(kid.st)){ setFree(P, '양인과 혼인(노비종모법)'); P.freeGen = P.gen + 1; msgs.push('노비종모법에 따라 양인 어머니에게서 난 자식이 가장이 되었다. 우리 집안은 이제 **양인(상민)**이다! 처음으로 성씨를 갖게 되었다. (이제 군포를 낸다)'); }
@@ -3165,6 +3221,9 @@ function aiPickOpt(P, opts, R){
   const fo = opts.find(o => o.force && o.ok); if(fo) return fo;
   const can = opts.filter(o => canPay(P, o) && !o.nobiKid);
   const pref = (AI_GOAL[P.card] || []).concat(['b_gm', 'b_jokbo', 's_napsok', 'b_fake', 'm_free', 'm_noble', 'x_marry', 's_napsok', 's_sok', 's_mungwa', 's_mugwa', 's_japgwa', 's_gm', 'j_gaekju', 's_petition', 's_jokbo', 'm_up', 'm_same', 's_seowon', 's_edu', 'j_yeokgwan', 'j_deokdae', 'j_jangin', 'j_bobusang', 'j_jajak', 'j_hunjang', 'e_house', 's_won', 's_self', 'e_land', 's_bribe', 'j_sojak', 'e_wage']);
+  /* 혼인은 되도록 한다: 자식이 없으면 양자를 들여야 해서 손해다 (노비 집안은 예전 그대로) */
+  const wed = isNobi(P.st) ? [] : can.filter(o => /^(m_|x_marry)/.test(o.id)); if(wed.length && R() < EV('wr', .95)){ const w = k => wed.find(o => o.id === k), left = o => P.money - o.cost;
+    const o = (w('m_noble') && left(w('m_noble')) >= 3 && w('m_noble')) || (w('m_up') && left(w('m_up')) >= 4 && w('m_up')) || (w('x_marry') && left(w('x_marry')) >= 3 && w('x_marry')) || w('m_same'); if(o) return o; }
   const ranked = can.filter(o => (o.cost === 0 || ((o.pay || 'm') === 'm' ? P.money - o.cost >= 3 : true)) && !/e_sell/.test(o.id) && !(isUpper(P.st) && o.id === 's_japgwa') && pref.includes(o.id) && !(o.id.startsWith('j_') && jobPen(P, o.id.slice(2)) > 0) && !(P.card === 'lee' && P.job !== 'gaekju' && /s_gm|s_bribe|s_jokbo|s_napsok/.test(o.id)) && !(P.card === 'han' && P.st === 'jungin' && /b_jokbo|s_jokbo|b_fake|s_bribe/.test(o.id))).sort((a, b) => pref.indexOf(a.id) - pref.indexOf(b.id));
   if(!ranked.length) return null;
   return R() < .75 ? ranked[0] : ranked[Math.floor(R() * ranked.length)];
@@ -3230,7 +3289,7 @@ function endingOf(P){
 /* ---------- 1858 호적 발표식: 종합 1등 · 부자상 · 인정상 · 사다리상 ---------- */
 /* 종합 점수 (2026-11-04 균형 조정: 집안마다 종합 1등 확률·목표 달성률이 10%p 안으로 비슷하도록 시뮬레이션으로 맞춤)
    사다리는 내려가면 0점(몰락했다가 돌아와도 감점 없음). adj = 출발 보정 점수 */
-const SCORE = {house:[0, 2, 5, 9, 14], assetDiv:3, assetMax:12, rankPt:0, honorDiv:4, honorMax:20, ladderPt:6, goalPt:30, officePlus:0, freeEarly:10, freeMid:5, adj:{maksun:EV('am', 4), kim:EV('ak', 6), park:EV('ap', 4), lee:EV('al', 6), choi:EV('ac', 3), han:EV('ah', 6), jeong:EV('aj', 2), dolsoe:EV('ad', 0)}};
+const SCORE = {house:[0, 2, 5, 9, 14], assetDiv:3, assetMax:12, rankPt:0, honorDiv:4, honorMax:20, ladderPt:6, goalPt:30, officePlus:0, freeEarly:10, freeMid:5, adj:{maksun:EV('am', 4), kim:EV('ak', 8), park:EV('ap', 5), lee:EV('al', 4), choi:EV('ac', 2), han:EV('ah', 4), jeong:EV('aj', 2), dolsoe:EV('ad', 1)}};
 function scoreOf(P){
   const c = CARDS.find(x => x.id === P.card); const A = assets(P); const climb = ST[P.st].rank - ST[P.st0].rank + (SCORE.officePlus && ((P.passGens && P.passGens.length) || P.geomseo) ? 1 : 0);
   const parts = {asset:Math.max(0, Math.min(SCORE.assetMax, Math.round(A / SCORE.assetDiv))), rank:ST[P.st].rank * SCORE.rankPt, honor:Math.min(SCORE.honorMax, Math.round(P.honor / SCORE.honorDiv)), ladder:Math.max(0, climb) * SCORE.ladderPt, house:Math.max(0, (SCORE.house[P.house] || 0) - (SCORE.house[P.house0 != null ? P.house0 : P.house] || 0)), free:P.selfFree === 'early' ? SCORE.freeEarly : P.selfFree === 'mid' ? SCORE.freeMid : 0, goal:c.goalOk(P) ? SCORE.goalPt : 0, adj:SCORE.adj[P.card] || 0};
@@ -3270,7 +3329,7 @@ function oneMove(G, P, pol){
 }
 const AI = {lane:aiPickLane, opt:aiPickOpt, heir:aiPickHeir, job:aiPickJob};
 function newGame(cards, R, move){ const G = {players:cards.map((c, k) => newPlayer(c, {idx:k})), move:'dice', gm:{[IDX('famine')]:RULE.gmStock}, R, cur:0}; return G; }
-if(typeof module !== 'undefined') module.exports = {ZEND, ZSTART, BONUS, arrivalBonus, eventRelevant, optMugwa, optMungwa, aiEstate, estateCard, forceSell, kidStatus, heirChoices, applyHeir, examP, munOK, passShow, landCard, taxDue, canPay, payCost, costTxt, buyOpts, royalOffer, royalAccept, seolMun, isNoble, canExam, GONGNO_I, reviewCard, OFFICE, ZPER, IDX, JONGMO_I, ST, CARDS, JOBS, JOB_ORDER, HOUSE, DOCS, SP, LAST, ZONES, ENDINGS, END_ORDER, endText, RULE, SCORE, AI, newGame, newPlayer, autoTurn, endingOf, landCard, laneChoices, enterLane, passSpace, settle, heirChoices, applyHeir, finishGen, talentRoll, checkDisguise, aiPickOpt, aiPickLane, aiPickHeir, aiPickJob, throwDice, stepsPlan, isNobi, isUpper, ZONE_OF, WEATHER, assets, scoreOf, awards, waitSpin, jobOpts, will, throwYut, throwOf, statEvent, DIE_FACES};
+if(typeof module !== 'undefined') module.exports = {ADOPT, adoptPen, ZEND, ZSTART, BONUS, arrivalBonus, eventRelevant, optMugwa, optMungwa, aiEstate, estateCard, forceSell, kidStatus, heirChoices, applyHeir, examP, munOK, passShow, landCard, taxDue, canPay, payCost, costTxt, buyOpts, royalOffer, royalAccept, seolMun, isNoble, canExam, GONGNO_I, reviewCard, OFFICE, ZPER, IDX, JONGMO_I, ST, CARDS, JOBS, JOB_ORDER, HOUSE, DOCS, SP, LAST, ZONES, ENDINGS, END_ORDER, endText, RULE, SCORE, AI, newGame, newPlayer, autoTurn, endingOf, landCard, laneChoices, enterLane, passSpace, settle, heirChoices, applyHeir, finishGen, talentRoll, checkDisguise, aiPickOpt, aiPickLane, aiPickHeir, aiPickJob, throwDice, stepsPlan, isNobi, isUpper, ZONE_OF, WEATHER, assets, scoreOf, awards, waitSpin, jobOpts, will, throwYut, throwOf, statEvent, DIE_FACES};
 /* ============ 「사다리를 오르는 사람들」 ④ 인생게임판 화면 ============ */
 const VERSION = '판 2026-12-17 인생게임';
 const R = Math.random;
@@ -3303,8 +3362,11 @@ const pieceOf = st => isNobi(st) ? 1 : st === 'sangmin' ? 2 : (st === 'jung' || 
 const PIECE = {}; [1, 2, 3, 4].forEach(k => findImg('piece_' + k).then(u => { PIECE[k] = u; if(G && !$('#game').classList.contains('hidden')) renderTokens(); }));
 function tokHTML(P, cls){ const u = PIECE[pieceOf(P.st)];
   return '<span class="tok ' + (cls || '') + '" style="--c:' + P.color + '" title="' + esc(P.fam) + '">' + (u ? '<img src="' + u + '" alt="">' : '') + '<b>' + P.tk + '</b></span>'; }
-function pinsHTML(P){ return '<span class="pins">' + (P.wife ? '<i class="pin wife" title="아내"></i>' : '') + P.kids.map(k => '<i class="pin" style="background:' + STC[kidSt(P, k)] + '" title="자식 · ' + esc(ST[kidSt(P, k)].n) + '"></i>').join('') + '</span>'; }
-const statsTxt = P => STAT.g.ico + P.g + ' ' + STAT.h.ico + P.h + ' ' + STAT.s.ico + P.s;
+/* 자식 핀: 색만으로 구별하지 않도록 신분의 첫 글자를 넣는다 */
+const PIN_TK = {nobi_s:'노', nobi_g:'노', sangmin:'상', jungin:'중', jung:'중', seol:'서', yuhak:'유', yangban:'양', gwonse:'권'};
+const pinOne = (st, big) => '<i class="pin' + (big ? ' big' : '') + (st === 'yuhak' ? ' dk' : '') + '" style="background:' + STC[st] + '" title="자식 · ' + esc(ST[st].n) + '">' + (PIN_TK[st] || '') + '</i>';
+function pinsHTML(P){ return '<span class="pins">' + (P.wife ? '<i class="pin wife" title="아내">♥</i>' : '') + P.kids.map(k => pinOne(kidSt(P, k))).join('') + '</span>'; }
+const statsTxt = P => ['g', 'h', 's'].map(k => '<span class="stw">' + STAT[k].ico + STAT[k].n + ' <b>' + P[k] + '</b></span>').join(' ');
 
 /* ================= 낱말 풀이 (학습지에 없는 말) ================= */
 const GLOSS = {
@@ -3387,7 +3449,7 @@ const LADDER = {
 };
 const ST_LADDER_ORDER = ['nobi_s', 'nobi_g', 'sangmin', 'jungin', 'seol', 'yuhak', 'yangban', 'gwonse'];
 function ladderHTML(st, cls){ const L = LADDER[st] || LADDER.sangmin;
-  return '<div class="ladderBox ' + (cls || '') + '"><div class="lbHead">🪜 ' + esc(ST[st].n) + ' → ' + L.to + ' : 신분 상승 방법</div><ul>' + L.items.map(x => '<li>' + x + '</li>').join('') + '</ul>' + (L.warn ? '<p class="lbWarn">⚠ ' + L.warn + '</p>' : '') + '</div>'; }
+  return '<div class="ladderBox ' + (cls || '') + '"><div class="lbHead">🪜 ' + esc(ST[st].n) + ' → ' + L.to + ' : 신분 상승 방법</div><ul>' + L.items.map(x => '<li>' + statWords(x) + '</li>').join('') + '</ul>' + (L.warn ? '<p class="lbWarn">⚠ ' + L.warn + '</p>' : '') + '</div>'; }
 /* ================= 💰 돈 버는 법 (도움말): 플레이어의 지금 상황에 맞춰 보여 준다 ================= */
 const FARM_J = {oegeo:1, sojak:1, jajak:1};
 const LANE_MONEY = ['🌱 모내기법 길: 올해 풍년 +5 · 보통 +3 · 가뭄 −2냥, 그 뒤 추수 수확이 커진다 / 옛 방식 +2냥',
@@ -3462,7 +3524,7 @@ function helpHTML(tab){
   let body = '';
   if(tab === 'how') body = '<ol class="hl"><li>🎲 <b>주사위</b>를 던진 만큼 말이 움직인다.</li><li>⏱ <b>제한 시간</b>: 주사위는 1대 <b>60초</b>, 2대 <b>40초</b>, 3~4대 <b>30초</b> 안에 던진다. <b>고르는 창은 창마다 60초</b>씩 새로 준다. 시간이 지나면 주사위는 저절로 던져지고, 고를 것은 <b>고를 수 있는 첫 번째</b>가 골라진다(집·땅 팔기는 저절로 고르지 않는다).</li><li><b>지나쳐도 적용</b>: ⛔ 역사 칸, 🏮 장날, 🌾 추수 마당, 💰 녹봉 지급, 👶 자식 칸, 🏛 과거 시험장은 <b>멈추지 않고 지나가기만 해도</b> 일이 생긴다. (과거 시험장은 볼 수 있는 시험이 있을 때만 창이 뜬다)</li><li><b>멈춰야 적용</b>: 🏫 서당, 📜 족보 장수, 🏡 집 짓기, ☁ 운, 🏢 아전은 딱 멈춰야 카드가 나온다.</li><li><b>멈춤 칸</b>: 💍 혼인, 🕯 대 잇기, 🏁 도착은 주사위 수가 남아도 반드시 멈춘다.</li><li>한 대(구역)는 한 가장의 일생: 생업으로 돈을 벌고 → 혼인 → 자식 → 대 잇기(유언·결산·호적 심사) → 다음 대.</li><li><b>🏡 재산 정리</b>: 대 잇기 때 세금을 낸 뒤 대마다 한 번, 집을 고치거나 땅을 사고, 집·땅을 팔 수 있다. 세금을 못 내면 땅 → 집 순서로 헐값에 강제 처분되고, 그래도 모자라면 옥에 갇힌다.</li><li>💸 <b>빚</b>: 돈이 0냥 아래로 내려가면 빚이다. 빚이 있으면 돈 드는 일을 고를 수 없고, 대 잇기 때 <b>빚부터 갚는다</b>(곡식 → 땅 → 집 순서로 팔기). 그래도 못 갚으면 인정 −5.</li><li><b>세금은 대마다 결산</b>: 🧵 군포(상민, 1대 4냥 → 1750년 균역법 뒤 2냥) · ⛓ 신공(노비, 사노비 6냥, 공노비 1대 5냥 → 2대 3냥 → 3대 2냥) · 🌾 전세(영정법, 땅 4마지기마다 1냥어치) · 🍚 대동미(대동법, 땅 2마지기마다 1냥어치) · 🌾 <b>결작</b>(2대부터, 땅이 있으면 신분에 상관없이 땅 8마지기까지 1냥). 땅에 매긴 세금은 <b>게임용으로 실제보다 크게 잡은 값</b>이다. 서얼·기술직 중인·유학·양반·권세가는 군포가 없다. 19세기 ⛔ 삼정의 문란은 양반·권세가는 피하고 노비까지 피해를 본다.</li><li>1858년에 모두 도착하면 <b>호적 발표식</b> → 마지막에 <b>게임 소감</b>(새롭게 배운 점, 깨닫거나 느낀 점)을 <b>30자 이상</b> 쓴다.</li><li>판의 칸을 누르면 그 칸에서 무슨 일이 생기는지 미리 볼 수 있다.</li><li>🗺 판 위의 <b>작은 지도</b>에는 네 집의 자리가 보인다. <b>[전체 대 보기] · [지금 대 크게]</b> 단추로 화면을 바꾼다.</li><li><b>📜 실제 역사</b>는 정말 있었던 일이고, <b>🎲 게임 규칙</b>은 게임을 위해 정한 것이다. 둘을 구별해서 읽자.</li><li>⛓ 노비에서 벗어나면 <b>성씨</b>를 고른다. 집안 이름이 바뀌고, 먼저 낳은 자식도 함께 벗어난다.</li><li>고를 것이 없는 창은 글 길이에 따라 <b>7~10초</b> 뒤 <b>저절로 닫힌다</b>. <b>[계속]</b>을 누르면 바로 넘어가고, 더 읽고 싶으면 <b>[📌 더 읽기]</b>를 누른다.</li></ol>';
   if(tab === 'icons') body = '<div class="icG">' + [['🏮', '장날', '지나쳐도 생업 수입'], ['🌾', '추수 마당', '지나쳐도 수확·생업 수입'], ['💰', '녹봉 지급', '지나쳐도 녹봉(벼슬한 집만)'], ['⛔', '역사 칸', '지나쳐도 사건 카드'], ['👶', '자식', '지나쳐도 아이가 태어남(혼인했다면)'], ['💍', '혼인', '멈춤 칸, 혼처 고르기'], ['🕯', '대 잇기', '멈춤 칸, 결산·자식 고르기·호적 심사'], ['🔀', '갈림길', '지나갈 때 길 고르기'], ['🎲', '역전의 장터', '크게 벌거나 크게 잃는 길'], ['🏫', '서당', '자식 공부, 글 배우기, 상소'], ['🏛', '과거 시험장', '지나쳐도 잡과·무과·문과 (볼 수 있을 때만)'], ['📜', '족보 장수', '족보 사기(유학)'], ['🏡', '집 짓기', '집 고치기, 땅 사기'], ['☁', '운', '불운·행운 + 재주 기회'], ['🏢', '아전의 방', '호적 위조, 납속'], ['🎫', '공명첩·납속', '신분 사기, 집·땅 팔기'], ['📣', '소문', '실제 인물 이야기'], ['🛑', '멈춤 표지판', '반드시 멈추는 칸']].map(([a, b, c]) => '<div><span>' + a + '</span><b>' + b + '</b><small>' + c + '</small></div>').join('') + '</div>';
-  if(tab === 'screen') body = '<ul class="hl"><li>🪙 돈 = <b>상평통보</b>(동전, 냥) · 🍚 곡식(석). <b>1석 = 4냥</b>으로 바꿔 셈한다. (18세기 시세: 쌀 1석 = 동전 4냥 = 은화 1냥 = 면포 2필. 1석은 15말, 약 90리터다.) · 🌾 내 땅(마지기) · 🏡 집 · 신분 칸. 땅 수확과 농사 일은 <b>곡식</b>으로 들어온다. 공명첩은 돈, 납속은 곡식, 족보·호적 위조는 돈이나 곡식으로 낸다.</li><li>📖 글 · 💪 힘 · 🧮 셈: 재주. 생업 조건, 과거, 재주 기회 이벤트에 쓰인다.</li><li><b>인정 막대</b>: 이웃 양반들이 우리 집을 양반처럼 대해 주는 정도(0~100). <b>노비는 인정을 쌓을 수 없고, 상민부터 쌓는다.</b> 인정이 꼭 필요한 신분은 기술직 중인·서얼·유학·양반·권세가다. 눈금 <b>30 체면선</b>(유학인데 이보다 낮으면 호적 심사에서 상민으로 내려 적힐 수 있다) · <b>55 양반 인정선</b>(유학이 이 선을 넘는 순간 <b>바로 양반</b>이 된다) · <b>75 명문가선</b></li><li>인정은 <b>배움</b>(서당·서원·훈장), <b>예절과 체면</b>(제사·손님 대접, 기와집, 양자), <b>혼인과 벼슬</b>(높은 집안과 혼인, 과거 급제, 검서관)으로 얻는다. 서얼과 양반은 서당에서 배움 효과가 2배다. 공명첩·족보·향리 매수로 산 이름으로는 오르지 않는다.</li><li>말 옆의 작은 핀: 분홍 = 아내, 다른 색 = 자식(색이 그 자식의 신분)</li><li>📜 문서 카드: 땅문서·공명첩·속량 문서·족보·홍패</li></ul>';
+  if(tab === 'screen') body = '<ul class="hl"><li>🪙 돈 = <b>상평통보</b>(동전, 냥) · 🍚 곡식(석). <b>1석 = 4냥</b>으로 바꿔 셈한다. (18세기 시세: 쌀 1석 = 동전 4냥 = 은화 1냥 = 면포 2필. 1석은 15말, 약 90리터다.) · 🌾 내 땅(마지기) · 🏡 집 · 신분 칸. 땅 수확과 농사 일은 <b>곡식</b>으로 들어온다. 공명첩은 돈, 납속은 곡식, 족보·호적 위조는 돈이나 곡식으로 낸다.</li><li>📖 글 · 💪 힘 · 🧮 셈: 재주. 생업 조건, 과거, 재주 기회 이벤트에 쓰인다.</li><li><b>인정 막대</b>: 이웃 양반들이 우리 집을 양반처럼 대해 주는 정도(0~100). <b>노비는 인정을 쌓을 수 없고, 상민부터 쌓는다.</b> 인정이 꼭 필요한 신분은 기술직 중인·서얼·유학·양반·권세가다. 눈금 <b>30 체면선</b>(유학인데 이보다 낮으면 호적 심사에서 상민으로 내려 적힐 수 있다) · <b>55 양반 인정선</b>(유학이 이 선을 넘는 순간 <b>바로 양반</b>이 된다) · <b>75 명문가선</b></li><li>인정은 <b>배움</b>(서당·서원·훈장), <b>예절과 체면</b>(제사·손님 대접, 기와집), <b>혼인과 벼슬</b>(높은 집안과 혼인, 과거 급제, 검서관)으로 얻는다. 서얼과 양반은 서당에서 배움 효과가 2배다. 공명첩·족보·향리 매수로 산 이름으로는 오르지 않는다.</li><li>말 옆의 작은 핀: 분홍 = 아내, 다른 색 = 자식(색이 그 자식의 신분)</li><li>📜 문서 카드: 땅문서·공명첩·속량 문서·족보·홍패</li></ul>';
   if(tab === 'tip') body = (me ? '<p class="hl"><b>' + esc(me.fam) + '</b> 🎯 ' + esc(CARDS.find(c => c.id === me.card).goal) + '</p><p class="tipMe">' + esc(TIPS[me.card]) + '</p>' : '') + '<details><summary>다른 집안의 팁도 보기</summary>' + CARDS.map(c => '<p><b>' + esc(c.fam) + '</b> (' + esc(c.goal) + ') ' + esc(TIPS[c.id]) + '</p>').join('') + '</details>';
   if(tab === 'score') body = '<p class="hl"><b>종합 점수 = 재산 + 인정 + 사다리 + 집 + 목표 + 자력 해방 + 출발 보정</b></p><ul class="hl"><li>재산: 총자산(돈 + 곡식 1석 4냥 + 땅 1마지기 4냥 + 집값) ÷ ' + SCORE.assetDiv + ', 최대 ' + SCORE.assetMax + '점</li><li>인정: 인정 ÷ ' + SCORE.honorDiv + ', 최대 ' + SCORE.honorMax + '점</li><li>사다리: (1858년 신분 칸 − 1690년 신분 칸) × ' + SCORE.ladderPt + '점. <b>내려가면 0점</b>(몰락했다가 다시 돌아와도 감점 없음). 신분 칸: 사노비 0 · 공노비 1 · 상민 2 · 기술직 중인·서얼 3 · 유학 4 · 양반 5 · 권세가 6. 4대 가운데 2대 이상 과거에 합격한 양반이 인정 70을 넘으면 왕실 혼인 → <b>외척 권세가</b></li><li>🏡 집: 집 점수표(움막 2 · 초가 5 · 큰 초가 9 · 기와집 14)에서 <b>1690년 처음 집보다 늘린 만큼</b> 더한다.</li><li>목표: 목표 카드를 이루면 ' + SCORE.goalPt + '점</li><li>자력 해방: 노비가 <b>스스로</b>(공명첩·납속·속량·군공·도망) 벗어나면 1731년 노비종모법 전 +' + SCORE.freeEarly + '점, 1801년 공노비 해방 전 +' + SCORE.freeMid + '점</li><li>출발 보정: 집안마다 1등할 기회가 비슷하도록 ' + CARDS.filter(c => SCORE.adj[c.id]).map(c => c.fam + ' +' + SCORE.adj[c.id]).join(', ') + '점 (컴퓨터 시뮬레이션으로 맞춤)</li></ul><p class="hl">🏆 종합 1등 · 💰 부자상(총자산) · 🙇 인정상(인정) · 🪜 사다리상(가장 많이 오른 집). ' + (RULE.bonusOn ? '🎁 먼저 도착하면 다른 집안이 도착할 때까지 차례마다 도착 보너스 룰렛(돈·곡식·인정 또는 꽝)을 돌린다.' : '먼저 도착해도 점수는 더 받지 않는다.') + '</p>';
   if(tab === 'ladder') body = me ? '<p class="hl"><b>' + esc(me.fam) + '</b>의 지금 신분: <b>' + esc(ST[me.st].n) + '</b> (' + me.gen + '대 가장)</p>' + ladderHTML(me.st, 'inHelp')
@@ -3470,7 +3532,7 @@ function helpHTML(tab){
     : ST_LADDER_ORDER.map(k => ladderHTML(k, 'inHelp small')).join('');
   if(tab === 'money') body = moneyHelpHTML(me);
   if(tab === 'words') body = '<div class="wordL">' + Object.keys(GLOSS).map(k => '<p><b>' + k + '</b> ' + esc(GLOSS[k]) + '</p>').join('') + '</div>';
-  return '<div class="hHead"><h2>❓ 도움말</h2><button class="tX" id="helpX" aria-label="닫기">✕</button></div><div class="hTabs">' + tabs.map(([k, n]) => '<button data-t="' + k + '"' + (k === tab ? ' class="on"' : '') + '>' + n + '</button>').join('') + '</div><div class="hBody">' + body + '</div>';
+  return '<div class="hHead"><h2>❓ 도움말</h2><button class="tX" id="helpX" aria-label="닫기">✕</button></div><div class="hTabs">' + tabs.map(([k, n]) => '<button data-t="' + k + '"' + (k === tab ? ' class="on"' : '') + '>' + n + '</button>').join('') + '</div><div class="hBody">' + statWords(body) + '</div>';
 }
 function openHelp(tab){ const b = $('#helpBox'); b.innerHTML = '<div class="hIn card">' + helpHTML(tab || 'how') + '</div>'; b.classList.remove('hidden');
   b.querySelectorAll('.hTabs button').forEach(x => x.onclick = () => openHelp(x.dataset.t)); $('#helpX').onclick = () => b.classList.add('hidden'); b.onclick = e => { if(e.target === b) b.classList.add('hidden'); }; }
@@ -3510,12 +3572,11 @@ async function drawCards(ps, move){
   showCards(startGame);
 }
 function showCards(next, sec, early){ /* early: 모둠원이 모두 튜토리얼을 마쳤으면 줄일 시간(초)을 돌려준다 */
-  $('#suInner').innerHTML = '<div class="tcHead"><h2 class="goldText">우리 집안 카드</h2><p class="sub">태어날 집안은 고를 수 없다. 뽑힌 집안으로 4대를 살아 보자.</p></div><div class="birthCards">' + G.players.map((P, k) => {
+  $('#suInner').innerHTML = '<div class="tcHead"><h2 class="goldText">우리 집안 카드</h2><p class="sub">태어날 집안은 고를 수 없다. 뽑힌 집안으로 4대를 살아 보자.</p></div>' + '<div class="readMsg" id="readMsg">⏳ <b id="readSec">' + (sec || CARD_SEC) + '</b>초 뒤 시작! 우리 집 카드를 꼼꼼히 읽으세요.' + (early ? '<span id="tutWait" class="hidden"><br>👥 모둠 친구들이 튜토리얼을 마치면 더 빨리 시작합니다.</span>' : '') + '</div>' + '<div class="birthCards">' + G.players.map((P, k) => {
     const c = CARDS.find(x => x.id === P.card);
     return '<div class="bc card' + (mine(P) ? ' mineCard' : '') + '" style="animation-delay:' + (k * .35) + 's">' + (mine(P) ? '<span class="mineTag">⭐ 우리 집안</span>' : '') + '<div class="bcTop">' + tokHTML(P, 'tokL') + '<div><b>' + esc(c.fam) + '</b><small>' + esc(P.human ? P.who.name : '컴퓨터 이웃') + '</small></div></div>'
-      + pic(c.img, FBG[c.st]) + '<p class="bcSt">' + esc(ST[c.st].n) + ' · ' + c.money + '냥 · 땅 ' + c.land + (c.rent ? '(+빌린 땅 ' + c.rent + ')' : '') + ' · 인정 ' + c.honor + '</p>'
-      + '<p class="bcSt">' + JOBS[c.job].ico + ' ' + esc(JOBS[c.job].n) + ' · 🏡 ' + HOUSE[c.house].n + ' · ' + statsTxt(c) + '</p><p class="bcDesc">' + fmt(c.desc) + '</p><p class="goalTag">🎯 목표: ' + esc(c.goal) + '</p>' + (mine(P) ? ladderHTML(c.st, 'onCard') : '') + '</div>'; }).join('') + '</div>'
-    + '<div class="readMsg" id="readMsg">⏳ <b id="readSec">' + (sec || CARD_SEC) + '</b>초 뒤 게임이 시작됩니다. 카드 내용을 꼼꼼히 읽으세요.' + (early ? '<span id="tutWait" class="hidden"><br>👥 모둠 친구들이 튜토리얼을 마치면 더 빨리 시작합니다.</span>' : '') + '</div>'
+      + pic(c.img, FBG[c.st]) + '<p class="goalTag">🎯 목표: ' + esc(c.goal) + '</p><p class="bcSt">' + esc(ST[c.st].n) + ' · ' + c.money + '냥 · 땅 ' + c.land + (c.rent ? '(+빌린 땅 ' + c.rent + ')' : '') + ' · 인정 ' + c.honor + '</p>'
+      + '<p class="bcSt">' + JOBS[c.job].ico + ' ' + esc(JOBS[c.job].n) + ' · 🏡 ' + HOUSE[c.house].n + ' · ' + statsTxt(c) + '</p><p class="bcDesc">' + fmt(c.desc) + '</p>' + (mine(P) ? ladderHTML(c.st, 'onCard') : '') + '</div>'; }).join('') + '</div>'
     + '<div class="row"><button class="big primary" id="goGame" disabled>1690년, 판 위로! →</button></div>';
   show('setup'); loadPics($('#suInner')); sGood();
   /* 내 카드는 앞으로, 다른 집안 카드는 뒤로 흐리게 → 1분 읽기 시간 뒤 자동 시작 */
@@ -3545,7 +3606,7 @@ const TEACH = {
   school:'🏫 <b>서당</b>: 글(📖)을 배우면 나중에 <b>과거</b>를 볼 수 있다.',
   rumor:'📣 <b>소문</b>: 조선 후기에 진짜로 살았던 사람의 이야기다.',
   marry:'💍 <b>혼인</b>: 꼭 멈추는 칸. 아내의 길쌈으로 돈을 더 벌고, 자식이 생겨야 대를 이을 수 있다.',
-  baby:'👶 <b>자식</b>: 말 옆에 작은 핀이 생긴다. 핀의 색이 그 아이의 <b>신분</b>이다.',
+  baby:'👶 <b>자식</b>: 말 옆에 핀이 생긴다. 핀의 글자와 색이 그 아이의 <b>신분</b>이다. (노=노비, 상=상민)',
   exam:'🏛 <b>과거 시험장</b>: 붙으면 신분이 오른다. 확률이 낮은 시험일수록 더 크게 오른다.',
   salary:'💰 <b>녹봉</b>: 벼슬한 사람이 나라에서 받는 월급이다. 벼슬이 없으면 양반도 받지 못한다.',
   jokbo:'📜 <b>족보 장수</b>: 돈을 주고 양반 족보를 살 수 있다. 하지만 이웃의 <b>인정</b>은 오르지 않는다.',
@@ -3656,7 +3717,7 @@ async function midShow(gen){
   const L = G.players.map((P, i) => { const a = P.hist[gen - 1] || P.hist[0], b = P.hist[gen] || a; return {P, i, a, b, d:rungOf(b.st) - rungOf(a.st)}; });
   const row = st => RUNGS.findIndex(x => x[0] === rungOf(st)); const stN = st => st === 'yuhak' ? '유학' : ST[st].n; const me = P => mine(P) ? ' me' : '';
   L.forEach(o => { o.y0 = row(o.a.st); o.y1 = row(o.b.st); o.up = o.y0 - o.y1; });
-  const ov = document.createElement('div'); ov.id = 'midOv'; MID_OPEN = true;
+  const ov = document.createElement('div'); ov.id = 'midOv'; MID_OPEN = true; $('#toast').classList.remove('show');
   ov.innerHTML = '<div class="midBox card"><div class="kick">📣 중간 발표</div><h2 id="midT">' + gen + '대가 모두 끝났다!</h2><p class="midSay" id="midSay">네 집은 사다리를 얼마나 올랐을까?</p><div class="midG" style="--n:' + L.length + '">' + RUNGS.map(([r, n], y) => '<div class="midR" style="grid-area:' + (y + 1) + '/1">' + n + '</div>' + L.map((o, x) => '<div class="midC" data-x="' + x + '" data-y="' + y + '" style="grid-area:' + (y + 1) + '/' + (x + 2) + '"></div>').join('')).join('')
     + '<div class="midR last" style="grid-area:7/1">집안</div>' + L.map((o, x) => '<div class="midN' + me(o.P) + '" data-x="' + x + '" style="grid-area:7/' + (x + 2) + '"><b>' + esc(o.P.fam) + '</b><span class="midD">' + esc(stN(o.a.st)) + '</span></div>').join('')
     + L.map((o, x) => '<div class="midCur" data-x="' + x + '" style="grid-column:' + (x + 2) + ';grid-row:1/7"><span>?</span></div>').join('') + '</div><div class="btnRow autoRow"><button class="btn pinBtn" id="midOk">⏩ 한 번에 보기</button></div></div>';
@@ -3724,9 +3785,9 @@ function tileInfo(i){
       add('딱 멈추면: <b>재주 기회</b> 이벤트(📖·💪·🧮 중 하나) + 생업 바꾸기' + (S.kind === 'h' ? ' · 땅 사기' : '') + ' · (노비) 속량'); break;
     case 'event': add(fmt(String(S.txt || '').replace(/\*\*/g, ''))); add(S.id === 'geomseo' ? '지금 <b>서얼</b>인 집안이 지나갈 때만 등용 룰렛을 돌린다(상소 70% · 📖6 이상 40% · 그 밖에 20%). 뽑히면 인정 +12, 6냥, 그 대의 녹봉.' : S.id === 'socheong' ? '지금 <b>기술직 중인</b>인 집안이 지나갈 때만 룰렛을 돌린다(성공 10%). 성공하면 문과 응시 자격.' : S.id === 'hwanguk' ? '지금 <b>양반</b>인 집안만 환국 룰렛을 돌린다. 50% 확률로 붕당이 밀려나 <b>유학</b>으로 내려 적힌다.' : S.id === 'samjeong' ? '상민·노비 등은 세금 부담을 진다. <b>벼슬 없는 양반</b>은 세도 정치 룰렛: ' + Math.round(RULE.fallP.sedo * 100) + '% 확률로 몰락해 <b>유학</b>으로 내려 적힌다.' : '지나가기만 해도 이 사건 카드를 받는다.'); break;
     case 'branch': Object.values(S.lanes).forEach(l => add('<b>' + esc(l.n) + '</b>: ' + esc(l.d))); add('노비 집안에게는 샛길(도망·신분 세탁)이 열릴 때가 있다.'); break;
-    case 'marry': add('반드시 멈춘다. 혼처 카드 중에서 고른다: 같은 처지 집안(2냥) · 한 단계 높은 집안(8냥, 인정 30 이상) · 이름난 양반가(15냥, 유학·양반, 인정 55 이상) · (노비) 양인 집안 딸');
+    case 'marry': add('반드시 멈춘다. 혼처 카드 중에서 고른다: 같은 처지 집안(2냥, 곡식으로도 낼 수 있음) · 한 단계 높은 집안(8냥, 인정 30 이상) · 이름난 양반가(15냥, 유학·양반, 인정 55 이상) · (노비) 양인 집안 딸'); add('혼인하지 않고 지나가면 자식이 없어 대 잇기 때 양자를 들여야 한다. (' + ADOPT.cost + '냥 + 노비가 아니면 인정 −' + ADOPT.honor + ')');
       add('1731년 전에는 <b>일천즉천</b>: 부모 중 한 사람만 노비여도 자식은 노비다. (양인 가장이 노비 집안과 사돈을 맺어도 자식은 노비)'); add('1731년(노비종모법) 뒤에는 어머니를 따른다: 노비 가장이 양인 아내와 혼인하면 자식은 양인, 어머니가 노비면 자식은 노비.'); break;
-    case 'baby': add('혼인한 집이면 자식 1~2명이 태어난다(지나가도 적용). 자식 핀 색 = 자식의 신분.'); add('혼인하지 않았으면 자식이 없다 → 대 잇기 때 양자를 들여야 한다.'); break;
+    case 'baby': add('혼인한 집이면 자식 1~2명이 태어난다(지나가도 적용). 자식 핀의 글자와 색 = 자식의 신분.'); add('혼인하지 않았으면 자식이 없다 → 대 잇기 때 양자를 들여야 한다. (' + ADOPT.cost + '냥 + 노비가 아니면 인정 −' + ADOPT.honor + ')'); break;
     case 'house': add('딱 멈추면 집을 고치거나 땅을 살 수 있다. 그리고 <b>대 잇기 칸의 재산 정리 시간</b>에도 대마다 집·땅을 사고팔 수 있다.'); add('집 점수: 움막 2 · 초가 5 · 큰 초가 9 · 기와집 14점 가운데 <b>처음 집보다 늘린 만큼</b> 종합 점수에 더한다.'); add('집 고치기: 집 없음 → 움막(2냥) → 초가(8냥) → 큰 초가(12냥) → 기와집(20냥, 인정 +5). 노비도 기와집을 지을 수 있다. 집값은 총자산에 들어간다.'); add('땅 3마지기 사기(12냥).'); break;
     case 'school': add('자식들 서당 보내기(5냥): 다음 가장 📖+2, 인정 +5 · 가장이 글 배우기(3냥): 📖+2 · 서원 원생(상민) · 서얼 집단 상소'); break;
     case 'jokbo': add('족보 사기(20냥·석, 상민·기술직 중인). 팔 확률 70% 룰렛. 판 위의 양반 집안에게서 사면 그 집안은 돈을 받지만 인정 −5: 호적상 양반(유학)이 된다. 돈으로 산 이름이라 인정은 오르지 않는다.'); break;
@@ -3752,7 +3813,7 @@ function tileInfo(i){
     if(S.t === 'house') os = [optHouse(P), optLand(P)];
     if(S.t === 'buy' && !os.length) mine = '<div class="tMine"><b>' + esc(P.fam) + '가 지금 멈추면</b><ul><li>' + esc(noBuyTxt(P)) + '</li></ul></div>';
     if(os.length) mine = '<div class="tMine"><b>' + esc(P.fam) + '가 지금 멈추면</b><ul>' + os.map(o => '<li>' + esc(okTxt(o, P)) + '</li>').join('') + '</ul></div>'; }
-  return '<div class="tHead"><span class="ic2">' + S.ico + '</span><b>' + esc(S.title || S.n) + '</b>' + (S.y ? '<small>' + S.y + '년</small>' : S.yt ? '<small>' + S.yt + '</small>' : '') + '<button class="tX" id="tipX" aria-label="닫기">✕</button></div>' + tag + '<ul>' + L.join('') + '</ul>' + mine;
+  return '<div class="tHead"><span class="ic2">' + S.ico + '</span><b>' + esc(S.title || S.n) + '</b>' + (S.y ? '<small>' + S.y + '년</small>' : S.yt ? '<small>' + S.yt + '</small>' : '') + '<button class="tX" id="tipX" aria-label="닫기">✕</button></div>' + tag + '<ul>' + statWords(L.join('')) + '</ul>' + statWords(mine);
 }
 function showTip(i){
   const box = $('#tipPop'); if(TIP === i && !box.classList.contains('hidden')){ hideTip(); return; }
@@ -3794,14 +3855,27 @@ function floatMoney(P, v){ if(!v) return; const k = G.players.indexOf(P); const 
 /* ================= 모달 카드 ================= */
 let modalCB = null;
 function modal(html, cls){ const m = $('#modal'); m.classList.remove('hidden'); document.body.classList.add('mOpen'); const b = $('#mBox'); b.className = 'mBox card ' + (cls || '');
-  b.innerHTML = (TEACH_NOW ? '<div class="teachLine"' + (html.includes('stopStamp') ? ' style="margin-right:84px"' : '') + '>' + TEACH_NOW + '</div>' : '') + html; TEACH_NOW = ''; b.scrollTop = 0; loadPics(b); }
+  b.innerHTML = (TEACH_NOW ? '<div class="teachLine"' + (html.includes('stopStamp') ? ' style="margin-right:84px"' : '') + '>' + TEACH_NOW + '</div>' : '') + html; TEACH_NOW = '';
+  if(/rollBox/.test(cls || '')){ const w = b.querySelector('.whWrap'), s = document.createElement('div'); s.className = 'rlSide'; [...b.children].forEach(e => { if(e !== w) s.appendChild(e); }); b.prepend(s); } /* 룰렛 창: 글과 단추를 한 덩어리로 묶어 판 옆에 놓을 수 있게 */
+  b.scrollTop = 0; loadPics(b); moreHint(b); }
+/* 창 아래에 내용이 더 있으면 [▼ 아래에 더 있어요]를 띄운다. 누르면 내려간다 */
+function moreHint(b){ const h = document.createElement('button'); h.type = 'button'; h.className = 'moreHint'; h.innerHTML = '▼ 아래에 더 있어요'; h.onclick = e => { e.stopPropagation(); b.scrollBy({top:b.clientHeight * .7, behavior:'smooth'}); }; b.appendChild(h);
+  const f = () => { const r = b.querySelector('.btnRow'); h.style.setProperty('--up', (r && getComputedStyle(r).position === 'sticky' ? r.offsetHeight : 0) + 'px'); h.classList.toggle('on', b.scrollHeight - b.clientHeight - b.scrollTop > 26); }; b.onscroll = f; f(); if(MORE_RO) MORE_RO.disconnect(); if(window.ResizeObserver){ MORE_RO = new ResizeObserver(f); [...b.children].forEach(e => { if(e !== h) MORE_RO.observe(e); }); } }
+let MORE_RO = null;
 function closeModal(){ $('#modal').classList.add('hidden'); document.body.classList.remove('mOpen'); }
 function lineRows(L){ return L.length ? '<table class="ledger on"><tbody>' + L.map(([t, v, u]) => '<tr class="on"><td>' + fmt(t) + '</td><td class="v ' + (v > 0 ? 'p' : v < 0 ? 'm' : '') + '">' + (v ? wonTxt(v, u === 'g' ? '석' : u === 'a' ? '냥·석' : '냥') : '') + '</td></tr>').join('') + '</tbody></table>' : ''; }
 const kicker = P => esc(P.fam) + ' · ' + P.gen + '대 가장 · ' + esc(ZONES[ZONE_OF(P.pos)].king) + ' 때' + (SP[P.pos].y ? ' · ' + SP[P.pos].y + '년' : '');
-function optsHTML(opts, P, pass){ return '<div class="opts">' + opts.map((o, k) => { const can = canPay(P, o);
-    return '<button class="opt" data-id="' + esc(o.id || '') + '" data-k="' + k + '"' + (can ? '' : ' disabled') + '><span class="k">' + (k + 1) + '</span><span class="cost' + (o.cost ? '' : ' free') + '">' + (o.cost ? '🪙 ' + costTxt(o) + ' 지불' + (can ? '' : ' (부족)') : '돈 안 듦') + '</span><b>' + esc(o.n) + '</b><small>' + fmt(o.d) + '</small></button>'; }).join('')
-    + (pass ? '<button class="opt pass" data-k="-1"><span class="k">0</span><b>' + esc(pass) + '</b><small>아무것도 하지 않는다.</small></button>' : '') + '</div>'; }
-function pickFrom(sel){ return ttWait('pick', new Promise(res => { document.querySelectorAll(sel).forEach(b => b.onclick = () => { if(!b.disabled) res(+b.dataset.k); }); modalCB = n => { const b = document.querySelector(sel + '[data-k="' + n + '"]'); if(b && !b.disabled) res(n); }; })); }
+/* 고르는 창마다 '지금 우리 집 형편' 한 줄: 창이 판을 가려도 얼마 있는지 보고 고른다 */
+const walletHTML = (P, stat) => '<span class="wallet"><em>우리 집</em>' + (P.money < 0 ? '<span class="debt">💸 빚 <b>' + (-P.money) + '</b>냥</span>' : '<span>🪙 <b>' + P.money + '</b>냥</span>') + '<span>🍚 <b>' + (P.grain || 0) + '</b>석</span><span>🌾 땅 <b>' + P.land + '</b></span><span class="st" style="border-color:' + STC[P.st] + '">' + esc(ST[P.st].n) + '</span>' + (stat ? statsTxt(P) : '') + '</span>';
+const askRow = (P, q, stat) => '<h3 class="optQ"><span>' + q + '</span>' + walletHTML(P, stat) + '</h3>';
+/* 모자란 만큼을 숫자로 알려 준다 */
+function lackTxt(P, o){ const k = o.pay || 'm', u = k === 'g' ? '석' : k === 'm' ? '냥' : '냥·석', have = k === 'g' ? P.grain || 0 : k === 'm' ? P.money : P.money + (P.grain || 0) * RULE.rice; return (o.cost - have) + u + ' 부족'; }
+function optsHTML(opts, P, pass, note){ /* 고를 수 있는 것 → 그냥 지나가기 → 모자라서 못 고르는 것 차례. 번호는 보이는 차례대로 */
+  let no = 0; const L = opts.map((o, k) => ({o, k, can:canPay(P, o)})), yes = L.filter(x => x.can), not = L.filter(x => !x.can);
+  const btn = ({o, k, can}) => { const i = can ? ++no : 0; return '<button class="opt' + (can ? '' : ' no') + '" data-id="' + esc(o.id || '') + '" data-k="' + k + '"' + (can ? ' data-n="' + i + '"' : ' disabled') + '>' + (can ? '<span class="k">' + i + '</span>' : '<span class="k">✕</span>') + '<span class="cost' + (o.cost ? '' : ' free') + '">' + (o.cost ? '🪙 ' + costTxt(o) + (can ? ' 지불' : ' 필요 · <b>' + lackTxt(P, o) + '</b>') : '돈 안 듦') + '</span><b>' + esc(o.n) + '</b><small>' + fmt(o.d) + '</small></button>'; };
+  return '<div class="opts">' + yes.map(btn).join('') + (pass ? '<button class="opt pass" data-k="-1" data-n="0"><span class="k">0</span><b>' + esc(pass) + '</b><small>' + (note || '아무것도 하지 않는다.') + '</small></button>' : '') + '</div>'
+    + (not.length ? '<div class="noHead">🔒 지금은 못 고르는 것</div><div class="opts noOpts">' + not.map(btn).join('') + '</div>' : ''); }
+function pickFrom(sel){ return ttWait('pick', new Promise(res => { document.querySelectorAll(sel).forEach(b => b.onclick = () => { if(!b.disabled) res(+b.dataset.k); }); modalCB = n => { const b = document.querySelector(sel + '[data-n="' + (n + 1) + '"]') || document.querySelector(sel + ':not([data-n])[data-k="' + n + '"]'); if(b && !b.disabled) res(+b.dataset.k); }; })); }
 async function cardFlow(P, card, extraLines){
   await pauseGate();
   if(!P.ai) await drainRolls(P); else P.rolls = [];
@@ -3824,7 +3898,8 @@ async function cardFlow(P, card, extraLines){
     closeModal(); if(o) log(P.fam + ': ' + o.n); return;
   }
   if(!opts.length){ modal(head + gl + '<div class="btnRow"><button class="btn" id="mOk">계속 →</button></div>'); renderSide(); await autoOk(readMs()); closeModal(); return; }
-  modal(head + '<h3 class="optQ">' + (card.forced && opts.length === 1 ? '룰렛을 돌려 보자!' : '어떻게 할까?') + '</h3>' + optsHTML(opts, P, card.forced ? '' : '그냥 지나가기') + gl);
+  const noWed = card.title === '혼인' && !P.wife ? '혼인하지 않으면 자식이 없다. 대를 이을 때 양자를 들여야 한다. (' + ADOPT.cost + '냥' + (adoptPen(P) ? ', 인정 −' + ADOPT.honor : '') + ')' : '';
+  modal(head + askRow(P, card.forced && opts.length === 1 ? '룰렛을 돌려 보자!' : '어떻게 할까?') + optsHTML(opts, P, card.forced ? '' : '그냥 지나가기', noWed ? '⚠ ' + noWed : '') + gl, 'ask');
   renderSide();
   const k = await pickFrom('#mBox .opt'); modalCB = null;
   if(k >= 0){ const o = opts[k]; payCost(P, o); const msg = o.run(P); P.picks.push(o.n); log(P.fam + ': ' + o.n);
@@ -3833,6 +3908,7 @@ async function cardFlow(P, card, extraLines){
     const up = /풀려|양인|유학|양반으로|검서관|합격|되었다|사돈|혼인|들어갔다/.test(msg); if(!rlDone) (up ? sGood : /들켜|붙잡|실패|잃었|낙방|수군/.test(msg) ? sBad : sPage)();
     modal('<div class="kick">' + kicker(P) + '</div><h2>' + card.ico + ' ' + esc(card.title) + '</h2><div class="myPick">✔ ' + esc(o.n) + '</div>' + (rlDone || '') + '<div class="newsMsg">' + fmt(msg) + '</div><div class="btnRow"><button class="btn" id="mOk">계속 →</button></div>', 'notice');
     renderSide(); renderTokens(); await autoOk(readMs()); closeModal(); return o.id; }
+  if(noWed){ toast('💍 ' + noWed); log(P.fam + ': 혼인하지 않고 지나갔다'); }
   closeModal();
 }
 /* 🎫 공명첩·납속 칸: 집이나 땅을 팔면 같은 창을 다시 열어 그 돈으로 바로 신분을 살 수 있게 한다 (집·땅 한 번씩) */
@@ -3846,7 +3922,7 @@ document.addEventListener('keydown', e => { if(modalCB && /^[0-9]$/.test(e.key))
 /* ================= 🎡 돌림판 룰렛 =================
    결과는 규칙에서 이미 정해졌고, 화면은 실제 확률만큼 칸을 나눈 판을 돌려 그 결과에 멈춘다.
    img 폴더에 roul_rim · roul_hub · roul_pin · roul_bg 그림을 넣으면 테두리·가운데·바늘·배경이 그 그림으로 바뀐다. */
-const WC = {win:'#a33324', lose:'#8a7456', bad:'#56535e', safe:'#5f7d4a', gold:'#c98a1f', blue:'#34627f', red:'#a33324', purple:'#75559a'};
+const WC = {win:'#a33324', lose:'#75603f', bad:'#56535e', safe:'#527040', gold:'#c98a1f', blue:'#34627f', red:'#a33324', purple:'#75559a'};
 const ROUL_IMG = {}; ['rim', 'hub', 'pin', 'bg'].forEach(k => findImg('roul_' + k).then(u => { if(u) ROUL_IMG[k] = u; }));
 const wPol = (r, a) => [400 + r * Math.sin(a * Math.PI / 180), 400 - r * Math.cos(a * Math.PI / 180)];
 /* segs = [{n:글자, p:비율, c:색, k:결과 이름}] */
@@ -3872,7 +3948,7 @@ async function spinWheel(segs, key, ms){
   const near = Math.random() < .55; const f = near ? (Math.random() < .5 ? .07 + Math.random() * .1 : .83 + Math.random() * .1) : .22 + Math.random() * .56; /* 칸 끝에 아슬아슬하게 서는 때도 있다 */
   const ang = s.a + s.w * f, turns = SKIP ? 3 : ms && ms < 5000 ? 5 : 6, total = 360 * turns + (360 - ang), dur = SKIP ? 1500 : ms || 5200;
   const pos = t => 1 - Math.pow(1 - t, 3.4); let lastNail = 0, lastSnd = 0, tense = false, beat = 0; const t0 = performance.now();
-  if(say) say.textContent = '돌아간다…!'; if(!SKIP) sRoll(1.3, .12);
+  if(say) say.textContent = '돌아간다…!'; if(!SKIP) sRoll(1.3, .12); { const mb = $('#mBox'); if(mb && mb.scrollHeight > mb.clientHeight + 4) wrap.scrollIntoView({block:'center'}); } /* 작은 화면: 도는 판이 다 보이게 */
   await new Promise(res => { const step = now => { const t = Math.min(1, (now - t0) / dur), d = total * pos(t); rot.setAttribute('transform', 'rotate(' + (d % 360) + ' 400 400)');
       const nail = Math.floor(d / 15); if(nail !== lastNail){ lastNail = nail; if(now - lastSnd > 48){ lastSnd = now; sTock(.45 + t * .75); wh.classList.add('tick'); setTimeout(() => wh.classList.remove('tick'), t > .7 ? 90 : 40); } }
       if(!tense && !SKIP && total - d < 62){ tense = true; wrap.classList.add('tense'); if(say) say.textContent = '멈출까… 한 칸만 더…!'; }
@@ -3889,7 +3965,7 @@ function wheelResult(mood, text, big){
 }
 function confetti(box, n){ const C = ['#c98a1f', '#a33324', '#34627f', '#5f7d4a', '#f6d576', '#e98aa3']; for(let i = 0; i < n; i++){ const a = Math.random() * 6.28, r = rnd(120, 330);
   box.insertAdjacentHTML('beforeend', '<i class="conf" style="background:' + C[i % 6] + ';--x:' + Math.round(Math.cos(a) * r) + 'px;--y:' + Math.round(Math.sin(a) * r * .8 + 60) + 'px;--r:' + Math.round(rnd(-720, 720)) + 'deg;animation-delay:' + rnd(0, .18) + 's"></i>'); } setTimeout(() => box.querySelectorAll('.conf').forEach(x => x.remove()), 2200); }
-const oddsHTML = L => '<div class="odds">' + L.map(x => '<span style="background:' + x[1] + '">' + esc(x[0]) + '</span>').join('') + '</div>';
+const oddsHTML = L => '<div class="odds">' + L.map(x => '<span' + (x[1] === WC.gold ? ' class="dk"' : '') + ' style="background:' + x[1] + '">' + esc(x[0]) + '</span>').join('') + '</div>';
 const RL_BTN = '<div class="btnRow"><button class="btn big rlPush" id="rlBtn">🎡 룰렛 돌리기</button><button class="btn hidden" id="mOk">계속 →</button></div>';
 async function rlPush(){ await ttWait('roul', new Promise(res => $('#rlBtn').onclick = res)); $('#rlBtn').disabled = true; $('#rlBtn').classList.add('hidden'); }
 async function rlClose(ms){ $('#mOk').classList.remove('hidden'); await autoOk(ms || 2600); }
@@ -3977,7 +4053,7 @@ async function clanFlow(P){
 async function laneFlow(P, i){
   const L = laneChoices(P, i); let k;
   if(P.ai){ k = aiPickLane(P, L, R); }
-  else { modal('<div class="kick">' + kicker(P) + '</div><h2>' + SP[i].ico + ' ' + (SP[i].id === 'reverse' ? '역전의 장터: 어느 길로 갈까?' : '어느 길로 갈까?') + '</h2>' + (SP[i].img ? pic(SP[i].img, '🎲') : '')
+  else { modal('<div class="kick">' + kicker(P) + '</div><h2>' + SP[i].ico + ' ' + (SP[i].id === 'reverse' ? '역전의 장터: 어느 길로 갈까?' : '어느 길로 갈까?') + '</h2>' + (SP[i].img ? pic(SP[i].img, '🎲') : '') + askRow(P, '길을 고르자')
       + '<div class="opts">' + L.map((l, n) => '<button class="opt lane" data-k="' + n + '"><span class="k">' + (n + 1) + '</span><b>' + esc(l.n) + '</b><small>' + fmt(l.d) + '</small></button>').join('') + '</div>', SP[i].img ? 'lanePic' : '');
     const n = await pickFrom('#mBox .opt'); modalCB = null; k = L[n].k; }
   const msg = enterLane(G, P, i, k); const ln = L.find(l => l.k === k); const rl = P.ai ? (P.rolls = [], '') : await drainRolls(P);
@@ -4000,9 +4076,12 @@ async function jobFlow(P, title){
   const keep = JOBS[P.job].ok(P);
   const list = JOB_ORDER.filter(k => JOBS[k].ok(P) && (k === P.job || !JOBS[k].cost || P.money >= JOBS[k].cost));
   if(P.ai){ const j = aiPickJob(P); if(j !== P.job){ if(JOBS[j].cost && j !== P.job) P.money -= JOBS[j].cost; if(j === 'gaekju') P.meth.push('객주'); log(P.fam + ': 생업 → ' + JOBS[j].n); P.job = j; } return; }
-  modal('<div class="kick">' + esc(P.fam) + ' · ' + P.gen + '대 가장 · ' + statsTxt(P) + '</div><h2>🧰 ' + esc(title) + '</h2><p>장날·추수 마당을 지날 때마다 생업 수입을 받는다. 조건(신분·재주)을 채운 생업만 고를 수 있다.</p>'
-    + '<div class="jobs">' + JOB_ORDER.map(k => { const J = JOBS[k]; const ok = list.includes(k);
-      return '<button class="job' + (k === P.job ? ' cur' : '') + '" data-k="' + k + '"' + (ok ? '' : ' disabled') + '>' + pic(J.img, J.ico) + '<b>' + J.ico + ' ' + esc(J.n) + (k === P.job ? ' (지금)' : '') + '</b><small>조건: ' + esc(J.need) + (J.cost && k !== P.job ? ' · ' + J.cost + '냥' : '') + '</small><small class="inc">' + incTxt(J) + '</small>' + (jobPen(P, k) ? '<small class="penW">⚠ 체면: 장날·추수마다 인정 −' + jobPen(P, k) + '</small>' : '') + '<small>' + esc(J.d || '') + '</small></button>'; }).join('') + '</div>');
+  const yes = [P.job].concat(JOB_ORDER.filter(k => k !== P.job)).filter(k => list.includes(k)), not = JOB_ORDER.filter(k => !list.includes(k)); /* 지금 생업이 맨 앞 */
+  const need = k => statWords(esc(JOBS[k].need)) + (JOBS[k].cost && k !== P.job ? ' · ' + JOBS[k].cost + '냥' : '');
+  modal('<div class="kick">' + esc(P.fam) + ' · ' + P.gen + '대 가장</div><h2>🧰 ' + esc(title) + '</h2><p>장날·추수 마당을 지날 때마다 생업 수입을 받는다.</p>' + askRow(P, '고를 수 있는 생업 ' + yes.length + '가지', true)
+    + '<div class="jobs">' + yes.map(k => { const J = JOBS[k];
+      return '<button class="job' + (k === P.job ? ' cur' : '') + '" data-k="' + k + '">' + pic(J.img, J.ico) + '<b>' + J.ico + ' ' + esc(J.n) + (k === P.job ? ' (지금)' : '') + '</b><small class="inc">' + incTxt(J) + '</small>' + (jobPen(P, k) ? '<small class="penW">⚠ 체면: 장날·추수마다 인정 −' + jobPen(P, k) + '</small>' : '') + '<small>' + esc(J.d || '') + '</small><small>조건: ' + need(k) + '</small></button>'; }).join('') + '</div>'
+    + (not.length ? '<details class="gloss jobNo"><summary>🔒 아직 못 고르는 생업 ' + not.length + '가지 보기</summary><ul>' + not.map(k => '<li><b>' + JOBS[k].ico + ' ' + esc(JOBS[k].n) + '</b><span>필요한 것: ' + need(k) + '</span><small>' + incTxt(JOBS[k]) + '</small></li>').join('') + '</ul></details>' : ''));
   const k = await ttWait('pick', new Promise(res => document.querySelectorAll('#mBox .job').forEach(b => b.onclick = () => { if(!b.disabled) res(b.dataset.k); })));
   if(k !== P.job){ if(JOBS[k].cost) P.money -= JOBS[k].cost; if(k === 'gaekju') P.meth.push('객주'); log(P.fam + ': 생업 → ' + JOBS[k].n); }
   P.job = k; if(k === 'sojak' && !P.rent) P.rent = RULE.rentNew; sPage(); renderSide();
@@ -4026,8 +4105,8 @@ async function genFlow(P){
   if(!r.jail) await estateFlow(P);
   const L = heirChoices(P); let ch;
   if(P.ai) ch = aiPickHeir(P, L);
-  else { modal('<div class="kick">' + esc(P.fam) + '</div><h2>👪 누가 대를 이을까?</h2>' + pic('stop_heir', '嗣') + '<p>자식 핀의 색이 그 자식의 신분이다. 서당에 다닌 자식은 글(📖)을 더 잘한다.</p>'
-      + '<div class="opts">' + L.map((h, n) => { const can = !h.cost || P.money >= h.cost; return '<button class="opt' + (h.risk ? ' risk' : '') + '" data-k="' + n + '"' + (can ? '' : ' disabled') + '><span class="k">' + (n + 1) + '</span>' + (h.cost ? '<span class="cost">' + h.cost + '냥</span>' : '') + '<b><i class="pin big" style="background:' + STC[kidSt(P, h.kid)] + '"></i> ' + esc(h.n) + '</b><small>' + esc(h.d) + '</small></button>'; }).join('') + '</div>', 'lanePic');
+  else { modal('<div class="kick">' + esc(P.fam) + '</div><h2>👪 누가 대를 이을까?</h2>' + pic('stop_heir', '嗣') + '<p>자식 핀의 글자와 색이 그 자식의 신분이다. 서당에 다닌 자식은 글(📖)을 더 잘한다.</p>' + askRow(P, '한 명을 고르자')
+      + '<div class="opts">' + L.map((h, n) => { const can = !h.cost || h.must || P.money >= h.cost; return '<button class="opt' + (h.risk ? ' risk' : '') + (can ? '' : ' no') + '" data-k="' + n + '"' + (can ? '' : ' disabled') + '><span class="k">' + (n + 1) + '</span>' + (h.cost ? '<span class="cost">🪙 ' + h.cost + '냥' + (can ? ' 지불' + (P.money < h.cost ? ' (모자란 만큼 빚)' : '') : ' 필요 · <b>' + (h.cost - P.money) + '냥 부족</b>') + '</span>' : '') + '<b>' + pinOne(kidSt(P, h.kid), true) + ' ' + esc(h.n) + '</b><small>' + esc(h.d) + '</small></button>'; }).join('') + '</div>', 'lanePic');
     ch = L[await pickFrom('#mBox .opt')]; modalCB = null; }
   const msgs = applyHeir(G, P, ch, R); if(!P.ai) await drainRolls(P); else P.rolls = [];
   if(msgs.length && (!P.ai || !FAST)){ modal('<div class="kick">' + esc(P.fam) + ' · ' + (P.gen + 1) + '대 가장</div><h2>👪 ' + esc(iga(ch.k === 'adopt' ? '큰집에서 온 양자' : ch.n)) + ' 집안을 잇다</h2>' + msgs.map(m => '<div class="newsMsg">' + fmt(m) + '</div>').join('') + '<div class="btnRow"><button class="btn" id="mOk">계속 →</button></div>', 'notice');
@@ -4043,9 +4122,9 @@ const DICE = ['⚀','⚁','⚂','⚃','⚄','⚅'];
 /* 주사위는 글꼴 대신 점으로 그린다: 누가 던져도, 어느 기기에서 보아도 똑같은 모양 */
 const PIPS = {1:[5], 2:[3,7], 3:[3,5,7], 4:[1,3,7,9], 5:[1,3,5,7,9], 6:[1,3,4,6,7,9]};
 const dieHTML = (v, roll) => '<span class="die' + (roll ? ' roll' : '') + '" aria-label="주사위 ' + v + '">' + [1,2,3,4,5,6,7,8,9].map(n => '<i' + (PIPS[v].includes(n) ? ' class="pip"' : '') + '></i>').join('') + '</span>';
-async function animDice(v){
+async function animDice(v, turns, ms){ /* turns·ms: 튜토리얼에서는 조금 더 오래 굴린다 */
   const box = $('#throwShow');
-  for(let k = 0; k < 10; k++){ box.innerHTML = dieHTML(DIE_FACES[Math.floor(R() * 6)], true); sTick(); await sleep(FAST ? 25 : 65); }
+  for(let k = 0; k < (turns || 10); k++){ box.innerHTML = dieHTML(DIE_FACES[Math.floor(R() * 6)], true); sTick(); await sleep(FAST ? 25 : ms || 65); }
   box.innerHTML = dieHTML(v) + '<b>' + v + '칸</b>'; sPage();
 }
 async function animThrow(th){ return animDice(th.steps); }
@@ -4087,7 +4166,10 @@ function turnTimerTick(){ if(!TT) return; const el = $('#turnTimer'), now = Date
   if(turnAutoStep() && TT) TT.last = now; }
 function turnAutoStep(){
   if(!$('#modal').classList.contains('hidden')){ const box = $('#mBox');
-    const b = box.querySelector('#rlBtn:not([disabled]):not(.hidden)') || box.querySelector('.opt:not([disabled]):not(.risk):not([data-id^="e_sell"])') || box.querySelector('.opt:not([disabled]):not([data-id^="e_sell"])') /* 집·땅 팔기는 저절로 고르지 않는다 */ || box.querySelector('.job:not([disabled])') || box.querySelector('#mOk:not([disabled])');
+    /* 저절로 고를 때는 돈이 안 드는 것이 먼저다(혼인도 그냥 지나간다). 집·땅 팔기와 위험한 것은 맨 나중 */
+    const q = s => box.querySelector(s), safe = '.opt:not([disabled]):not(.risk):not([data-id^="e_sell"])';
+    const b = q('#rlBtn:not([disabled]):not(.hidden)') || q('.opt.pass') || q('.opt[data-id="e_keep"]') || [...box.querySelectorAll('.opt.lane')].find(x => x.querySelector('b').textContent === '그냥 지나가기')
+      || [...box.querySelectorAll(safe)].find(x => !x.querySelector('.cost:not(.free)')) || q(safe) || q('.opt:not([disabled]):not([data-id^="e_sell"])') || q('.job:not([disabled])') || q('#mOk:not([disabled])');
     if(b){ b.click(); return true; } return false; }
 /* 룰렛 창이 끝나면 카드 창 모양으로 되돌린다 */
   const tb = $('#throwBtn'); if(tb && !tb.disabled){ tb.click(); return true; }
@@ -4175,15 +4257,15 @@ async function ceremony(){
   toast('🔔 모든 집안이 도착했다! 1858년 호적 발표식이 시작됩니다.', 3000);
   setBanner('none'); show('ending'); G.players.forEach(P => P.endKey = endingOf(P)); const A = awards(G.players); G.awards = A;
   const rows = G.players.map((P, k) => { const S = A.scores[k];
-    return '<tr><td>' + tokHTML(P) + ' ' + esc(P.fam) + '</td><td>' + S.parts.asset + '<small> (' + S.assets + '냥)</small></td><td>' + S.parts.honor + '<small> (인정 ' + S.honor + ')</small></td><td>' + S.parts.ladder + '<small> (' + (S.climb >= 0 ? '+' : '') + S.climb + '칸)</small></td><td>' + S.parts.house + '<small> (' + HOUSE[P.house].n + ')</small></td><td>' + S.parts.goal + '</td><td>' + S.parts.free + '</td><td>' + (S.parts.adj || 0) + '</td><td><b>' + S.total + '</b></td></tr>'; }).join('');
+    return '<tr' + (k === A.total ? ' class="top"' : '') + '><td>' + tokHTML(P) + ' ' + esc(P.fam) + '</td><td class="sum"><b>' + S.total + '</b></td><td>' + S.parts.asset + '<small> (' + S.assets + '냥)</small></td><td>' + S.parts.honor + '<small> (인정 ' + S.honor + ')</small></td><td>' + S.parts.ladder + '<small> (' + (S.climb >= 0 ? '+' : '') + S.climb + '칸)</small></td><td>' + S.parts.house + '<small> (' + HOUSE[P.house].n + ')</small></td><td>' + S.parts.goal + '</td><td>' + S.parts.free + '</td><td>' + (S.parts.adj || 0) + '</td></tr>'; }).join('');
   const awCard = a => '<div class="aw" id="aw-' + a.k + '"><div class="awIco"><i class="fb">' + a.ico + '</i><img data-fb="1" data-name="' + a.img + '" alt=""></div><h3>' + a.n + '</h3><small>' + esc(a.why) + '</small><div class="awWin">?</div></div>';
   $('#eInner').innerHTML = '<div class="cer"><div class="cerBg"><img data-name="ceremony_bg" data-fb="1" alt=""></div><div class="tcHead"><h2 class="goldText">1858년, 호적 발표식</h2><span class="sub">사또가 새 호적을 펼친다…</span></div>'
     + '<div class="cerStep" id="cerStep"><h3>두구두구… 누가 1등일까?</h3><p>점수는 마지막까지 비밀! 하나씩 더해 보자.</p></div>'
     + '<div class="stk">' + G.players.map((P, k) => '<div class="stkR" id="stk' + k + '"><div class="stkN">' + tokHTML(P, 'tokL') + '<div><b>' + esc(P.fam) + '</b><small>' + esc(P.human ? P.who.name : '컴퓨터') + '</small></div></div><div class="stkB">' + CER.concat([CER_ETC]).map(c => '<i data-c="' + c.k + '" style="background:' + c.c + '"></i>').join('') + '</div><div class="stkT q">?????</div></div>').join('') + '</div>'
     + '<div class="legendS">' + CER.concat([CER_ETC]).map(c => '<span><i style="background:' + c.c + '"></i>' + c.n + '</span>').join('') + '</div>'
     + '<div class="awGrid three" id="awRow">' + AWD.filter(a => a.k !== 'total').map(awCard).join('') + '</div><div class="awGrid" style="grid-template-columns:minmax(0,420px);justify-content:center">' + awCard(AWD.find(a => a.k === 'total')) + '</div>'
-    + '<div class="panel navyCard hidden" id="scoreBox"><h3>종합 점수는 이렇게 셌어요</h3><div class="tblwrap"><table class="treeT scoreT"><thead><tr><th>집안</th><th>재산 (' + SCORE.assetDiv + '냥=1점, 최대 ' + SCORE.assetMax + ')</th><th>인정 (' + SCORE.honorDiv + '=1점, 최대 ' + SCORE.honorMax + ')</th><th>사다리 (1칸=' + SCORE.ladderPt + '점, 내려가면 0)</th><th>집 (처음보다 늘린 만큼: 움막 2·초가 5·큰 초가 9·기와집 14)</th><th>목표 (' + SCORE.goalPt + '점)</th><th>자력 해방</th><th>출발 보정</th><th>합계</th></tr></thead><tbody>' + rows + '</tbody></table></div>'
-    + '<p class="sub">종합 점수가 같으면 총자산이 많은 집이 1등입니다. 다른 상도 같으면 종합 점수가 높은 집이 받습니다.</p><div class="endQ">부자상, 인정상, 사다리상을 받은 집안이 같았나요? 돈이 많은 집이 대접도 가장 잘 받았나요? 호적에 적힌 신분과 사람들의 실제 대접(인정)은 같았나요? (학습지 역사로 생각하기)</div>'
+    + '<div class="panel navyCard hidden" id="scoreBox"><h3>종합 점수는 이렇게 셌어요</h3><div class="tblwrap"><table class="treeT scoreT"><thead><tr><th>집안</th><th class="sum">합계</th>' + [['재산', SCORE.assetDiv + '냥 = 1점, 최대 ' + SCORE.assetMax], ['인정', SCORE.honorDiv + ' = 1점, 최대 ' + SCORE.honorMax], ['사다리', '1칸 = ' + SCORE.ladderPt + '점, 내려가면 0'], ['집', '처음보다 늘린 만큼'], ['목표', '이루면 ' + SCORE.goalPt + '점'], ['자력 해방', '스스로 벗어난 노비'], ['출발 보정', '어려운 출발 도움']].map(x => '<th>' + x[0] + '<small>' + x[1] + '</small></th>').join('') + '</tr></thead><tbody>' + rows + '</tbody></table></div><p class="swipe">↔ 표를 옆으로 밀면 나머지 점수도 볼 수 있어요.</p>'
+    + '<p class="sub">집 점수: 움막 2 · 초가 5 · 큰 초가 9 · 기와집 14 가운데 처음보다 늘린 만큼.</p><p class="sub">종합 점수가 같으면 총자산이 많은 집이 1등입니다. 다른 상도 같으면 종합 점수가 높은 집이 받습니다.</p><div class="endQ">부자상, 인정상, 사다리상을 받은 집안이 같았나요? 돈이 많은 집이 대접도 가장 잘 받았나요? 호적에 적힌 신분과 사람들의 실제 대접(인정)은 같았나요? (학습지 역사로 생각하기)</div>'
     + '<div class="row" style="margin-top:14px"><button class="big primary" id="toDiary">✍ 게임 소감 쓰러 가기 →</button></div></div></div>';
   loadPics($('#eInner')); if(ROOM) saveResult(); /* 소감을 쓰기 전에도 결과는 먼저 저장한다 (소감을 내면 다시 저장) */
   const q = SKIP ? .25 : 1, z = ms => sleep(ms * q), full = Math.max(1, ...A.scores.map(S => CER.concat([CER_ETC]).reduce((x, c) => x + c.v(S), 0))) * 1.04;
@@ -4249,6 +4331,8 @@ $('#skipBtn').onclick = skipToggle; $('#skipChip').onclick = skipToggle;
 addEventListener('resize', () => { if(G && !$('#game').classList.contains('hidden')){ clearTimeout(drawBoard.t); drawBoard.t = setTimeout(() => { drawBoard(); renderTokens(); }, 250); } });
 $('#quitBtn').onclick = () => { if(confirmQuit()){ G.quit = true; location.reload(); } };
 function confirmQuit(){ const b = $('#quitBtn'); if(b.dataset.arm){ delete b.dataset.arm; b.textContent = '그만하기'; return true; } b.dataset.arm = '1'; b.textContent = '한 번 더 누르면 끝'; setTimeout(() => { delete b.dataset.arm; b.textContent = '그만하기'; }, 3000); return false; }
+/* 연습 중 새로 고침·뒤로 가기: 저장되지 않으므로 한 번 물어본다 (모둠 대결은 하던 판으로 다시 들어오므로 묻지 않는다) */
+addEventListener('beforeunload', e => { if(G && !ROOM && !TUTO && !G.quit && !$('#game').classList.contains('hidden')){ e.preventDefault(); e.returnValue = ''; } });
 $('#ver').textContent = VERSION;
 loadImg($('#titleImg'), 'title');
 findImg('bg_village').then(u => { if(u){ const b = $('#bg'); b.style.backgroundImage = 'url("' + u + '")'; b.classList.add('img'); } });
@@ -4309,7 +4393,9 @@ async function tutorial(maxSec){
     $c('.cGuide').innerHTML = g ? '<img src="' + g + '" alt="">' : '<img class="sub" data-name="piece_3" alt=""><small>이야기꾼</small>'; loadPics($c('.cGuide')); $c('.cNo').innerHTML = Array.from({length:TOTAL}, (_, i) => '<i class="' + (i < no ? 'on' : '') + '"></i>').join('');
     $c('h3').innerHTML = o.t; $c('.cHtml').innerHTML = o.h || ''; $c('.cBtn').innerHTML = o.act ? '<span class="cDo">👉 ' + (o.todo || '직접 눌러 보세요') + '</span>' : '<button class="btn" id="cNext">' + (o.btn || '다음 →') + '</button>'; place(); box.classList.remove('pop'); void box.offsetWidth; box.classList.add('pop');
     if(o.act) await o.act(); else await new Promise(r => { $c('#cNext').onclick = () => { sPage(); r(); }; }); ok(); };
-  const hide = () => { target = null; co.classList.add('idle'); }, unhide = () => co.classList.remove('idle');
+  /* 말풍선 없이 q 자리만 밝게(나머지는 흐리게). 말이 걸을 때는 판을 비춘다 */
+  const look = q => { target = q; co.classList.remove('strip', 'act'); co.classList.add('look'); place(); };
+  const hide = () => look('#board .zRow'), unhide = () => co.classList.remove('look');
   const walk = async (P, to, ms) => { while(P.pos < to){ P.pos++; renderTokens(); sTick(); const t = $('#sp' + P.pos); if(t && innerWidth <= 980) t.scrollIntoView({block:'center'}); await sleep(ms || 300); ok(); } };
   const script = async () => {
     G = newGame(['park', 'dolsoe', 'lee', 'jeong'].map(k => CARDS.find(c => c.id === k)), R, 'dice'); G.mode = 'solo'; G.demo = true; G.cur = 0; G.turnNo = 0; G.logs = [];
@@ -4321,7 +4407,8 @@ async function tutorial(maxSec){
     /* 주사위 */
     const tb = $('#throwBtn');
     await say({at:'#throwBtn', t:'주사위를 던져 봅시다', h:'나온 수만큼 말이 움직입니다.', todo:'[주사위 던지기]를 누르세요', act:() => new Promise(r => { tb.disabled = false; tb.onclick = () => { tb.disabled = true; r(); }; })});
-    hide(); await animDice(3); ok(); pathPreview(0, 3); await sleep(500); ok(); await walk(P, 1, 450); { const pay = passSpace(G, P, 1); P.rolls = []; floatMoney(P, pay.sum); renderSide(); floatMoney(P, pay.sum); } await sleep(700); unhide();
+    /* 주사위가 구르는 동안 주사위 자리를 밝게 비춘다 → 나온 수를 잠깐 보여 준 뒤 판을 비추고 말이 움직인다 */
+    look('#throwShow'); await sleep(350); ok(); await animDice(3, 18, 85); ok(); await sleep(1000); ok(); hide(); pathPreview(0, 3); await sleep(500); ok(); await walk(P, 1, 450); { const pay = passSpace(G, P, 1); P.rolls = []; floatMoney(P, pay.sum); renderSide(); floatMoney(P, pay.sum); } await sleep(700); unhide();
     await say({at:'#sp1', t:'장날, 돈이 들어왔어요!', h:'<b>「지나쳐도 적용」</b> 딱지가 있는 칸은 지나가기만 해도 일이 생겨요. 딱지가 없는 칸은 <b>딱 멈춰야</b> 합니다.'});
     hide(); await walk(P, 2, 350); unhide();
     await say({strip:1, at:'#mBox .tagH', t:'⛔ 역사 칸: 실제로 있었던 사건', h:'<span class="tagH">📜 실제 역사</span>는 진짜 있었던 일, <span class="tagR">🎲 게임 규칙</span>은 게임을 위해 정한 것입니다.', todo:'다 읽고 [계속]을 누르세요', act:() => cardFlow(P, landCard(G, P, false))});
