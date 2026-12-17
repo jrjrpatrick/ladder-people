@@ -1074,6 +1074,15 @@ body.tut .rollBox .wh{width:min(250px,60vw,34dvh)!important;height:auto;aspect-r
 #board{isolation:isolate}
 @media(max-width:600px){#board.one .tile:has(.meTok) .toks{flex-wrap:nowrap;gap:2px}#board.one .tile:has(.meTok) .toks .tok{width:27px;height:27px}}
 @media(min-width:981px) and (max-width:1120px){#board.one .z3 .road.sh.md .stone>.tile .ic,#board.one .z3 .road.sh.md .stone>.tile .ic img{width:15px;height:15px}#board.one .z3 .road.sh.md .stone>.tile .tn{font-size:11.5px}}
+
+/* ================= 🚩 네 집 말 모두 크게 ================= */
+.meTok{left:calc(50% + var(--dx,0) * var(--st,56px))}#board.one .meTok{--st:60px;bottom:72%}
+#board.one .meTok.oth{--h:92px;z-index:6}.meTok.oth .meFlag{background:var(--c);font-size:17px;padding:3px 11px 4px}.meTok.oth .meFlag .pins{display:none}.meTok.oth .meGlow{opacity:0;animation:none}.meTok.oth.cur .meGlow{opacity:1;animation:meGl 1.3s ease-in-out infinite alternate}.meTok.oth>img{animation:none}.meTok.oth.cur>img{animation:meBob 1s ease-in-out infinite}.meTok.done{opacity:.85}.meTok.crowd .meFlag .pins{display:none}
+#board .stone.busy{z-index:10}#board .stone.here{z-index:12}
+#board:not(.one) .meTok{--st:34px}#board:not(.one) .meTok.oth{--h:58px}#board:not(.one) .meTok.oth .meFlag{font-size:12px;padding:1px 7px 2px}
+#side .pc .pcH .tok{width:40px;height:40px;font-size:18px}#side .pc .pcH .tok img+b{width:17px;height:17px;font-size:11px}.midTok .tok{width:54px;height:54px}.midTok .tok img+b{width:19px;height:19px;font-size:12px}
+@media(max-width:980px){#board.one .meTok.oth{--h:80px}}
+@media(max-width:600px){#board.one .meTok{--st:36px;bottom:70%}#board.one .meTok.oth{--h:70px}#board.one .meTok.oth .meFlag{font-size:14px;padding:2px 8px 3px}#board:not(.one) .meTok{--st:22px}#board:not(.one) .meTok.oth{--h:42px}#board:not(.one) .meTok.oth .meFlag{font-size:10px;padding:0 5px 1px}#side .pc .pcH .tok{width:34px;height:34px}.midTok .tok{width:42px;height:42px}}
 </style></head><body>
 <div id="bg"></div>
 
@@ -3687,16 +3696,21 @@ function drawBoard(){
 /* 우리 집 말: 크게 세우고 「나」 깃발을 달아 한눈에 찾게 한다 (다른 집 말은 작은 동그라미) */
 let ME_POS = {p:null, i:-1};
 /* 맨 윗줄에서는 판 밖으로 나가지 않을 만큼만 키운다 */
-function fitMe(sp){ const m = sp.querySelector('.meTok'), z = sp.closest('.zRow'); if(!m || !z) return; const a = sp.getBoundingClientRect(), b = z.getBoundingClientRect(), h = parseFloat(getComputedStyle(m).getPropertyValue('--h')) || 100; const room = a.top - b.top + a.height * .34 + 8; if(room < h) m.style.setProperty('--h', Math.max(60, Math.round(room)) + 'px'); }
-function meTokHTML(P, cls){ const u = PIECE[pieceOf(P.st)]; return '<div class="meTok' + (cls || '') + '" style="--c:' + P.color + '" title="' + esc(P.fam) + ' (나)"><i class="meGlow"></i>' + (u ? '<img src="' + u + '" alt="">' : tokHTML(P, 'tokL')) + '<span class="meFlag">나' + pinsHTML(P) + '</span></div>'; }
+function fitMe(sp){ const z = sp.closest('.zRow'); if(!z) return; const a = sp.getBoundingClientRect(), b = z.getBoundingClientRect(), room = a.top - b.top + a.height * .3 + 8;
+  sp.querySelectorAll('.meTok').forEach(m => { const h = parseFloat(getComputedStyle(m).getPropertyValue('--h')) || 100; if(room < h) m.style.setProperty('--h', Math.max(56, Math.round(room)) + 'px');
+    const d = parseFloat(m.style.getPropertyValue('--dx')) || 0; if(!d) return; const r = m.getBoundingClientRect(), w = h * .36, o = r.left - w < b.left ? b.left - (r.left - w) : r.left + w > b.right ? b.right - (r.left + w) : 0; if(o) m.style.marginLeft = o + 'px'; }); } /* 판 옆으로도 나가지 않게 */
+function meTokHTML(P, cls, dx){ const u = PIECE[pieceOf(P.st)], oth = / oth/.test(cls || ''); return '<div class="meTok' + (cls || '') + '" style="--c:' + P.color + ';--dx:' + (dx || 0) + '" title="' + esc(P.fam) + (oth ? '' : ' (나)') + '"><i class="meGlow"></i>' + (u ? '<img src="' + u + '" alt="">' : tokHTML(P, 'tokL')) + '<span class="meFlag">' + (oth ? P.tk : '나') + pinsHTML(P) + '</span></div>'; }
 function renderTokens(){
   if(VIEW === 'one' && (VPEEK >= 0 ? VPEEK : curZone()) !== VZ) drawBoard();
   renderMini(); paintRoad();
   document.querySelectorAll('#board .toks').forEach(t => t.innerHTML = '');
-  document.querySelectorAll('#board .meTok').forEach(e => e.remove()); document.querySelectorAll('#board .here').forEach(e => e.classList.remove('here')); const meP = viewer();
-  G.players.forEach((P, k) => { const box = document.querySelector('#sp' + P.pos + ' .toks'); if(!box) return;
-    if(P === meP){ const sp = $('#sp' + P.pos), st = sp.closest('.stone') || sp; st.classList.add('here'); sp.insertAdjacentHTML('beforeend', meTokHTML(P, ME_POS.p === P && ME_POS.i !== P.pos ? ' hop' : '')); ME_POS = {p:P, i:P.pos}; fitMe(sp); return; }
-    box.insertAdjacentHTML('beforeend', '<span class="tw">' + tokHTML(P, (k === G.cur ? 'cur' : '') + (P.done ? ' done' : '')) + pinsHTML(P) + '</span>'); });
+  document.querySelectorAll('#board .meTok').forEach(e => e.remove()); document.querySelectorAll('#board .here,#board .busy').forEach(e => e.classList.remove('here', 'busy')); const meP = viewer();
+  /* 네 집 말을 모두 크게 세운다. 내 말은 가운데(빨간 「나」 깃발), 같은 칸의 다른 말은 양옆으로 벌려 선다 */
+  const at = {}; G.players.forEach(P => (at[P.pos] = at[P.pos] || []).push(P));
+  Object.keys(at).forEach(i => { const sp = $('#sp' + i); if(!sp) return; const L = at[i], st = sp.closest('.stone') || sp, mine = L.includes(meP), O = L.filter(P => P !== meP); st.classList.add('busy'); if(mine) st.classList.add('here');
+    O.forEach((P, n) => { const dx = mine ? [1, -1, 2, -2][n] : n - (O.length - 1) / 2; sp.insertAdjacentHTML('beforeend', meTokHTML(P, ' oth' + (P === G.players[G.cur] ? ' cur' : '') + (P.done ? ' done' : ''), dx)); });
+    if(mine){ sp.insertAdjacentHTML('beforeend', meTokHTML(meP, (ME_POS.p === meP && ME_POS.i !== meP.pos ? ' hop' : '') + (L.length > 2 ? ' crowd' : ''))); ME_POS = {p:meP, i:meP.pos}; }
+    fitMe(sp); });
 }
 /* ---------- 칸 미리보기 (누르면 열리고, 한 번 더 누르거나 ✕ 누르면 닫힘) ---------- */
 let TIP = -1;
