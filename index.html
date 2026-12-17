@@ -2836,7 +2836,7 @@ function landCard(G, P, landing){
       { const b = bungdang(P, R, .35); if(b){ card.auto.push([b, 0]); card.title = '붕당 싸움'; } }
       break; }
     case 'exam': card.title = '과거 시험장'; card.img = 'ev_exam'; card.txt = '과거는 **양인이면 누구나** 볼 수 있었다. 하지만 오래 공부할 시간과 책·노잣돈이 필요해, 날마다 일해야 하는 상민은 응시하기 어려웠다. 잡과 → 무과 → 문과 순으로 어렵다.' + (P.st === 'seol' && !munOK(P) ? ' (서얼은 규장각 검서관으로 뽑히거나 공명첩·납속으로 허통해야 문과를 볼 수 있다)' : P.st === 'jungin' && !munOK(P) ? ' (기술직 중인은 소청 운동이 성공하거나 공명첩·납속으로 허통해야 문과를 볼 수 있다)' : '') + (isUpper(P.st) ? ' ⚠ 양반·유학·권세가가 잡과에 붙으면 기술직 중인으로 내려간다.' : ''); card.opts.push(optJapgwa(G, P), optMugwa(G, P), optMungwa(G, P)); break;
-    case 'buy': card.title = '공명첩·납속'; card.img = 'doc_gongmyeong'; card.txt = '나라 살림을 채우려고 **공명첩**(돈)을 팔고, **납속**(곡식)을 받는다. 족보 매매·족보 위조·호적 위조는 돈이나 곡식으로 할 수 있다. 모자라면 집이나 땅을 팔아 신분을 살 수도 있다.'; card.opts.push(...buyOpts(G, P)); break;
+    case 'buy': card.title = '공명첩·납속'; card.img = 'doc_gongmyeong'; card.txt = '나라 살림을 채우려고 **공명첩**(돈)을 팔고, **납속**(곡식)을 받는다. 족보 매매·족보 위조·호적 위조는 돈이나 곡식으로 할 수 있다. '; { const B = buyOpts(G, P); if(B.length){ card.txt += '모자라면 **집이나 땅을 판 돈으로 바로** 살 수도 있다.'; card.opts.push(...B); } else card.auto.push(['우리 집안은 ' + noBuyTxt(P), 0]); } break;
     case 'branch': return laneCard(G, P, card);
   }
   /* 혼인 칸에서만: 판 위의 다른 집안과 사돈 맺기 (같은 칸에서 만나는 것과는 상관없다) */
@@ -2870,6 +2870,7 @@ function jokboOpts(G, P, id){
   const L = G.players.filter(q => q !== P && isNoble(q.st)).map(q => O(id, '📜 ' + q.fam + '(' + ST[q.st].n + ')에게서 족보 사기 · 팔 확률 ' + pc + '%', '족보 매매: 돈이나 곡식으로. 팔면 족보 값 ' + c + '냥은 ' + q.fam + '이(가) 받지만, 족보를 판 ' + q.fam + '은(는) 인정 −' + RULE.jokboShame + '. 안 팔면 낸 값을 돌려받는다. 사면 호적상 양반(유학)이 된다. (인정은 오르지 않는다)', c, can, done(q), 'a'));
   L.push(O(id, '📜 마을의 몰락 양반에게서 족보 사기 · 팔 확률 ' + pc + '%', '족보 매매: 돈이나 곡식으로. 안 팔면 낸 값을 돌려받는다. 사면 호적상 양반(유학)이 된다. (인정은 오르지 않는다)', c, can, done(null), 'a'));
   return L; }
+/* 살 수 있는 신분이 남은 집안에만 집·땅 팔기를 함께 보여 준다(팔아서 사는 칸). 살 것이 없으면 빈 목록 */
 function buyOpts(G, P){
   const L = [];
   const st = P.st;
@@ -2884,9 +2885,9 @@ function buyOpts(G, P){
   L.push(O('b_fake', '족보 위조 (돈·곡식, 성공 50%)', '가짜 족보를 만든다. 싸지만 들키면 벌금과 망신.', RULE.price.fake, st === 'sangmin' || st === 'jungin',
     () => { if(roll(G.R, P, .5, '✒ 족보 위조 룰렛', '통했다!', '들통났다!')){ P.st = 'yuhak'; P.exempt = true; P.docs.jokbo++; P.meth.push('족보 위조'); return '가짜 족보가 통했다! 호적에 「유학」으로 올랐다.'; } P.money -= 5; P.honor -= 5; cap(P); return '족보 위조가 들통났다! 벌금 5냥, 인정 −5.'; }, 'a'));
   L.push(optBribe(G, P, P.pos));
-  L.push(optSellHouse(P), optSellLand(G, P));
-  return L.filter(o => o.ok);
+  const buy = L.filter(o => o.ok); return buy.length ? buy.concat([optSellHouse(P), optSellLand(G, P)].filter(o => o.ok)) : [];
 }
+const noBuyTxt = P => (P.st === 'seol' ? '이미 허통되어 문과를 볼 수 있으니' : P.st === 'yuhak' ? '이미 호적에 「유학」(호적상 양반)으로 올라 있으니' : '이미 ' + ST[P.st].n + '이니') + ' 여기서 더 살 것이 없다.';
 /* 갈림길에 들어설 때 고를 길 */
 function laneChoices(P, i){
   const S = SP[i]; const z = ZONE_OF(i); const L = Object.keys(S.lanes).map(k => ({k, n:S.lanes[k].n, d:S.lanes[k].d}));
@@ -3311,7 +3312,7 @@ function moneyHelpHTML(me){
 function helpHTML(tab){
   const me = viewer(); const tabs = [['ladder', '🪜 내 신분 상승'], ['money', '💰 돈 버는 법'], ['how', '게임 방법'], ['icons', '칸 아이콘'], ['screen', '화면 읽기'], ['tip', '목표 달성 팁'], ['score', '점수와 상'], ['words', '낱말 풀이']];
   let body = '';
-  if(tab === 'how') body = '<ol class="hl"><li>🎲 <b>주사위</b>를 던진 만큼 말이 움직인다.</li><li>⏱ <b>제한 시간</b>: 주사위는 1대 <b>60초</b>, 2대 <b>40초</b>, 3~4대 <b>30초</b> 안에 던진다. <b>고르는 창은 창마다 60초</b>씩 새로 준다. 시간이 지나면 주사위는 저절로 던져지고, 고를 것은 <b>무조건 첫 번째</b>가 골라진다.</li><li><b>지나쳐도 적용</b>: ⛔ 역사 칸, 🏮 장날, 🌾 추수 마당, 💰 녹봉 지급, 👶 자식 칸, 🏛 과거 시험장은 <b>멈추지 않고 지나가기만 해도</b> 일이 생긴다. (과거 시험장은 볼 수 있는 시험이 있을 때만 창이 뜬다)</li><li><b>멈춰야 적용</b>: 🏫 서당, 📜 족보 장수, 🏡 집 짓기, ☁ 운, 🏢 아전은 딱 멈춰야 카드가 나온다.</li><li><b>멈춤 칸</b>: 💍 혼인, 🕯 대 잇기, 🏁 도착은 주사위 수가 남아도 반드시 멈춘다.</li><li>한 대(구역)는 한 가장의 일생: 생업으로 돈을 벌고 → 혼인 → 자식 → 대 잇기(유언·결산·호적 심사) → 다음 대.</li><li><b>🏡 재산 정리</b>: 대 잇기 때 세금을 낸 뒤 대마다 한 번, 집을 고치거나 땅을 사고, 집·땅을 팔 수 있다. 세금을 못 내면 땅 → 집 순서로 헐값에 강제 처분되고, 그래도 모자라면 옥에 갇힌다.</li><li>💸 <b>빚</b>: 돈이 0냥 아래로 내려가면 빚이다. 빚이 있으면 돈 드는 일을 고를 수 없고, 대 잇기 때 <b>빚부터 갚는다</b>(곡식 → 땅 → 집 순서로 팔기). 그래도 못 갚으면 인정 −5.</li><li><b>세금은 대마다 결산</b>: 🧵 군포(상민, 1대 4냥 → 1750년 균역법 뒤 2냥) · ⛓ 신공(노비, 사노비 6냥·공노비 5냥) · 🌾 전세(영정법, 땅 4마지기마다 1석) · 🍚 대동미(대동법, 땅 2마지기마다 1석) · 🌾 <b>결작</b>(2대부터, 땅이 있으면 신분에 상관없이 땅 8마지기까지 1냥). 땅에 매긴 세금은 <b>게임용으로 실제보다 크게 잡은 값</b>이다. 서얼·기술직 중인·유학·양반·권세가는 군포가 없다. 19세기 ⛔ 삼정의 문란은 양반·권세가는 피하고 노비까지 피해를 본다.</li><li>1858년에 모두 도착하면 <b>호적 발표식</b> → 마지막에 <b>게임 소감</b>(새롭게 배운 점, 깨닫거나 느낀 점)을 <b>30자 이상</b> 쓴다.</li><li>판의 칸을 누르면 그 칸에서 무슨 일이 생기는지 미리 볼 수 있다.</li><li>🗺 판 위의 <b>작은 지도</b>에는 네 집의 자리가 보인다. <b>[전체 대 보기] · [지금 대 크게]</b> 단추로 화면을 바꾼다.</li><li>고를 것이 없는 창은 글 길이에 따라 <b>7~10초</b> 뒤 <b>저절로 닫힌다</b>. <b>[계속]</b>을 누르면 바로 넘어가고, 더 읽고 싶으면 <b>[📌 더 읽기]</b>를 누른다.</li></ol>';
+  if(tab === 'how') body = '<ol class="hl"><li>🎲 <b>주사위</b>를 던진 만큼 말이 움직인다.</li><li>⏱ <b>제한 시간</b>: 주사위는 1대 <b>60초</b>, 2대 <b>40초</b>, 3~4대 <b>30초</b> 안에 던진다. <b>고르는 창은 창마다 60초</b>씩 새로 준다. 시간이 지나면 주사위는 저절로 던져지고, 고를 것은 <b>고를 수 있는 첫 번째</b>가 골라진다(집·땅 팔기는 저절로 고르지 않는다).</li><li><b>지나쳐도 적용</b>: ⛔ 역사 칸, 🏮 장날, 🌾 추수 마당, 💰 녹봉 지급, 👶 자식 칸, 🏛 과거 시험장은 <b>멈추지 않고 지나가기만 해도</b> 일이 생긴다. (과거 시험장은 볼 수 있는 시험이 있을 때만 창이 뜬다)</li><li><b>멈춰야 적용</b>: 🏫 서당, 📜 족보 장수, 🏡 집 짓기, ☁ 운, 🏢 아전은 딱 멈춰야 카드가 나온다.</li><li><b>멈춤 칸</b>: 💍 혼인, 🕯 대 잇기, 🏁 도착은 주사위 수가 남아도 반드시 멈춘다.</li><li>한 대(구역)는 한 가장의 일생: 생업으로 돈을 벌고 → 혼인 → 자식 → 대 잇기(유언·결산·호적 심사) → 다음 대.</li><li><b>🏡 재산 정리</b>: 대 잇기 때 세금을 낸 뒤 대마다 한 번, 집을 고치거나 땅을 사고, 집·땅을 팔 수 있다. 세금을 못 내면 땅 → 집 순서로 헐값에 강제 처분되고, 그래도 모자라면 옥에 갇힌다.</li><li>💸 <b>빚</b>: 돈이 0냥 아래로 내려가면 빚이다. 빚이 있으면 돈 드는 일을 고를 수 없고, 대 잇기 때 <b>빚부터 갚는다</b>(곡식 → 땅 → 집 순서로 팔기). 그래도 못 갚으면 인정 −5.</li><li><b>세금은 대마다 결산</b>: 🧵 군포(상민, 1대 4냥 → 1750년 균역법 뒤 2냥) · ⛓ 신공(노비, 사노비 6냥·공노비 5냥) · 🌾 전세(영정법, 땅 4마지기마다 1석) · 🍚 대동미(대동법, 땅 2마지기마다 1석) · 🌾 <b>결작</b>(2대부터, 땅이 있으면 신분에 상관없이 땅 8마지기까지 1냥). 땅에 매긴 세금은 <b>게임용으로 실제보다 크게 잡은 값</b>이다. 서얼·기술직 중인·유학·양반·권세가는 군포가 없다. 19세기 ⛔ 삼정의 문란은 양반·권세가는 피하고 노비까지 피해를 본다.</li><li>1858년에 모두 도착하면 <b>호적 발표식</b> → 마지막에 <b>게임 소감</b>(새롭게 배운 점, 깨닫거나 느낀 점)을 <b>30자 이상</b> 쓴다.</li><li>판의 칸을 누르면 그 칸에서 무슨 일이 생기는지 미리 볼 수 있다.</li><li>🗺 판 위의 <b>작은 지도</b>에는 네 집의 자리가 보인다. <b>[전체 대 보기] · [지금 대 크게]</b> 단추로 화면을 바꾼다.</li><li>고를 것이 없는 창은 글 길이에 따라 <b>7~10초</b> 뒤 <b>저절로 닫힌다</b>. <b>[계속]</b>을 누르면 바로 넘어가고, 더 읽고 싶으면 <b>[📌 더 읽기]</b>를 누른다.</li></ol>';
   if(tab === 'icons') body = '<div class="icG">' + [['🏮', '장날', '지나쳐도 생업 수입'], ['🌾', '추수 마당', '지나쳐도 수확·생업 수입'], ['💰', '녹봉 지급', '지나쳐도 녹봉(권세가·양반·기술직 중인)'], ['⛔', '역사 칸', '지나쳐도 사건 카드'], ['👶', '자식', '지나쳐도 아이가 태어남(혼인했다면)'], ['💍', '혼인', '멈춤 칸, 혼처 고르기'], ['🕯', '대 잇기', '멈춤 칸, 결산·자식 고르기·호적 심사'], ['🔀', '갈림길', '지나갈 때 길 고르기'], ['🎲', '역전의 장터', '크게 벌거나 크게 잃는 길'], ['🏫', '서당', '자식 공부, 글 배우기, 상소'], ['🏛', '과거 시험장', '지나쳐도 잡과·무과·문과 (볼 수 있을 때만)'], ['📜', '족보 장수', '족보 사기(유학)'], ['🏡', '집 짓기', '집 고치기, 땅 사기'], ['☁', '운', '불운·행운 + 재주 기회'], ['🏢', '아전의 방', '호적 위조, 납속'], ['🎫', '공명첩·납속', '신분 사기, 집·땅 팔기'], ['📣', '소문', '실제 인물 이야기'], ['🛑', '멈춤 표지판', '반드시 멈추는 칸']].map(([a, b, c]) => '<div><span>' + a + '</span><b>' + b + '</b><small>' + c + '</small></div>').join('') + '</div>';
   if(tab === 'screen') body = '<ul class="hl"><li>🪙 돈 = <b>상평통보</b>(동전, 냥) · 🍚 곡식(석). <b>1석 = 4냥</b>으로 바꿔 셈한다. (18세기 시세: 쌀 1석 = 동전 4냥 = 은화 1냥 = 면포 2필. 쌀 1석은 어른 한 명이 1년 동안 먹는 양이다.) · 🌾 내 땅(마지기) · 🏡 집 · 신분 칸. 땅 수확과 농사 일은 <b>곡식</b>으로 들어온다. 공명첩은 돈, 납속은 곡식, 족보·호적 위조는 돈이나 곡식으로 낸다.</li><li>📖 글 · 💪 힘 · 🧮 셈: 재주. 생업 조건, 과거, 재주 기회 이벤트에 쓰인다.</li><li><b>인정 막대</b>: 이웃 양반들이 우리 집을 양반처럼 대해 주는 정도(0~100). <b>노비는 인정을 쌓을 수 없고, 상민부터 쌓는다.</b> 인정이 꼭 필요한 신분은 기술직 중인·서얼·유학·양반·권세가다. 눈금 <b>30 체면선</b>(유학인데 이보다 낮으면 호적 심사에서 상민으로 내려 적힐 수 있다) · <b>55 양반 인정선</b>(유학이 이 선을 넘는 순간 <b>바로 양반</b>이 된다) · <b>75 명문가선</b></li><li>인정은 <b>배움</b>(서당·서원·훈장), <b>예절과 체면</b>(제사·손님 대접, 기와집, 양자), <b>혼인과 벼슬</b>(높은 집안과 혼인, 과거 급제, 검서관)으로 얻는다. 서얼과 양반은 서당에서 배움 효과가 2배다. 공명첩·족보·향리 매수로 산 이름으로는 오르지 않는다.</li><li>말 옆의 작은 핀: 분홍 = 아내, 다른 색 = 자식(색이 그 자식의 신분)</li><li>📜 문서 카드: 땅문서·공명첩·속량 문서·족보·홍패</li></ul>';
   if(tab === 'tip') body = (me ? '<p class="hl"><b>' + esc(me.fam) + '</b> 🎯 ' + esc(CARDS.find(c => c.id === me.card).goal) + '</p><p class="tipMe">' + esc(TIPS[me.card]) + '</p>' : '') + '<details><summary>다른 집안의 팁도 보기</summary>' + CARDS.map(c => '<p><b>' + esc(c.fam) + '</b> (' + esc(c.goal) + ') ' + esc(TIPS[c.id]) + '</p>').join('') + '</details>';
@@ -3541,7 +3542,7 @@ function tileInfo(i){
       add('잡과(4냥, 📖4): 35~55% (누구나 같음) · 무과(6냥, 💪5)·문과(10냥, 📖6)는 신분에 따라 다르다 → 양반 무과 20~40%·문과 15~35% / 유학·기술직 중인·서얼 무과 14~28%·문과 10.5~24.5% / 상민 무과 8~16%·문과 6~14%. 무과·문과에 붙으면 양반이 된다. 재주 1점마다 +5%(신분 배율을 곱함).'); add('무과·문과: 양반이 아니면 합격률이 낮고(상민 ×0.7, 기술직 중인·서얼 ×0.6), 바로 앞 대에 급제했으면 −10%, 한 대 걸러 급제했으면 −5%.'); add('양반·유학·권세가는 세 시험 모두 볼 수 있지만 <b>잡과에 붙으면 기술직 중인으로 내려간다</b>. 서얼·기술직 중인은 무과·잡과만 볼 수 있고, 문과는 검서관 등용·소청 운동 성공이나 공명첩·납속(허통)으로 자격을 얻어야 한다.'); add('4대 가운데 2대 이상 합격한 양반이 인정 70 이상이면 <b>왕실 혼인</b> 제안이 온다.'); break;
     case 'luck': add('불운(흉년·전염병·불) 또는 행운(빌려준 돈·산삼)이 나온다. 양반·권세가는 <b>붕당 싸움</b>에 져서 지방으로 쫓겨날 수도 있다.'); add('그리고 <b>재주 기회</b> 이벤트가 하나 나온다.'); break;
     case 'office': add('호적 위조: 향리 매수(10냥·석, 성공 50%, 들키면 벌금·인정 −5) · 납속(곡식 7석)'); break;
-    case 'buy': add('공명첩(돈 30냥): 노비 → 상민 / 상민 → 유학 / 기술직 중인·서얼 → 허통(문과 응시 자격)'); add('납속(곡식 7석): 같은 효과. 노비는 공명첩·납속으로 상민이 된 뒤 <b>한 번 더</b> 사야 유학이 된다.'); add('값 순서: 공명첩 30 > 납속 25 > 족보 매매 20(70%) > 족보 위조 15(50%) > 호적 위조(향리 매수) 10(50%)'); add('돈이 모자라면: 집 팔기(집이 있을 때) · 땅 팔기(시세 룰렛 1마지기 2~7냥)'); break;
+    case 'buy': add('공명첩(돈 30냥): 노비 → 상민 / 상민 → 유학 / 기술직 중인·서얼 → 허통(문과 응시 자격)'); add('납속(곡식 7석): 같은 효과. 노비는 공명첩·납속으로 상민이 된 뒤 <b>한 번 더</b> 사야 유학이 된다.'); add('값 순서: 공명첩 30냥 > 납속 7석(28냥어치) > 족보 매매 20(70%) > 족보 위조 15(50%) > 호적 위조(향리 매수) 10(50%)'); add('돈이 모자라면: 집 팔기 · 땅 팔기(시세 룰렛 1마지기 2~7냥)를 한 번씩 한 뒤 <b>그 돈으로 바로</b> 살 수 있다. (살 것이 없는 집안에는 팔기도 나오지 않는다)'); break;
     case 'salary': add('지나가기만 해도 녹봉을 받는다. 받는 집: 권세가 ' + RULE.salary.gwonse + '냥 > 문과 합격 양반 ' + RULE.salary.mun + '냥 > 무과 합격 양반 ' + RULE.salary.mu + '냥 > 첫 대(1대)의 양반 = 기술직 중인 ' + RULE.salary.base + '냥.'); add('양반·기술직 중인은 2대부터 벼슬(과거·잡과 합격)이 없으면 받지 못한다. 상민·유학·서얼·노비는 녹봉이 없다.'); break;
     case 'rumor': add(fmt(String(S.txt || '').replace(/\*\*/g, ''))); break;
     case 'gen': add('반드시 멈춘다. 한 대의 결산(<b>빚이 있으면 빚부터 갚고</b>, 먹고 산 비용·체면 비용·<b>세금</b>: 군포(상민)·신공(노비)·전세와 대동미(땅 있는 집)·<b>결작</b>(2대부터, 땅 있는 집). 세금은 <b>돈이나 곡식</b>(1석 = 4냥)으로 내고, 모자라면 <b>땅 → 집 순서로 강제 처분</b>, 그래도 모자라면 <b>옥에 갇혀 한 번 쉰다</b>) → 🏡 <b>재산 정리</b>(집·땅 사고팔기) → 유언 → 대를 이을 자식 고르기 → <b>호적 심사</b> → 새 가장의 재주 룰렛 → 생업 고르기'); if(S.y === 1800) add('정조가 죽고(1800) 순조가 왕이 된다. 4대 첫 칸이 1801년(순조 1년) 공노비 해방'); break;
@@ -3557,6 +3558,7 @@ function tileInfo(i){
     if(S.t === 'jokbo') os = [O('s_jokbo', '족보 사기', '', RULE.price.jokbo, P.st === 'sangmin' || P.st === 'jungin')];
     if(S.t === 'school') os = [optEdu(P), optSelf(P), optWon(P), optPetition(P)];
     if(S.t === 'house') os = [optHouse(P), optLand(P)];
+    if(S.t === 'buy' && !os.length) mine = '<div class="tMine"><b>' + esc(P.fam) + '가 지금 멈추면</b><ul><li>' + esc(noBuyTxt(P)) + '</li></ul></div>';
     if(os.length) mine = '<div class="tMine"><b>' + esc(P.fam) + '가 지금 멈추면</b><ul>' + os.map(o => '<li>' + esc(okTxt(o, P)) + '</li>').join('') + '</ul></div>'; }
   return '<div class="tHead"><span class="ic2">' + S.ico + '</span><b>' + esc(S.title || S.n) + '</b>' + (S.y ? '<small>' + S.y + '년</small>' : S.yt ? '<small>' + S.yt + '</small>' : '') + '<button class="tX" id="tipX" aria-label="닫기">✕</button></div>' + tag + '<ul>' + L.join('') + '</ul>' + mine;
 }
@@ -3603,7 +3605,7 @@ function closeModal(){ $('#modal').classList.add('hidden'); document.body.classL
 function lineRows(L){ return L.length ? '<table class="ledger on"><tbody>' + L.map(([t, v, u]) => '<tr class="on"><td>' + fmt(t) + '</td><td class="v ' + (v > 0 ? 'p' : v < 0 ? 'm' : '') + '">' + (v ? wonTxt(v, u === 'g' ? '석' : u === 'a' ? '냥·석' : '냥') : '') + '</td></tr>').join('') + '</tbody></table>' : ''; }
 const kicker = P => esc(P.fam) + ' · ' + P.gen + '대 가장 · ' + esc(ZONES[ZONE_OF(P.pos)].king) + ' 때' + (SP[P.pos].y ? ' · ' + SP[P.pos].y + '년' : '');
 function optsHTML(opts, P, pass){ return '<div class="opts">' + opts.map((o, k) => { const can = canPay(P, o);
-    return '<button class="opt" data-k="' + k + '"' + (can ? '' : ' disabled') + '><span class="k">' + (k + 1) + '</span><span class="cost' + (o.cost ? '' : ' free') + '">' + (o.cost ? '🪙 ' + costTxt(o) + ' 지불' + (can ? '' : ' (부족)') : '돈 안 듦') + '</span><b>' + esc(o.n) + '</b><small>' + fmt(o.d) + '</small></button>'; }).join('')
+    return '<button class="opt" data-id="' + esc(o.id || '') + '" data-k="' + k + '"' + (can ? '' : ' disabled') + '><span class="k">' + (k + 1) + '</span><span class="cost' + (o.cost ? '' : ' free') + '">' + (o.cost ? '🪙 ' + costTxt(o) + ' 지불' + (can ? '' : ' (부족)') : '돈 안 듦') + '</span><b>' + esc(o.n) + '</b><small>' + fmt(o.d) + '</small></button>'; }).join('')
     + (pass ? '<button class="opt pass" data-k="-1"><span class="k">0</span><b>' + esc(pass) + '</b><small>아무것도 하지 않는다.</small></button>' : '') + '</div>'; }
 function pickFrom(sel){ return ttWait('pick', new Promise(res => { document.querySelectorAll(sel).forEach(b => b.onclick = () => { if(!b.disabled) res(+b.dataset.k); }); modalCB = n => { const b = document.querySelector(sel + '[data-k="' + n + '"]'); if(b && !b.disabled) res(n); }; })); }
 async function cardFlow(P, card, extraLines){
@@ -3636,8 +3638,15 @@ async function cardFlow(P, card, extraLines){
     const rlDone = await drainRolls(P);
     const up = /풀려|양인|유학|양반으로|검서관|합격|되었다|사돈|혼인|들어갔다/.test(msg); if(!rlDone) (up ? sGood : /들켜|붙잡|실패|잃었|낙방|수군/.test(msg) ? sBad : sPage)();
     modal('<div class="kick">' + kicker(P) + '</div><h2>' + card.ico + ' ' + esc(card.title) + '</h2><div class="myPick">✔ ' + esc(o.n) + '</div>' + (rlDone || '') + '<div class="newsMsg">' + fmt(msg) + '</div><div class="btnRow"><button class="btn" id="mOk">계속 →</button></div>', 'notice');
-    renderSide(); renderTokens(); await autoOk(readMs()); }
+    renderSide(); renderTokens(); await autoOk(readMs()); closeModal(); return o.id; }
   closeModal();
+}
+/* 🎫 공명첩·납속 칸: 집이나 땅을 팔면 같은 창을 다시 열어 그 돈으로 바로 신분을 살 수 있게 한다 (집·땅 한 번씩) */
+async function buyFlow(P, c, L){
+  const sold = []; let id = await cardFlow(P, c, L);
+  while(!P.ai && /^e_sell/.test(id || '')){ sold.push(id); const n = landCard(G, P, true); n.opts = n.opts.filter(o => !sold.includes(o.id)); renderSide();
+    if(!n.opts.some(o => canPay(P, o))){ toast('🎫 팔았지만 신분을 사기에는 아직 모자란다. (돈 ' + P.money + '냥 · 곡식 ' + P.grain + '석)'); return; }
+    n.txt = '재산을 팔아 지금 **돈 ' + P.money + '냥 · 곡식 ' + P.grain + '석**이 있다. 이 돈으로 신분을 살까?'; id = await cardFlow(P, n, []); }
 }
 document.addEventListener('keydown', e => { if(modalCB && /^[0-9]$/.test(e.key)) modalCB(+e.key - 1); });
 /* ================= 🎡 돌림판 룰렛 =================
@@ -3863,12 +3872,12 @@ function turnTimerTick(){ if(!TT) return; const el = $('#turnTimer'), now = Date
   if(TT.hold){ el.classList.add('hidden'); return; }
   const left = Math.ceil((TT.end - now) / 1000); el.classList.remove('hidden');
   if(left > 0){ el.classList.toggle('warn', left <= 10); el.innerHTML = AWAY ? '💤 화면을 누르면 시간을 다시 드려요 <b>' + left + '</b>초' : TT_WORD[TT.kind] + ' <b>' + left + '</b>초'; if(left <= 5 && left !== TT.beep){ TT.beep = left; sTick(); } return; }
-  if(!TT.expired){ TT.expired = true; if((TT.kind === 'pick' || TT.kind === 'throw') && ++MISS >= 2) AWAY = true; const hb = $('#helpBox'); if(hb) hb.classList.add('hidden'); hideTip(); if(TT.kind === 'pick' || TT.kind === 'throw'){ toast(TT.kind === 'pick' ? '⏱ 시간이 다 되어 첫 번째 것으로 골랐어요.' : '⏱ 시간이 다 되어 주사위를 저절로 던졌어요.'); log(TT.P.fam + ': ⏱ 제한 시간 초과 → ' + (TT.kind === 'pick' ? '첫 번째 선택' : '주사위 자동')); } }
+  if(!TT.expired){ TT.expired = true; if((TT.kind === 'pick' || TT.kind === 'throw') && ++MISS >= 2) AWAY = true; const hb = $('#helpBox'); if(hb) hb.classList.add('hidden'); hideTip(); if(TT.kind === 'pick' || TT.kind === 'throw'){ toast(TT.kind === 'pick' ? '⏱ 시간이 다 되어 저절로 골랐어요.' : '⏱ 시간이 다 되어 주사위를 저절로 던졌어요.'); log(TT.P.fam + ': ⏱ 제한 시간 초과 → ' + (TT.kind === 'pick' ? '자동 선택' : '주사위 자동')); } }
   if(now - TT.last < 900) return;
   if(turnAutoStep() && TT) TT.last = now; }
 function turnAutoStep(){
   if(!$('#modal').classList.contains('hidden')){ const box = $('#mBox');
-    const b = box.querySelector('#rlBtn:not([disabled]):not(.hidden)') || box.querySelector('.opt[data-k="0"]:not([disabled])') || box.querySelector('.opt:not([disabled])') || box.querySelector('.job:not([disabled])') || box.querySelector('#mOk:not([disabled])');
+    const b = box.querySelector('#rlBtn:not([disabled]):not(.hidden)') || box.querySelector('.opt:not([disabled]):not([data-id^="e_sell"])') /* 집·땅 팔기는 저절로 고르지 않는다 */ || box.querySelector('.job:not([disabled])') || box.querySelector('#mOk:not([disabled])');
     if(b){ b.click(); return true; } return false; }
 /* 룰렛 창이 끝나면 카드 창 모양으로 되돌린다 */
   const tb = $('#throwBtn'); if(tb && !tb.disabled){ tb.click(); return true; }
@@ -3914,7 +3923,7 @@ async function oneTurnMove(P){
     modal('<h2>🏁 ' + esc(P.fam) + ' 1858년 도착!</h2><div class="will">"' + esc(r.will) + '"</div>' + lineRows(L.concat(r.lines)) + r.msgs.map(m => '<div class="newsMsg">' + fmt(m) + '</div>').join('') + '<p>4대의 인생길을 다 걸었다. ' + (RULE.bonusOn ? '다른 집안이 도착할 때까지 차례마다 <b>🎁 도착 보너스 룰렛</b>을 돌린다. ' : '다른 집안이 도착할 때까지 기다린다. ') + '모두 도착하면 <b>호적 발표식</b>이 자동으로 열린다.</p><div class="btnRow"><button class="btn" id="mOk">확인</button></div>');
     if(P.ai) await aiOk(); else await autoOk(readMs(true)); closeModal(); await NET.pub(P.fam + ': 1858년 도착!'); return false; }
   if(S.t === 'event' && !eventRelevant(G, P, S) && !L.length){ TEACH_NOW = ''; log(P.fam + ': ' + S.n + ' — 우리 집안과는 상관없는 일'); if(!P.ai) toast('⛔ ' + S.n + ': 우리 집안과는 상관없는 일이라 지나간다.'); await royalFlow(P); await NET.pub(P.fam + ': ' + S.n); renderSide(); renderTokens(); return G.lastThrow && G.lastThrow.again && !S.stop; }
-  const c = landCard(G, P, true); await cardFlow(P, c, L); await royalFlow(P); await NET.pub(P.fam + ': ' + (c.title || S.n));
+  const c = landCard(G, P, true); await (S.t === 'buy' ? buyFlow : cardFlow)(P, c, L); await royalFlow(P); await NET.pub(P.fam + ': ' + (c.title || S.n));
   renderSide(); renderTokens();
   return G.lastThrow && G.lastThrow.again && !S.stop;
 }
