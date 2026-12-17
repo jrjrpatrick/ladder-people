@@ -1053,6 +1053,27 @@ body.tut .rollBox .wh{width:min(250px,60vw,34dvh)!important;height:auto;aspect-r
 @media(min-width:981px) and (max-width:1120px){#board.one .road.md .stone>.tile .ic,#board.one .road.md .stone>.tile .ic img{width:25px;height:25px}#board.one .road.md .stone>.tile .tn{font-size:12.5px;line-height:1.06}#board.one .road.md .stone>.tile .yr{font-size:10px;line-height:1.05}}
 @media(min-width:981px){#teach{position:absolute;left:8px;right:8px;top:6px;margin:0;z-index:7;box-shadow:0 6px 16px rgba(60,35,10,.35)}} /* 한 줄 안내는 판을 밀어 내리지 않고 차례 띠 위에 겹친다 */
 .cGuide{overflow:visible}.cGuide img:not(.sub){scale:1.24;max-height:180px}#coach.strip .cGuide img:not(.sub){scale:1.15}#coach.side .cGuide img:not(.sub){margin:10px auto 14px}
+
+/* ================= 🚩 우리 집 말 크게 ================= */
+.meTok{--h:112px;position:absolute;left:50%;bottom:67%;width:0;height:var(--h);z-index:8;pointer-events:none}.meTok>img{position:absolute;left:calc(var(--h) * -.62);bottom:0;width:calc(var(--h) * 1.24);height:var(--h);object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 3px #fff) drop-shadow(0 6px 5px rgba(50,25,5,.55))}.meTok .tok{position:absolute;left:-34px;bottom:0;width:68px;height:68px;font-size:30px}
+.meTok:not(.still)>img{animation:meBob 1.5s ease-in-out infinite;transform-origin:50% 100%}@keyframes meBob{50%{transform:translateY(-5px)}}.meTok.hop>img{animation:meHop .26s ease-out,meBob 1.5s .26s ease-in-out infinite}@keyframes meHop{0%{transform:translateY(0) scaleY(.9)}45%{transform:translateY(-20px) scaleY(1.05)}100%{transform:none}}
+.meGlow{position:absolute;left:calc(var(--h) * -.5);bottom:calc(var(--h) * -.07);width:var(--h);height:calc(var(--h) * .3);border-radius:50%;background:radial-gradient(closest-side,rgba(255,214,70,.95),rgba(255,190,40,.55) 60%,rgba(255,190,40,0));animation:meGl 1.3s ease-in-out infinite alternate}@keyframes meGl{from{transform:scale(.88);opacity:.75}to{transform:scale(1.14);opacity:1}}
+.meFlag{position:absolute;left:0;bottom:-13px;transform:translateX(-50%);display:flex;align-items:center;gap:4px;white-space:nowrap;background:#e0261a;color:#fff;border:2.5px solid #fff6dc;border-radius:999px;font-family:var(--disp);font-size:19px;line-height:1;padding:3px 13px 4px;box-shadow:0 3px 8px rgba(60,20,5,.5)}.meFlag .pins{margin:0!important}.meFlag .pins:empty{display:none}.meWord{display:inline-block;background:#e0261a;color:#fff!important;border-radius:999px;padding:0 11px;font-family:var(--disp);font-weight:400}
+#board .stone.here{z-index:12}#board .stone.here>.tile{outline:5px solid #ffcf33;outline-offset:1px;box-shadow:0 0 0 8px rgba(224,38,26,.8),0 0 26px 12px rgba(255,205,60,.75)}
+#board.one .tile .toks .tok{width:46px;height:46px}#board.one .tile .toks .tok img+b{width:20px;height:20px;font-size:12.5px}#board.one .tile .toks{gap:5px}#board.one .stone>.tile .toks{bottom:-22px}
+#board:not(.one) .meTok{--h:74px;bottom:62%}#board:not(.one) .meFlag{font-size:14px;padding:2px 9px 3px;bottom:-9px}#board:not(.one) .meFlag .pins{display:none}
+.tourMe .meTok{--h:150px;left:0;bottom:auto;top:-128px}.tourMe .meFlag{font-size:24px}.tourMe .meFlag .pins{display:none}
+.pc.mine .tok,.midN.me{}.midTok .tok{width:46px;height:46px}
+@media(max-width:980px){#board.one .meTok{--h:96px}}
+@media(max-width:600px){#board.one .meTok{--h:90px;bottom:64%}#board.one .meFlag{font-size:16px;padding:2px 10px 3px}#board.one .tile .toks .tok{width:34px;height:34px}#board.one .tile .toks .tok img+b{width:16px;height:16px;font-size:10px}#board.one .stone>.tile .toks{bottom:-17px}#board:not(.one) .meTok{--h:50px}#board:not(.one) .meFlag{font-size:11px;padding:1px 6px 2px}.tourMe .meTok{--h:120px;top:-102px}.midTok .tok{width:36px;height:36px}}
+@media(prefers-reduced-motion:reduce){.meTok>img,.meGlow{animation:none!important}}
+#board .zRow,#board.one .zRow{overflow:visible}#board .zLab{border-top-left-radius:16px}
+@media(min-width:601px){#board.one .road.sh .stone>.tile .ic,#board.one .road.sh .stone>.tile .ic img{width:28px;height:28px}#board.one .road.sh .stone>.tile .tn{font-size:14.5px;line-height:1.08}#board.one .road.sh .stone>.tile .yr{font-size:11px;line-height:1.05}#board.one .road.sh .stone>.tile .passTag{font-size:10px;padding:0 6px;margin-top:1px;line-height:1.35}#board.one .road.sh.md .stone>.tile .tn{font-size:13px}#board.one .road.sh.md .stone>.tile .ic,#board.one .road.sh.md .stone>.tile .ic img{width:24px;height:24px}}
+@media(min-width:601px) and (max-width:1120px){#board.one .road.sh.md .stone>.tile .tn{font-size:12px;line-height:1.04}#board.one .road.sh.md .stone>.tile .ic,#board.one .road.sh.md .stone>.tile .ic img{width:20px;height:20px}}
+#board.one .road.sh .meTok{bottom:74%}
+#board{isolation:isolate}
+@media(max-width:600px){#board.one .tile:has(.meTok) .toks{flex-wrap:nowrap;gap:2px}#board.one .tile:has(.meTok) .toks .tok{width:27px;height:27px}}
+@media(min-width:981px) and (max-width:1120px){#board.one .z3 .road.sh.md .stone>.tile .ic,#board.one .z3 .road.sh.md .stone>.tile .ic img{width:15px;height:15px}#board.one .z3 .road.sh.md .stone>.tile .tn{font-size:11.5px}}
 </style></head><body>
 <div id="bg"></div>
 
@@ -3570,7 +3591,7 @@ function zoneRoad(z, c, id){
   for(let i = 0; i < n; i++){ const t = tileHTML(a + i); h += at(s.pts[i + first], c.tw, c.th, id === false ? t.replace(/ id="sp(\d+)"/, ' data-i="$1"') : t, a + i === LAST ? 'isEnd' : ''); }
   if(last){ const p = s.pts[N - 1], lh = c.th * 1.25; h += '<div class="stone up" style="left:' + (p[0] - c.tw / 2).toFixed(1) + 'px;top:' + (p[1] + c.th * .5 - lh).toFixed(1) + 'px;width:' + c.tw + 'px;height:' + lh + 'px">' + ladderSVG(c.tw * .5, lh) + '<span>' + (z + 2) + '대로 ▲</span></div>'; }
   const rw = c.th * .42;
-  return '<div class="road' + (c.tw < 84 ? ' sm' : c.tw < 108 ? ' md' : '') + '" style="height:' + s.H.toFixed(0) + 'px;--tw:' + c.tw + 'px"><svg class="roadSvg" width="' + c.W + '" height="' + s.H.toFixed(0) + '" viewBox="0 0 ' + c.W + ' ' + s.H.toFixed(0) + '" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round">'
+  return '<div class="road' + (c.tw < 84 ? ' sm' : c.tw < 108 ? ' md' : '') + (c.th < 99 ? ' sh' : '') + '" style="height:' + s.H.toFixed(0) + 'px;--tw:' + c.tw + 'px"><svg class="roadSvg" width="' + c.W + '" height="' + s.H.toFixed(0) + '" viewBox="0 0 ' + c.W + ' ' + s.H.toFixed(0) + '" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round">'
     + '<path d="' + s.d + '" stroke="#4a2c0c" stroke-opacity=".28" stroke-width="' + (rw + 14) + '" transform="translate(0 6)"/><path d="' + s.d + '" stroke="#8a6230" stroke-width="' + (rw + 8) + '"/><path d="' + s.d + '" stroke="#e3c488" stroke-width="' + rw + '"/><path d="' + s.d + '" stroke="#f3e0b4" stroke-width="' + rw * .55 + '"/><path class="prog" data-z="' + z + '" pathLength="1000" d="' + s.d + '" stroke="#f0a92b" stroke-opacity=".75" stroke-width="' + rw * .55 + '" stroke-dasharray="0 1000"/><path d="' + s.d + '" stroke="#a9803f" stroke-width="3" stroke-dasharray="3 13"/></g></svg>' + h + '</div>';
 }
 /* 지금 가장이 걸어온 길을 금빛으로 칠한다 */
@@ -3580,11 +3601,11 @@ const zLab = (z, x) => '<div class="zLab"><b>' + (z + 1) + '대</b><span>' + esc
 function oneZoneHTML(z){
   const {W} = boardSize(), phone = innerWidth <= 600, w = W - 4; /* 컴퓨터: 남는 높이에 맞춰 세 줄 · 휴대폰: 칸 간격에 맞춰 줄 수를 정한다 */
   const free = $('#boardBox').clientHeight - ['#turnBanner', '#mapBar'].reduce((x, q) => x + (($(q) || {}).offsetHeight || 0), 0) - 78;
-  const c = phone ? {W:w, tw:72, th:84, RH:118, A:9, rx:62, k:1} : {W:w, tw:Math.round(clamp(w / 8.7, 96, 132)), th:102, A:20, rx:Math.min(116, w * .115), rows:3, H:Math.max(460, free)};
+  const c = phone ? {W:w, tw:72, th:84, RH:118, A:9, rx:62, k:1, top:34} : {W:w, tw:Math.round(clamp(w / 8.7, 96, 132)), th:Math.round(clamp(free * (z === 0 ? .155 : .172), 86, 102)), A:free < 560 ? 14 : 18, rx:Math.min(116, w * .115), rows:3, top:clamp(Math.round(free * .16 - 66), 0, 30), H:Math.max(460, free)};
   return '<div class="zRow z' + z + '" id="zr' + z + '">' + zLab(z) + zoneRoad(z, c) + '</div>';
 }
 function allZonesHTML(W, big){ /* 전체 대: 4대가 맨 위, 1대가 맨 아래 */
-  const phone = !big && innerWidth <= 600; const c = big ? {W, tw:132, th:128, RH:236, A:30, rx:138, rows:2} : phone ? {W, tw:54, th:60, RH:84, A:6, rx:46, k:1} : {W, tw:Math.round(clamp(W / 11.4, 76, 104)), th:88, RH:W < 800 ? 172 : 156, A:W < 800 ? 11 : 18, rx:Math.min(108, W * .098), rows:2};
+  const phone = !big && innerWidth <= 600; const c = big ? {W, tw:132, th:128, RH:236, A:30, rx:138, rows:2} : phone ? {W, tw:54, th:60, RH:84, A:6, rx:46, k:1, top:14} : {W, tw:Math.round(clamp(W / 11.4, 76, 104)), th:88, RH:W < 800 ? 172 : 156, A:W < 800 ? 11 : 18, rx:Math.min(108, W * .098), rows:2, top:18};
   let h = ''; for(let z = 3; z >= 0; z--) h += '<div class="zRow z' + z + '" ' + (big ? 'data-z="' + z + '"' : 'id="zr' + z + '"') + '>' + zLab(z) + zoneRoad(z, c, !big) + '</div>'; return h;
 }
 
@@ -3594,7 +3615,7 @@ async function tour(){
   if(!G) return; /* 설명 건너뛰기를 눌러도 첫 장면은 나온다 (연출 안에 건너뛰기 단추가 따로 있다) */ const me = G.players.find(P => mine(P)) || G.players[0];
   const ov = document.createElement('div'); ov.id = 'tour'; const W = innerWidth < 700 ? 1100 : 1640;
   const h = allZonesHTML(W - 84, true);
-  ov.innerHTML = '<div class="tourW" style="width:' + W + 'px">' + h + '<div class="tourMe">' + tokHTML(me, 'tokL') + '</div></div><div class="tourCap" id="tourCap"></div><button class="btn tourSkip" id="tourSkip">건너뛰기 ⏭</button><div class="tourFade"></div>';
+  ov.innerHTML = '<div class="tourW" style="width:' + W + 'px">' + h + '<div class="tourMe">' + meTokHTML(me, ' still') + '</div></div><div class="tourCap" id="tourCap"></div><button class="btn tourSkip" id="tourSkip">건너뛰기 ⏭</button><div class="tourFade"></div>';
   document.body.appendChild(ov); loadPics(ov); ov.querySelectorAll('.zRow').forEach((e, z) => findImg(ZONES[z].strip).then(u => { if(u) e.style.backgroundImage = 'linear-gradient(rgba(246,238,219,.35),rgba(246,238,219,.35)),url("' + u + '")'; }));
   const world = ov.querySelector('.tourW'), tok = ov.querySelector('.tourMe'), cap = ov.querySelector('#tourCap'); let stop = false; const end = () => { stop = true; }; ov.onclick = end;
   const still = matchMedia('(prefers-reduced-motion:reduce)').matches; const at = ms => sleep(ms); const until = async ms => { const t = performance.now(); while(!stop && performance.now() - t < ms) await at(50); };
@@ -3663,11 +3684,18 @@ function drawBoard(){
   if(VIEW !== 'one' || innerWidth <= 980) requestAnimationFrame(() => { if(!G || VPEEK >= 0) return; const t = $('#sp' + G.players[G.cur].pos); if(t) t.scrollIntoView({block:'center'}); }); /* 길이 아래에서 위로 가므로 지금 말이 있는 칸으로 옮겨 준다 */
   document.querySelectorAll('#board .tile, #sp0').forEach(t => t.onclick = e => { e.stopPropagation(); showTip(+t.id.slice(2)); });
 }
+/* 우리 집 말: 크게 세우고 「나」 깃발을 달아 한눈에 찾게 한다 (다른 집 말은 작은 동그라미) */
+let ME_POS = {p:null, i:-1};
+/* 맨 윗줄에서는 판 밖으로 나가지 않을 만큼만 키운다 */
+function fitMe(sp){ const m = sp.querySelector('.meTok'), z = sp.closest('.zRow'); if(!m || !z) return; const a = sp.getBoundingClientRect(), b = z.getBoundingClientRect(), h = parseFloat(getComputedStyle(m).getPropertyValue('--h')) || 100; const room = a.top - b.top + a.height * .34 + 8; if(room < h) m.style.setProperty('--h', Math.max(60, Math.round(room)) + 'px'); }
+function meTokHTML(P, cls){ const u = PIECE[pieceOf(P.st)]; return '<div class="meTok' + (cls || '') + '" style="--c:' + P.color + '" title="' + esc(P.fam) + ' (나)"><i class="meGlow"></i>' + (u ? '<img src="' + u + '" alt="">' : tokHTML(P, 'tokL')) + '<span class="meFlag">나' + pinsHTML(P) + '</span></div>'; }
 function renderTokens(){
   if(VIEW === 'one' && (VPEEK >= 0 ? VPEEK : curZone()) !== VZ) drawBoard();
   renderMini(); paintRoad();
   document.querySelectorAll('#board .toks').forEach(t => t.innerHTML = '');
+  document.querySelectorAll('#board .meTok').forEach(e => e.remove()); document.querySelectorAll('#board .here').forEach(e => e.classList.remove('here')); const meP = viewer();
   G.players.forEach((P, k) => { const box = document.querySelector('#sp' + P.pos + ' .toks'); if(!box) return;
+    if(P === meP){ const sp = $('#sp' + P.pos), st = sp.closest('.stone') || sp; st.classList.add('here'); sp.insertAdjacentHTML('beforeend', meTokHTML(P, ME_POS.p === P && ME_POS.i !== P.pos ? ' hop' : '')); ME_POS = {p:P, i:P.pos}; fitMe(sp); return; }
     box.insertAdjacentHTML('beforeend', '<span class="tw">' + tokHTML(P, (k === G.cur ? 'cur' : '') + (P.done ? ' done' : '')) + pinsHTML(P) + '</span>'); });
 }
 /* ---------- 칸 미리보기 (누르면 열리고, 한 번 더 누르거나 ✕ 누르면 닫힘) ---------- */
@@ -4274,7 +4302,7 @@ async function tutorial(maxSec){
     G.players.forEach((P, k) => { P.human = k === 0; P.ai = k > 0; P.ready = true; P.who = {sid:'', name:k ? '컴퓨터' : '나'}; }); const P = G.players[0];
     show('game'); buildBoard(); VIEW = 'one'; drawBoard(); gameChrome(); $('#roomTag').textContent = '튜토리얼 · 연습용 박씨네'; $('#log').innerHTML = ''; renderTokens(); renderSide(); setBanner('none', P); $('#throwBtn').textContent = '🎲 주사위 던지기'; sGong(); await sleep(500); ok();
     await say({g:'hello', t:'어서 오세요! 나는 이야기꾼입니다', h:'조선 후기에 태어난 우리 집안을 <b>4대 동안</b> 일으키는 게임이에요. 연습용 <b>박씨네</b>로 함께 걸어 봅시다.'});
-    await say({at:'#board .zRow', t:'인생길은 아래에서 위로!', h:'<b>출발 1690</b>에서 시작해 구불구불한 길을 올라갑니다. 한 대를 다 걸으면 <b>사다리</b>를 타고 다음 대로 올라가요.'});
+    await say({at:'#board .zRow', t:'인생길은 아래에서 위로!', h:'<b>출발 1690</b>에서 시작해 구불구불한 길을 올라갑니다. 한 대를 다 걸으면 <b>사다리</b>를 타고 다음 대로 올라가요. <b class="meWord">나</b> 깃발이 달린 <b>가장 큰 말</b>이 우리 집 말!'});
     await say({at:'#pList > :first-child', t:'여기가 우리 집 형편', h:'🪙 돈, 🍚 곡식, 🌾 땅, 그리고 <b>신분</b>이 보여요. 맨 아래 🎯 <b>목표</b>를 이루면 30점!'});
     /* 주사위 */
     const tb = $('#throwBtn');
