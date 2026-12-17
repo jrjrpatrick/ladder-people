@@ -1,5 +1,13 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>사다리를 오르는 사람들 - 조선 후기 인생 게임</title>
+<script>
+/* ★★★ 가이드 영상 유튜브 주소 넣는 곳 ★★★  따옴표 사이에 주소를 붙여 넣으세요. 비워 두면 단추가 나오지 않습니다.
+   학생용 = 첫 화면의 [가이드 영상 보기], 교사용 = 선생님 화면의 [교사용 가이드 영상] */
+window.GUIDE_VIDEO = {
+  학생용: '',
+  교사용: ''
+};
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800&family=Jua&display=swap" rel="stylesheet">
 <style>
@@ -982,6 +990,69 @@ h1,h2,.panel h3,.card h3,.cerStep h3,.btn,.big,.chip,.hTabs button,.seg button,.
 .midC .conf{position:absolute}
 .midN{min-height:78px}@media(max-width:600px){.midN{min-height:84px}#midT{min-height:2.5em;display:grid;place-items:center;font-size:22px}#midT b{display:inline}.midCur{font-size:38px}.midTok .tok{width:32px;height:32px}}
 .midCur.dim{opacity:1!important;filter:brightness(.6) saturate(.55)!important}
+
+/* ================= 🐍 뱀 모양 길 (아래 → 위) ================= */
+#board,#board.one{display:flex;flex-direction:column;gap:10px;min-width:0!important}
+#board .zRow,#board.one .zRow,.tourW .zRow{display:block;position:relative;flex:none;padding:0 2px 4px;border-radius:16px;background-size:cover;background-position:center 70%;overflow:hidden}
+#board.one .zRow{flex:1 0 auto}
+#board .zLab,#board.one .zLab,.tourW .zLab{display:flex;flex-direction:row;align-items:baseline;justify-content:flex-start;gap:10px;width:max-content;max-width:100%;min-height:0;margin:0 0 0 -2px;padding:5px 18px 6px 14px;border-radius:16px 0 16px 0;position:relative;z-index:3}
+#board .zLab b,#board.one .zLab b{font-size:21px;font-weight:400}#board .zLab span{font-size:15px}#board .zLab small,#board.one .zLab small{display:inline;font-size:13px}
+.road{position:relative;width:100%}.roadSvg{position:absolute;left:0;top:0;overflow:visible}
+.prog{transition:stroke-dasharray .35s}
+.stone{position:absolute;z-index:1}.stone:hover{z-index:4}
+.stone>.tile{width:100%;height:100%;min-height:0!important;box-sizing:border-box;border-radius:20px;padding:12px 4px 4px!important;box-shadow:0 4px 0 #a9803f,0 8px 14px rgba(60,40,10,.3);background:linear-gradient(180deg,#fffdf6,#fdf3dc)}
+.stone>.tile::before{height:9px;border-radius:19px 19px 0 0}
+.stone>.tile .toks{bottom:-15px;z-index:3}
+.stone:nth-child(3n)>.tile{transform:rotate(-1.4deg)}.stone:nth-child(3n+1)>.tile{transform:rotate(1.2deg)}
+.stone>.tile:hover{transform:translateY(-3px)}
+.stone>.tile.stop{border-width:3px}.stone .stopSign{top:-9px}
+#board.one .stone>.tile .ic,#board.one .stone>.tile .ic img{width:38px;height:38px}
+#board:not(.one) .stone>.tile .ic,#board:not(.one) .stone>.tile .ic img{width:32px;height:32px}#board:not(.one) .stone>.tile .tn{font-size:13px;line-height:1.12}#board:not(.one) .stone>.tile .passTag{font-size:9.5px;padding:0 5px;margin-top:1px}#board:not(.one) .stone>.tile .yr{font-size:10px}
+.stone.isEnd>.tile{background:linear-gradient(180deg,#ffe9a8,#f0c04a);border-color:#8f6417;box-shadow:0 4px 0 #8f6417,0 0 22px 6px rgba(255,205,80,.7)}.stone.isEnd>.tile .tn{color:#5d100b!important}
+.stone.isStart .bStart,#board.one .stone.isStart .bStart{width:100%;height:100%;min-height:0;box-sizing:border-box;margin:0;padding:8px 4px;flex-direction:column;justify-content:center;gap:2px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#8d1d14,#5d100b);color:#fff1cf;border:3px solid #f0cf95;font-family:var(--disp);font-size:15px;line-height:1.15;text-align:center;box-shadow:0 4px 0 #3a0c08,0 8px 14px rgba(60,40,10,.35)}
+.stone.isStart .bStart b{font-weight:400}.stone.isStart .ic{display:inline-grid!important}.stone.isStart .toks{position:absolute;left:0;right:0;bottom:-9px;justify-content:center;display:flex}
+.stone.up{display:grid;place-items:center;pointer-events:none}.stone.up .ldr{filter:drop-shadow(0 5px 6px rgba(60,40,10,.4))}
+.stone.up span{position:absolute;bottom:14%;font-family:var(--disp);font-size:16px;color:#4a2c0c;background:#fff1cf;border:2px solid #8a5a2a;border-radius:999px;padding:1px 10px;white-space:nowrap}
+.tourW .zLab{padding:10px 30px 12px 22px;gap:18px}.tourW .zLab small{font-size:18px}.tourW{gap:18px;padding:40px}
+.tourW .stone>.tile .ic,.tourW .stone>.tile .ic img{width:54px;height:54px}.tourW .stone>.tile{border-radius:26px;padding-top:16px!important}.tourW .stone.isStart .bStart{font-size:20px}.tourW .stone.up span{font-size:24px}
+.stone>.tile.lg .ic,.stone>.tile.lg .ic img,#board.one .stone>.tile.lg .ic,#board.one .stone>.tile.lg .ic img,#board:not(.one) .stone>.tile.lg .ic,#board:not(.one) .stone>.tile.lg .ic img{width:24px;height:24px}.stone>.tile.lg .tn{line-height:1.08}
+#board:not(.one) .road.sm .stone>.tile .yr{display:none}#board:not(.one) .road.sm .stone>.tile .ic,#board:not(.one) .road.sm .stone>.tile .ic img{width:26px;height:26px}#board:not(.one) .road.sm .stone>.tile .tn{font-size:11.5px;letter-spacing:-.04em}
+#board.one .road.md .stone>.tile .ic,#board.one .road.md .stone>.tile .ic img{width:30px;height:30px}#board.one .road.md .stone>.tile .tn{font-size:14px;line-height:1.12;letter-spacing:-.03em}#board.one .road.md .stone>.tile .passTag{font-size:10px;padding:0 5px;margin-top:1px}
+@media(max-width:600px){
+ .stone>.tile{border-radius:14px;padding:9px 1px 2px!important}.stone>.tile::before{height:6px;border-radius:13px 13px 0 0}
+ #board.one .stone>.tile .ic,#board.one .stone>.tile .ic img{width:28px;height:28px}#board.one .stone>.tile .tn{font-size:12px;line-height:1.1}#board.one .stone>.tile .passTag{font-size:8px;padding:0 4px;margin-top:1px}#board.one .stone>.tile .yr{font-size:9px}
+ #board:not(.one) .stone>.tile .ic,#board:not(.one) .stone>.tile .ic img{width:22px;height:22px}#board:not(.one) .road.sm .stone>.tile .ic,#board:not(.one) .road.sm .stone>.tile .ic img{width:19px;height:19px}#board:not(.one) .road.sm .stone>.tile .tn{font-size:9px;line-height:1.05}#board:not(.one) .stone>.tile .yr,#board:not(.one) .stone>.tile .passTag{display:none}
+ .stone.isStart .bStart,#board.one .stone.isStart .bStart{font-size:11px;padding:3px}.stone.up span{font-size:12px;padding:0 7px}
+ #board .zLab,#board.one .zLab{padding:4px 12px;gap:7px}#board .zLab b,#board.one .zLab b{font-size:16px}#board .zLab span{font-size:12px}#board .zLab small,#board.one .zLab small{font-size:10.5px}
+}
+
+/* ================= 📖 튜토리얼 · 🖼 포스터 보기 ================= */
+.howBtn{font:inherit;font-family:var(--disp);font-size:18px;color:#8d1d14;background:#fffaf0;border:2px solid #c3a06a;border-radius:999px;padding:9px 24px;cursor:pointer;margin:0;width:auto;flex:none}.howBtn.hidden{display:none}.howRow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:6px 0}.howBtn#vidBtn,.howBtn.vidT{color:#fff;background:#b3241c;border-color:#8d1d14}.howBtn#vidBtn:hover,.howBtn.vidT:hover{background:#8d1d14}.howBtn:hover{background:#fff1cf}
+#teacherBtn{font-family:var(--disp);font-size:16px;text-decoration:none;color:#5d100b;border:2px dashed #b99d62;border-radius:999px;padding:8px 20px;background:rgba(255,250,240,.6)}
+#coach{position:fixed;inset:0;z-index:40}#coach.act,#coach.idle{pointer-events:none}#coach.idle .cBox,#coach.idle .cSpot{opacity:0}
+.cSpot{position:absolute;border-radius:18px;box-shadow:0 0 0 4px #ffd76a,0 0 0 4000px rgba(40,22,8,.62);opacity:0;transition:left .35s,top .35s,width .35s,height .35s,opacity .25s;pointer-events:none}.cSpot.on{opacity:1}#coach:not(.strip) .cSpot:not(.on){opacity:1;left:50%!important;top:50%!important;width:0!important;height:0!important;box-shadow:0 0 0 4000px rgba(40,22,8,.62)}
+#coach.strip .cSpot{box-shadow:0 0 0 4px #f0a92b,0 0 18px 6px rgba(255,205,80,.8);animation:cPulse 1s infinite alternate}@keyframes cPulse{to{box-shadow:0 0 0 7px #f0a92b,0 0 26px 10px rgba(255,205,80,.9)}}
+.cBox{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);width:min(760px,94vw);display:flex;gap:18px;align-items:center;padding:18px 24px;border-radius:24px;border:4px solid #c98a1f;background:#fffaf0;pointer-events:auto;transition:opacity .2s}
+#coach.top .cBox{bottom:auto;top:70px}#coach.mid .cBox{bottom:auto;top:50%;transform:translate(-50%,-50%)}#coach.side .cBox{left:auto;right:12px;transform:none;bottom:60px;width:min(400px,44vw);flex-direction:column;text-align:center}
+#coach.strip .cBox{top:8px;bottom:auto;padding:8px 18px;gap:12px;border-width:3px;width:min(860px,96vw)}#coach.strip .cGuide{width:74px;flex:none}#coach.strip .cNo{display:none}#coach.strip .cTxt h3{font-size:20px;margin:0}#coach.strip .cHtml{font-size:15.5px}#coach.strip .cBtn{margin-top:3px}
+.cBox.pop{animation:cPop .4s cubic-bezier(.2,1.4,.4,1)}@keyframes cPop{from{opacity:0;scale:.9}}
+.cGuide{flex:none;width:130px;text-align:center}.cGuide img{width:100%;max-height:170px;object-fit:contain;display:block;margin:auto;animation:cBob 2.4s ease-in-out infinite}.cGuide img.sub{width:84%}.cGuide small{font-family:var(--disp);font-size:14px;color:#7a5a38}@keyframes cBob{50%{transform:translateY(-5px)}}#coach.strip .cGuide small{display:none}
+.cTxt{flex:1;min-width:0}.cTxt h3{font-family:var(--disp);font-weight:400;font-size:27px;color:#8d1d14;margin:4px 0 6px;line-height:1.25}.cHtml{font-size:18px;line-height:1.6;color:#3a2413}.cHtml p{margin:8px 0 0}.cBtn{margin-top:12px;text-align:right}#coach.side .cBtn{text-align:center}.cBtn .btn{font-size:19px;padding:10px 26px}.cDo{display:inline-block;font-family:var(--disp);font-size:18px;color:#fff;background:#b3241c;border-radius:999px;padding:5px 18px;animation:cBob 1s infinite}
+.cNo{display:flex;gap:5px}.cNo i{width:18px;height:6px;border-radius:4px;background:#e2cfa3}.cNo i.on{background:#c98a1f}#coach.side .cNo{justify-content:center}
+.cSkip{position:absolute;right:14px;top:12px;font-size:15px;padding:8px 16px;background:#fffaf0;color:#3a2413;border:2px solid #c3a06a;box-shadow:none;pointer-events:auto;z-index:3}#coach.spin .cSkip{visibility:hidden}#coach.strip .cSkip{top:auto;bottom:12px}
+body.tut #modal{padding-top:122px;align-items:flex-start}body.tut .mBox{max-height:calc(100dvh - 190px)}body.tut #topBar .tbR .chip:not(.help){visibility:hidden}
+.cLad{display:flex;align-items:flex-end;gap:6px;height:126px;margin:6px 0}.cLad span{flex:1;display:grid;place-items:end center;padding-bottom:6px;font-family:var(--disp);font-size:16px;color:#fff;border-radius:10px 10px 0 0;background:linear-gradient(180deg,#b3241c,#7a1a12);height:calc(32px + var(--i) * 18px);animation:cGrow .5s backwards;animation-delay:calc(var(--i) * .12s)}@keyframes cGrow{from{height:0;opacity:0}}
+.cSum{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-family:var(--disp);font-size:21px;color:#8d1d14}.cSum span{background:#f6dfa6;border:2px solid #c98a1f;border-radius:12px;padding:5px 14px;color:#3a2413}
+#posterOv{position:fixed;inset:0;z-index:50;background:rgba(40,22,8,.82);display:grid;place-items:center;padding:14px}.pvBox{position:relative;max-width:min(1500px,96vw)}.pvBox>img{display:block;max-width:100%;max-height:88dvh;border-radius:18px;box-shadow:0 18px 60px rgba(0,0,0,.5)}.pvAlt{background:#fffaf0;border-radius:18px;padding:30px;max-width:820px}
+.pvB{position:absolute;z-index:2;border:3px solid #f0cf95;background:rgba(93,16,11,.94);color:#fff1cf;border-radius:50%;width:54px;height:54px;font-size:30px;line-height:1;cursor:pointer}.pvB:disabled{opacity:.25;cursor:default}.pvX{right:-8px;top:-8px;font-size:22px;width:48px;height:48px}.pvL{left:-14px;top:50%;margin-top:-27px}.pvR{right:-14px;top:50%;margin-top:-27px}.pvDots{display:flex;justify-content:center;gap:10px;margin-top:12px}.pvDots button{width:14px;height:14px;border-radius:50%;border:2px solid #f0cf95;background:none;cursor:pointer;padding:0}.pvDots button.on{background:#f0cf95}
+@media(max-width:600px){.cBox{padding:12px 14px;gap:10px;bottom:12px}.cGuide{width:72px}.cTxt h3{font-size:20px}.cHtml{font-size:15.5px;line-height:1.5}#coach.strip .cGuide{width:52px}#coach.strip .cTxt h3{font-size:17px}#coach.strip .cHtml{font-size:13.5px}.cBtn .btn{font-size:17px;padding:8px 20px}.cSkip{font-size:13px;padding:6px 12px;top:8px;right:8px}.cLad{height:104px}.cLad span{font-size:11.5px;height:calc(28px + var(--i) * 14px)}.cSum{font-size:16px;gap:5px}.cSum span{padding:3px 8px}body.tut #modal{padding-top:150px}#coach.side .cBox{left:50%;right:auto;transform:translateX(-50%);width:94vw;flex-direction:row;text-align:left;bottom:12px}.pvB{width:42px;height:42px;font-size:24px}.pvL{left:-6px}.pvR{right:-6px}}
+body.tut .rollBox .wh{width:min(250px,60vw,34dvh)!important;height:auto;aspect-ratio:1}body.tut .rollBox p{font-size:14.5px}
+@media(max-width:600px){body.tut .rollBox .wh{width:min(230px,56vw,30dvh)!important}body.tut .evImg img,body.tut .mPic img{max-height:150px;object-fit:cover}}
+.pvBox .pvScroll{overflow-x:auto;overscroll-behavior:contain;border-radius:18px}.pvScroll img{display:block;max-width:100%;max-height:86dvh;border-radius:18px;margin:auto}.pvHint{display:none;text-align:center;color:#ffe9b8;font-family:var(--disp);margin-top:8px}
+@media(max-width:700px) and (orientation:portrait){.pvBox{width:94vw}.pvScroll img{max-width:none;max-height:none;height:62dvh;width:auto}.pvHint{display:block}}
+@media(min-width:981px) and (max-width:1120px){#board.one .road.md .stone>.tile .ic,#board.one .road.md .stone>.tile .ic img{width:25px;height:25px}#board.one .road.md .stone>.tile .tn{font-size:12.5px;line-height:1.06}#board.one .road.md .stone>.tile .yr{font-size:10px;line-height:1.05}}
+@media(min-width:981px){#teach{position:absolute;left:8px;right:8px;top:6px;margin:0;z-index:7;box-shadow:0 6px 16px rgba(60,35,10,.35)}} /* 한 줄 안내는 판을 밀어 내리지 않고 차례 띠 위에 겹친다 */
+.cGuide{overflow:visible}.cGuide img:not(.sub){scale:1.24;max-height:180px}#coach.strip .cGuide img:not(.sub){scale:1.15}#coach.side .cGuide img:not(.sub){margin:10px auto 14px}
 </style></head><body>
 <div id="bg"></div>
 
@@ -996,17 +1067,17 @@ h1,h2,.panel h3,.card h3,.cerStep h3,.btn,.big,.chip,.hTabs button,.seg button,.
     <p class="tag1">돈이 돌기 시작한 조선 후기, 우리 집안은 신분의 사다리를 어디까지 오를 수 있을까?<br>선생님 방에 들어가 모둠 친구들과 대결하거나, 컴퓨터 이웃 3집과 연습해 보세요.</p>
     <div class="form one"><label class="room">방 코드<input id="inRoom" maxlength="8" autocomplete="off" placeholder="선생님이 알려 준 코드"></label></div>
     <p class="formMsg" id="formMsg"></p>
-    <div class="row"><button class="big primary" id="startBtn">방 들어가기</button><button class="big" id="practiceBtn">연습하기 (컴퓨터 3집과)</button></div>
-    <details class="more"><summary>게임 방법 보기</summary>
+    <div class="row"><button class="big primary" id="startBtn">방 들어가기</button><button class="big" id="practiceBtn">컴퓨터와 연습하기</button></div>
+    <div class="howRow"><button class="howBtn" id="howBtn">🖼 게임 방법 보기</button><button class="howBtn hidden" id="vidBtn">▶ 가이드 영상 보기</button></div><div id="howTxt" class="hidden">
       <div class="how">
         <div><b>주사위</b><span>던진 만큼 말이 움직입니다. 판은 1대~4대 네 구역, 65칸. 한 구역이 한 가장의 일생입니다. 칸을 누르면 무슨 일이 생기는지 미리 볼 수 있어요.</span></div>
-        <div><b>지나쳐도 적용</b><span>⛔ 역사 칸, 🏮 장날, 🌾 추수 마당, 👶 자식 칸은 멈추지 않고 지나가기만 해도 적용됩니다. 나머지 칸은 딱 멈춰야 카드가 나옵니다.</span></div>
+        <div><b>지나쳐도 적용</b><span>⛔ 역사 칸, 🏮 장날, 🌾 추수 마당, 💰 녹봉, 👶 자식, 🏛 과거 칸은 멈추지 않고 지나가기만 해도 적용됩니다. 나머지 칸은 딱 멈춰야 카드가 나옵니다.</span></div>
         <div><b>멈춤 칸</b><span>💍 혼인 칸과 🕯 대 잇기 칸에서는 반드시 멈춥니다. 혼인해 자식 핀을 얻고, 대를 이을 자식을 고릅니다.</span></div>
         <div><b>호적 발표식</b><span>1858년에 부자상·인정상·사다리상·종합 1등을 발표합니다. 그다음 게임 소감(새롭게 배운 점, 깨닫거나 느낀 점)을 30자 이상 씁니다.</span></div>
       </div>
-    </details>
-    <p class="note">학습지 「돈이 돌자, 신분의 사다리가 흔들리다.」와 함께 하는 게임입니다. 집안은 지어낸 것이고, 시대 사건과 '소문' 속 인물(수봉, 엄택주)은 실제 역사입니다. 돈과 수확 수치는 게임을 위해 단순하게 만든 값입니다.</p>
-    <div><button class="linkBtn" id="teacherBtn">선생님 화면</button></div>
+    </div>
+    <p class="note">집안은 지어낸 것이고, 시대 사건과 '소문' 속 인물(수봉, 엄택주)은 실제 역사입니다. 돈과 수확 수치는 게임을 위해 단순하게 만든 값이므로 실제와 다를 수 있습니다.</p>
+    <div><button class="linkBtn" id="teacherBtn">교사용 방 만들기</button></div>
   </div></div>
 </div>
 
@@ -3173,6 +3244,7 @@ if(typeof module !== 'undefined') module.exports = {ZEND, ZSTART, BONUS, arrival
 /* ============ 「사다리를 오르는 사람들」 ④ 인생게임판 화면 ============ */
 const VERSION = '판 2026-12-17 인생게임';
 const R = Math.random;
+let TUTO = false; /* 튜토리얼 중 */
 let G = null, ROOM = null, FAST = false, SKIP = false, SKIP_HOOK = null;
 const DEFAULT_W = Object.fromEntries(CARDS.map(c => [c.id, c.w]));
 const FBG = {jungin:'中', gwonse:'勢', nobi_s:'奴', nobi_g:'奴', sangmin:'民', jung:'中', seol:'庶', yuhak:'幼', yangban:'班'};
@@ -3401,19 +3473,19 @@ function pickCards(n){
     let r = R() * tot; let ch = list[list.length - 1][0]; for(const [c, v] of list){ r -= v; if(r < 0){ ch = c; break; } } out.push(ch); }
   return out;
 }
-function drawCards(ps, move){
-  NET.on = false; const humans = ps.length; const n = 4;
+async function drawCards(ps, move){
+  NET.on = false; if(needTut()) await tutorial(); const humans = ps.length; const n = 4;
   G = newGame(pickCards(n), R, move); G.mode = 'solo'; G.cur = 0; G.turnNo = 0; G.logs = [];
   G.players.forEach((P, k) => { P.human = k < humans; P.ai = !P.human; P.who = P.human ? ps[k] : {sid:'', name:'컴퓨터'}; });
   showCards(startGame);
 }
-function showCards(next, sec){
+function showCards(next, sec, early){ /* early: 모둠원이 모두 튜토리얼을 마쳤으면 줄일 시간(초)을 돌려준다 */
   $('#suInner').innerHTML = '<div class="tcHead"><h2 class="goldText">우리 집안 카드</h2><p class="sub">태어날 집안은 고를 수 없다. 뽑힌 집안으로 4대를 살아 보자.</p></div><div class="birthCards">' + G.players.map((P, k) => {
     const c = CARDS.find(x => x.id === P.card);
     return '<div class="bc card' + (mine(P) ? ' mineCard' : '') + '" style="animation-delay:' + (k * .35) + 's">' + (mine(P) ? '<span class="mineTag">⭐ 우리 집안</span>' : '') + '<div class="bcTop">' + tokHTML(P, 'tokL') + '<div><b>' + esc(c.fam) + '</b><small>' + esc(P.human ? P.who.name : '컴퓨터 이웃') + '</small></div></div>'
       + pic(c.img, FBG[c.st]) + '<p class="bcSt">' + esc(ST[c.st].n) + ' · ' + c.money + '냥 · 땅 ' + c.land + (c.rent ? '(+빌린 땅 ' + c.rent + ')' : '') + ' · 인정 ' + c.honor + '</p>'
       + '<p class="bcSt">' + JOBS[c.job].ico + ' ' + esc(JOBS[c.job].n) + ' · 🏡 ' + HOUSE[c.house].n + ' · ' + statsTxt(c) + '</p><p class="bcDesc">' + fmt(c.desc) + '</p><p class="goalTag">🎯 목표: ' + esc(c.goal) + '</p>' + (mine(P) ? ladderHTML(c.st, 'onCard') : '') + '</div>'; }).join('') + '</div>'
-    + '<div class="readMsg" id="readMsg">⏳ <b id="readSec">' + (sec || CARD_SEC) + '</b>초 뒤 게임이 시작됩니다. 카드 내용을 꼼꼼히 읽으세요.</div>'
+    + '<div class="readMsg" id="readMsg">⏳ <b id="readSec">' + (sec || CARD_SEC) + '</b>초 뒤 게임이 시작됩니다. 카드 내용을 꼼꼼히 읽으세요.' + (early ? '<span id="tutWait" class="hidden"><br>👥 모둠 친구들이 튜토리얼을 마치면 더 빨리 시작합니다.</span>' : '') + '</div>'
     + '<div class="row"><button class="big primary" id="goGame" disabled>1690년, 판 위로! →</button></div>';
   show('setup'); loadPics($('#suInner')); sGood();
   /* 내 카드는 앞으로, 다른 집안 카드는 뒤로 흐리게 → 1분 읽기 시간 뒤 자동 시작 */
@@ -3421,7 +3493,7 @@ function showCards(next, sec){
   const go = () => { if(done) return; done = true; SKIP_HOOK = null; clearInterval(iv); next(); };
   if(!ROOM){ if(SKIP){ setTimeout(go, 300); } else SKIP_HOOK = go; }
   setTimeout(() => { if(box) box.classList.add('focus'); const m = $('#suInner .mineCard'); if(m && m.scrollIntoView) m.scrollIntoView({block:'start', behavior:'smooth'}); }, 1800);
-  const iv = setInterval(() => { if(done) return; left--; const s = $('#readSec'); if(s) s.textContent = Math.max(0, left); if(left <= 0) go(); }, 1000);
+  const iv = setInterval(() => { if(done) return; left--; if(early){ const e = early(); if(e && left > e) left = e; } const s = $('#readSec'), wait = early && !early(); if($('#tutWait')) $('#tutWait').classList.toggle('hidden', !wait); if(s){ s.parentNode.classList.toggle('waiting', !!wait); s.textContent = Math.max(0, left); } if(left <= 0) go(); }, 1000);
   $('#goGame').onclick = go;
 }
 const CARD_SEC = Math.max(1, +(new URLSearchParams(location.search).get('cardsec') || 60));
@@ -3429,7 +3501,7 @@ const CARD_SEC = Math.max(1, +(new URLSearchParams(location.search).get('cardsec
 /* ================= 판 그리기 ================= */
 const COLS = 8;
 function tileHTML(i){ const S = SP[i]; const always = S.pass || S.pay;
-  return '<div class="tile t-' + S.t + (always ? ' pass' : '') + (S.stop ? ' stop' : '') + '" id="sp' + i + '">'
+  return '<div class="tile t-' + S.t + (always ? ' pass' : '') + (S.stop ? ' stop' : '') + (String(S.n).length > 6 && S.y ? ' lg' : '') + '" id="sp' + i + '">'
     + (S.stop ? '<span class="stopSign">멈춤</span>' : '') + '<span class="ic"><i class="fb">' + S.ico + '</i><img data-fb="1" data-name="' + esc(S.icon || '') + '" alt=""></span><span class="tn">' + esc(S.n) + '</span>'
     + (S.y || S.yt ? '<span class="yr">' + (S.yt || S.y) + '</span>' : '') + (always ? '<span class="passTag">지나쳐도 적용</span>' : '') + '<span class="no">' + i + '</span><div class="toks"></div></div>'; }
 const startHTML = () => '<div class="bStart" id="sp0"><span class="ic"><i class="fb">🏠</i><img data-fb="1" data-name="icon_start" alt=""></span><b>출발 1690</b><div class="toks"></div></div>';
@@ -3470,22 +3542,59 @@ function renderMini(){
   el.querySelectorAll('.mz').forEach(b => b.onclick = () => { const z = +b.dataset.z; hideTip(); if(VIEW === 'all'){ const r = $('#zr' + z); if(r) r.scrollIntoView({behavior:'smooth', block:'nearest'}); return; } VPEEK = z; drawBoard(); renderTokens(); });
   const vb = $('#viewBtn'); if(vb){ vb.innerHTML = VIEW === 'one' ? '🗺 전체 대<br>보기' : '🔍 지금 대<br>크게'; vb.onclick = () => { VIEW = VIEW === 'one' ? 'all' : 'one'; ls.set('sd_view', VIEW); VPEEK = -1; hideTip(); drawBoard(); renderTokens(); }; }
 }
-/* 지금 대만 크게: 세 줄(휴대폰은 다섯 줄 안팎) 지그재그 */
+/* ================= 🐍 뱀처럼 굽은 인생길: 아래(출발)에서 위(도착)로 =================
+   길을 촘촘한 점으로 만든 뒤 같은 간격으로 칸을 놓는다. 줄마다 방향이 바뀌고, 줄 안에서도 위아래로 물결친다.
+   o = {n:놓을 점의 수, W:너비, tw·th:칸 크기, RH:줄 사이, A:물결 높이, rows:줄 수(없으면 간격에 맞춰 정함), H:높이(있으면 줄 사이를 맞춤)} */
+function snake(o){
+  const build = rows => { const pad = 8, rx = Math.min(o.rx || 70, o.W * .12), x0 = pad + o.tw / 2 + rx, x1 = o.W - x0, top = pad + o.th / 2 + o.A + (o.top || 0);
+    const RH = o.H ? (o.H - top - pad - o.th / 2 - o.A) / Math.max(1, rows - 1) : o.RH, H = o.H || top + RH * (rows - 1) + o.A + o.th / 2 + pad, yb = H - pad - o.th / 2 - o.A, P = [];
+    const wave = (x, r) => o.A * Math.sin((x - x0) / (x1 - x0) * Math.PI * 2 * (o.k || 1.5) + r * 1.1) * Math.sin(Math.PI * clamp((x - x0) / (x1 - x0), 0, 1));
+    for(let r = 0; r < rows; r++){ const y = yb - RH * r, right = r % 2 === 0, S = 60; const ex = r === 0 ? rx * .8 : 0, ex2 = r === rows - 1 ? rx * .8 : 0;
+      for(let k = 0; k <= S; k++){ const f = k / S, xa = right ? x0 - ex : x1 + ex, xb = right ? x1 + ex2 : x0 - ex2, x = xa + (xb - xa) * f; P.push([x, y + wave(x, r)]); }
+      if(r < rows - 1) for(let k = 1; k < 30; k++){ const t = k / 30 * Math.PI; P.push([(right ? x1 : x0) + (right ? 1 : -1) * rx * Math.sin(t), y - RH / 2 + RH / 2 * Math.cos(t)]); } }
+    const L = [0]; for(let i = 1; i < P.length; i++) L.push(L[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1])); return {P, L, H, RH, gap:L[L.length - 1] / (o.n - 1)}; };
+  const place = b => { const pts = []; let j = 0; for(let i = 0; i < o.n; i++){ const t = b.gap * i; while(j < b.L.length - 2 && b.L[j + 1] < t) j++; const f = (t - b.L[j]) / (b.L[j + 1] - b.L[j] || 1); pts.push([b.P[j][0] + (b.P[j + 1][0] - b.P[j][0]) * f, b.P[j][1] + (b.P[j + 1][1] - b.P[j][1]) * f]); } return pts; };
+  const hit = p => { for(let i = 0; i < p.length; i++) for(let k = i + 1; k < p.length; k++) if(Math.abs(p[i][0] - p[k][0]) < o.tw + 3 && Math.abs(p[i][1] - p[k][1]) < o.th + 8) return true; return false; };
+  /* 칸이 겹치면 칸을 조금 좁히고 → 그래도 겹치면 줄 사이를 벌리거나(높이 고정이면 판을 높이고) 줄을 늘린다 */
+  const o0 = {tw:o.tw, H:o.H, RH:o.RH, rows:o.rows}; let rows = o.rows || 2, b = build(rows), pts = place(b);
+  search: for(let g = 0; g < 14; g++){ for(let r = o0.rows || 2; r <= (o0.rows ? o0.rows + (o.W < 720 ? 1 : 0) : 9); r++) for(const q of [1, .94, .88, .82]){ o.tw = Math.round(o0.tw * q); if(o0.H) o.H = o0.H * (1 + g * .06) * (r > o0.rows ? r / o0.rows * .92 : 1); else o.RH = o0.RH * (1 + g * .05); rows = r; b = build(r); pts = place(b); if(!hit(pts)) break search; } }
+  return {tw:o.tw, pts, d:'M' + b.P.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L'), H:b.H, W:o.W, rows, gap:b.gap};
+}
+const ladderSVG = (w, h) => { let r = ''; const n = Math.max(3, Math.round(h / 22)); for(let i = 0; i < n; i++){ const y = h * (i + .6) / n; r += '<path d="M' + w * .16 + ' ' + y + 'H' + w * .84 + '" stroke="#8a5a2a" stroke-width="' + w * .13 + '"/><path d="M' + w * .16 + ' ' + (y - w * .025) + 'H' + w * .84 + '" stroke="#d9a55c" stroke-width="' + w * .045 + '"/>'; }
+  return '<svg class="ldr" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '" aria-hidden="true">' + r + '<path d="M' + w * .17 + ' ' + h + 'L' + w * .22 + ' 0M' + w * .83 + ' ' + h + 'L' + w * .78 + ' 0" stroke="#6b4018" stroke-width="' + w * .14 + '" stroke-linecap="round"/><path d="M' + w * .155 + ' ' + h + 'L' + w * .205 + ' 0M' + w * .815 + ' ' + h + 'L' + w * .765 + ' 0" stroke="#c58a44" stroke-width="' + w * .05 + '" stroke-linecap="round"/></svg>'; };
+/* 한 대(구역)의 길. c = 칸 크기 묶음, id = false면 첫 장면용(data-i) */
+function zoneRoad(z, c, id){
+  const a = ZSTART[z], n = ZEND[z] - a + 1, first = z === 0 ? 1 : 0, last = z < 3 ? 1 : 0, N = n + first + last, s = snake(Object.assign({n:N}, c)); c = Object.assign({}, c, {tw:s.tw}); let h = '';
+  const at = (p, w, t, html, cls) => '<div class="stone ' + (cls || '') + '" style="left:' + (p[0] - w / 2).toFixed(1) + 'px;top:' + (p[1] - t / 2).toFixed(1) + 'px;width:' + w + 'px;height:' + t + 'px">' + html + '</div>';
+  if(first) h += at(s.pts[0], c.tw, c.th, id === false ? startHTML().replace(' id="sp0"', ' data-i="0"') : startHTML(), 'isStart');
+  for(let i = 0; i < n; i++){ const t = tileHTML(a + i); h += at(s.pts[i + first], c.tw, c.th, id === false ? t.replace(/ id="sp(\d+)"/, ' data-i="$1"') : t, a + i === LAST ? 'isEnd' : ''); }
+  if(last){ const p = s.pts[N - 1], lh = c.th * 1.25; h += '<div class="stone up" style="left:' + (p[0] - c.tw / 2).toFixed(1) + 'px;top:' + (p[1] + c.th * .5 - lh).toFixed(1) + 'px;width:' + c.tw + 'px;height:' + lh + 'px">' + ladderSVG(c.tw * .5, lh) + '<span>' + (z + 2) + '대로 ▲</span></div>'; }
+  const rw = c.th * .42;
+  return '<div class="road' + (c.tw < 84 ? ' sm' : c.tw < 108 ? ' md' : '') + '" style="height:' + s.H.toFixed(0) + 'px;--tw:' + c.tw + 'px"><svg class="roadSvg" width="' + c.W + '" height="' + s.H.toFixed(0) + '" viewBox="0 0 ' + c.W + ' ' + s.H.toFixed(0) + '" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round">'
+    + '<path d="' + s.d + '" stroke="#4a2c0c" stroke-opacity=".28" stroke-width="' + (rw + 14) + '" transform="translate(0 6)"/><path d="' + s.d + '" stroke="#8a6230" stroke-width="' + (rw + 8) + '"/><path d="' + s.d + '" stroke="#e3c488" stroke-width="' + rw + '"/><path d="' + s.d + '" stroke="#f3e0b4" stroke-width="' + rw * .55 + '"/><path class="prog" data-z="' + z + '" pathLength="1000" d="' + s.d + '" stroke="#f0a92b" stroke-opacity=".75" stroke-width="' + rw * .55 + '" stroke-dasharray="0 1000"/><path d="' + s.d + '" stroke="#a9803f" stroke-width="3" stroke-dasharray="3 13"/></g></svg>' + h + '</div>';
+}
+/* 지금 가장이 걸어온 길을 금빛으로 칠한다 */
+function paintRoad(){ if(!G) return; const me = viewer() || G.players[G.cur]; document.querySelectorAll('#board .prog').forEach(e => { const z = +e.dataset.z, a = ZSTART[z], n = ZEND[z] - a + 1, f = z === 0 ? 1 : 0, N = n + f + (z < 3 ? 1 : 0); const k = clamp(me.pos - a + f, me.pos >= a || z === 0 ? 0 : -1, N - 1); e.setAttribute('stroke-dasharray', (k <= 0 ? 0 : k / (N - 1) * 1000) + ' 1000'); }); }
+function boardSize(){ const bb = $('#boardBox'), cs = getComputedStyle(bb); return {W:Math.floor(bb.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)), H:bb.clientHeight}; }
+const zLab = (z, x) => '<div class="zLab"><b>' + (z + 1) + '대</b><span>' + esc(ZONES[z].king) + '</span><small>' + esc(ZONES[z].era) + ' · ' + esc(ZONES[z].n) + '</small>' + (x || '') + '</div>';
 function oneZoneHTML(z){
-  const a = ZSTART[z], n = ZEND[z] - a + 1, C = innerWidth <= 600 ? 4 : 6, rows = Math.ceil((n + 1) / C); let h = '';
-  for(let r = 0; r < rows; r++){ const out = []; for(let c = 0; c < C; c++){ const i = r * C + c; out.push(i < n ? tileHTML(a + i) : i === n ? '<div class="tile ghost">' + (z < 3 ? '<span>▼<br>' + (z + 2) + '대로</span>' : '<span>🏁</span>') + '</div>' : '<div class="tile ghost blank"></div>'); } if(r % 2) out.reverse();
-    h += '<div class="zTiles" style="--cols:' + C + '">' + out.join('') + '</div>' + (r < rows - 1 ? '<div class="zIn ' + (r % 2 ? 'L' : 'R') + '" style="--cols:' + C + '"><i></i></div>' : ''); }
-  return '<div class="zRow z' + z + '" id="zr' + z + '"><div class="zLab"><b>' + (z + 1) + '대</b><span>' + esc(ZONES[z].king) + '</span><small>' + esc(ZONES[z].era) + ' · ' + esc(ZONES[z].n) + '</small>' + (z === 0 ? startHTML() : '') + '</div><div class="zBody">' + h + '</div></div>';
+  const {W} = boardSize(), phone = innerWidth <= 600, w = W - 4; /* 컴퓨터: 남는 높이에 맞춰 세 줄 · 휴대폰: 칸 간격에 맞춰 줄 수를 정한다 */
+  const free = $('#boardBox').clientHeight - ['#turnBanner', '#mapBar'].reduce((x, q) => x + (($(q) || {}).offsetHeight || 0), 0) - 78;
+  const c = phone ? {W:w, tw:72, th:84, RH:118, A:9, rx:62, k:1} : {W:w, tw:Math.round(clamp(w / 8.7, 96, 132)), th:102, A:20, rx:Math.min(116, w * .115), rows:3, H:Math.max(460, free)};
+  return '<div class="zRow z' + z + '" id="zr' + z + '">' + zLab(z) + zoneRoad(z, c) + '</div>';
+}
+function allZonesHTML(W, big){ /* 전체 대: 4대가 맨 위, 1대가 맨 아래 */
+  const phone = !big && innerWidth <= 600; const c = big ? {W, tw:132, th:128, RH:236, A:30, rx:138, rows:2} : phone ? {W, tw:54, th:60, RH:84, A:6, rx:46, k:1} : {W, tw:Math.round(clamp(W / 11.4, 76, 104)), th:88, RH:W < 800 ? 172 : 156, A:W < 800 ? 11 : 18, rx:Math.min(108, W * .098), rows:2};
+  let h = ''; for(let z = 3; z >= 0; z--) h += '<div class="zRow z' + z + '" ' + (big ? 'data-z="' + z + '"' : 'id="zr' + z + '"') + '>' + zLab(z) + zoneRoad(z, c, !big) + '</div>'; return h;
 }
 
 /* ================= 🎬 첫 장면: 판 전체를 훑어 본 뒤 1대로 =================
    우리 집 말이 출발에서 1858년까지 길을 따라 달리고 화면이 따라간다 → 판 전체를 한눈에 → 서서히 사라졌다가 1대가 나타난다. 누르면 건너뛴다. */
 async function tour(){
   if(!G) return; /* 설명 건너뛰기를 눌러도 첫 장면은 나온다 (연출 안에 건너뛰기 단추가 따로 있다) */ const me = G.players.find(P => mine(P)) || G.players[0];
-  const ov = document.createElement('div'); ov.id = 'tour'; const W = Math.round(Math.max(1500, innerWidth * (innerWidth < 700 ? 3.4 : 1.75)));
-  let h = ''; for(let z = 0; z < 4; z++){ const a = ZSTART[z], n = ZEND[z] - a + 1, C = Math.ceil((n + 1) / 2), cells = []; for(let i = 0; i < 2 * C; i++) cells.push(i < n ? tileHTML(a + i).replace(/ id="sp(\d+)"/, ' data-i="$1"') : i === n ? '<div class="tile ghost"><span>' + (z < 3 ? '▼' : '🏁') + '</span></div>' : '<div class="tile ghost blank"></div>');
-    h += '<div class="zRow z' + z + '" data-z="' + z + '"><div class="zLab"><b>' + (z + 1) + '대</b><span>' + esc(ZONES[z].king) + '</span><small>' + esc(ZONES[z].era) + '</small></div><div class="zBody"><div class="zTiles" style="--cols:' + C + '">' + cells.slice(0, C).join('') + '</div><div class="zIn" style="--cols:' + C + '"><i></i></div><div class="zTiles" style="--cols:' + C + '">' + cells.slice(C).reverse().join('') + '</div></div></div>'; }
-  ov.innerHTML = '<div class="tourW" style="width:' + W + 'px">' + startHTML().replace(' id="sp0"', ' data-i="0"') + h + '<div class="tourMe">' + tokHTML(me, 'tokL') + '</div></div><div class="tourCap" id="tourCap"></div><button class="btn tourSkip" id="tourSkip">건너뛰기 ⏭</button><div class="tourFade"></div>';
+  const ov = document.createElement('div'); ov.id = 'tour'; const W = innerWidth < 700 ? 1100 : 1640;
+  const h = allZonesHTML(W - 84, true);
+  ov.innerHTML = '<div class="tourW" style="width:' + W + 'px">' + h + '<div class="tourMe">' + tokHTML(me, 'tokL') + '</div></div><div class="tourCap" id="tourCap"></div><button class="btn tourSkip" id="tourSkip">건너뛰기 ⏭</button><div class="tourFade"></div>';
   document.body.appendChild(ov); loadPics(ov); ov.querySelectorAll('.zRow').forEach((e, z) => findImg(ZONES[z].strip).then(u => { if(u) e.style.backgroundImage = 'linear-gradient(rgba(246,238,219,.35),rgba(246,238,219,.35)),url("' + u + '")'; }));
   const world = ov.querySelector('.tourW'), tok = ov.querySelector('.tourMe'), cap = ov.querySelector('#tourCap'); let stop = false; const end = () => { stop = true; }; ov.onclick = end;
   const still = matchMedia('(prefers-reduced-motion:reduce)').matches; const at = ms => sleep(ms); const until = async ms => { const t = performance.now(); while(!stop && performance.now() - t < ms) await at(50); };
@@ -3546,22 +3655,17 @@ async function midShow(gen){
 
 function buildBoard(){ VIEW = 'one'; TAUGHT = {}; TEACH_NOW = ''; MID_SEEN = Math.min(4, minGen()); VPEEK = -1; VGO = -1; teachBar(''); drawBoard(); }
 function drawBoard(){
-  const bd = $('#board'); VZ = VPEEK >= 0 ? VPEEK : curZone(); bd.classList.toggle('one', VIEW === 'one'); let h = VIEW === 'one' ? oneZoneHTML(VZ) : startHTML();
-  if(VIEW !== 'one')
-  for(let z = 0; z < 4; z++){
-    const n = ZEND[z] - ZSTART[z] + 1, C = Math.ceil((n + 1) / 2); /* 대마다 칸 수가 달라도 두 줄(지그재그)로 */
-    const row = a => { const out = []; const m = a ? n - C : C; for(let k = 0; k < m; k++) out.push(tileHTML(ZSTART[z] + a * C + k)); if(a){ out.push('<div class="tile ghost">' + (z < 3 ? '<span>▼</span>' : '') + '</div>'); while(out.length < C) out.push('<div class="tile ghost blank"></div>'); out.reverse(); } return '<div class="zTiles" style="--cols:' + C + '">' + out.join('') + '</div>'; };
-    h += '<div class="zRow z' + z + '" id="zr' + z + '" style="--cols:' + C + '"><div class="zLab"><b>' + (z + 1) + '대</b><span>' + esc(ZONES[z].king) + '</span><small>' + esc(ZONES[z].era) + '</small></div><div class="zBody">' + row(0) + '<div class="zIn"><i></i></div>' + row(1) + '</div></div>'
-      + (z < 3 ? '<div class="zTurn"><i class="ladder"></i><span>▼ ' + (z + 2) + '대로 (대 잇기)</span></div>' : '');
-  }
+  const bd = $('#board'); VZ = VPEEK >= 0 ? VPEEK : curZone(); bd.classList.toggle('one', VIEW === 'one');
+  const h = VIEW === 'one' ? oneZoneHTML(VZ) : allZonesHTML(boardSize().W - 4, false);
   $('#board').innerHTML = h; loadPics($('#board'));
   renderMini();
   ZONES.forEach((Z, z) => findImg(Z.strip).then(u => { if(u){ const e = $('#zr' + z); if(e){ e.style.backgroundImage = 'linear-gradient(rgba(246,238,219,.35),rgba(246,238,219,.35)),url("' + u + '")'; e.classList.add('img'); } } }));
+  if(VIEW !== 'one' || innerWidth <= 980) requestAnimationFrame(() => { if(!G || VPEEK >= 0) return; const t = $('#sp' + G.players[G.cur].pos); if(t) t.scrollIntoView({block:'center'}); }); /* 길이 아래에서 위로 가므로 지금 말이 있는 칸으로 옮겨 준다 */
   document.querySelectorAll('#board .tile, #sp0').forEach(t => t.onclick = e => { e.stopPropagation(); showTip(+t.id.slice(2)); });
 }
 function renderTokens(){
   if(VIEW === 'one' && (VPEEK >= 0 ? VPEEK : curZone()) !== VZ) drawBoard();
-  renderMini();
+  renderMini(); paintRoad();
   document.querySelectorAll('#board .toks').forEach(t => t.innerHTML = '');
   G.players.forEach((P, k) => { const box = document.querySelector('#sp' + P.pos + ' .toks'); if(!box) return;
     box.insertAdjacentHTML('beforeend', '<span class="tw">' + tokHTML(P, (k === G.cur ? 'cur' : '') + (P.done ? ' done' : '')) + pinsHTML(P) + '</span>'); });
@@ -3619,11 +3723,13 @@ function hideTip(){ TIP = -1; const b = $('#tipPop'); if(b) b.classList.add('hid
 /* ---------- 차례 띠 ---------- */
 function setBanner(kind, P){
   VPEEK = -1; VGO = -1;
-  const b = $('#turnBanner'); if(!b) return; b.className = 'tb ' + kind; const side = $('#side');
+  const b = $('#turnBanner'); if(!b) return; const was = b.classList.contains('hidden'); b.className = 'tb ' + kind; const side = $('#side');
   if(kind === 'me'){ b.innerHTML = '🎲 <b>내 차례!</b> ' + esc(P.fam) + ' · 주사위를 던지세요'; sGood(); side.classList.remove('notMine'); }
   else if(kind === 'other'){ b.innerHTML = '⏳ 지금은 <b>' + esc(P.who ? P.who.name : '') + '(' + esc(P.fam) + ')</b> 차례예요. 기다려 주세요'; side.classList.add('notMine'); }
   else if(kind === 'ai'){ b.innerHTML = '🤖 컴퓨터 이웃 <b>' + esc(P.fam) + '</b> 차례'; side.classList.add('notMine'); }
   else { b.className = 'tb hidden'; side.classList.remove('notMine'); }
+  /* 차례 띠가 생기거나 사라지면 판에 쓸 높이가 달라진다 → 다시 맞춰 그려 맨 아랫줄(출발)이 잘리지 않게 한다 */
+  if(was !== b.classList.contains('hidden') && G && innerWidth > 980 && !$('#game').classList.contains('hidden') && $('#board .zRow')){ drawBoard(); renderTokens(); }
 }
 function pathPreview(a, b){ document.querySelectorAll('.tile.path').forEach(t => t.classList.remove('path')); for(let i = a + 1; i <= b; i++){ const t = $('#sp' + i); if(t) t.classList.add('path'); } }
 function renderSide(){
@@ -3758,7 +3864,7 @@ function aiOk(pick){
   return new Promise(res => { let left = ms, last = performance.now(), end = false; const bar = row.querySelector('.autoBar i'); ok.onclick = () => { end = true; };
     const iv = setInterval(() => { const n = performance.now(); if(!isPaused()) left -= n - last; last = n; bar.style.width = Math.max(0, left / ms * 100) + '%'; if(left <= 0 || end || !ok.isConnected){ clearInterval(iv); res(); } }, 60); }); }
 function autoOk(ms){ /* #mOk를 누르거나 ms가 지나면 끝. 선생님이 멈추면 같이 멈춘다 */
-  const ok = $('#mOk'); if(!ok) return Promise.resolve(); if(SKIP) ms = Math.min(ms, 1200);
+  const ok = $('#mOk'); if(!ok) return Promise.resolve(); if(TUTO) return new Promise(r => { ok.onclick = r; }); /* 튜토리얼에서는 저절로 닫히지 않는다 */ if(SKIP) ms = Math.min(ms, 1200);
   return new Promise(res => { const row = ok.parentNode; row.classList.add('autoRow'); let left = ms, last = performance.now(), done = false, pin = false;
     const bar = document.createElement('span'); bar.className = 'autoBar'; bar.innerHTML = '<i></i>'; const pb = document.createElement('button'); pb.className = 'btn pinBtn'; pb.textContent = '📌 더 읽기';
     row.insertBefore(bar, ok); row.insertBefore(pb, ok); const fin = () => { if(done) return; done = true; clearInterval(iv); ttDone(); res(); };
@@ -4135,6 +4241,86 @@ function makeXlsx(head, rows, widths, sheetName){
     {name:'xl/worksheets/sheet1.xml', data: X + '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>' + cols + '<sheetData>' + x.join('') + '</sheetData></worksheet>'}
   ]);
 }
+/* ================= 📖 튜토리얼: 진짜 화면에서 직접 눌러 보며 배운다 (약 2분) =================
+   연습용 박씨네로 1대를 조금 걸어 본다. 진짜 게임의 판(G)과는 따로 움직이고 아무것도 저장하지 않는다.
+   컴퓨터와 연습하기: 늘 나온다 · 교사 방: 방을 만들 때 고른 대로(weights._tut) · 오른쪽 위 단추로 건너뛸 수 있다. */
+const TUT_MAX = 170; /* 모둠 대결에서 튜토리얼에 쓸 수 있는 가장 긴 시간(초) */
+const GUIDE = {}; ['hello', 'point', 'cheer'].forEach(k => findImg('guide_' + k).then(u => { if(u) GUIDE[k] = u; }));
+const tutOn = () => !ROOM || !!(ROOM.weights && ROOM.weights._tut);
+const tutKey = () => ROOM ? 'sd_tut_' + ROOM.code : '';
+const needTut = () => tutOn() && !(ROOM && ls.get(tutKey(), 0)) && !/[?&]notut=1/.test(location.search);
+let TUT_RUN = 0;
+async function tutorial(maxSec){
+  const id = ++TUT_RUN, keep = {G, on:NET.on, SKIP, FAST, VIEW}; NET.on = false; SKIP = false; FAST = false; TUTO = true; document.body.classList.add('tut');
+  const co = document.createElement('div'); co.id = 'coach'; co.innerHTML = '<div class="cSpot"></div><div class="cBox card"><div class="cGuide"></div><div class="cTxt"><div class="cNo"></div><h3></h3><div class="cHtml"></div><div class="cBtn"></div></div></div><button class="btn cSkip">튜토리얼 건너뛰기 ⏭</button>'; document.body.appendChild(co);
+  const $c = q => co.querySelector(q), spot = $c('.cSpot'), box = $c('.cBox'); let target = null, live = true, no = 0, seen = null; const TOTAL = 13;
+  const place = () => { if(!live) return; const e = target && document.querySelector(target), r = e && e.getBoundingClientRect(); const on = !!(r && r.width); spot.classList.toggle('on', on);
+    if(on){ const p = 8, x = Math.max(2, r.left - p), y = Math.max(2, r.top - p); spot.style.left = x + 'px'; spot.style.top = y + 'px'; spot.style.width = Math.min(innerWidth - 2, r.right + p) - x + 'px'; spot.style.height = Math.min(innerHeight - 2, r.bottom + p) - y + 'px'; }
+    const strip = co.classList.contains('strip'), big = on && r.height > innerHeight * .55, side = !strip && big && r.width < innerWidth * .78;
+    co.classList.toggle('top', !strip && on && !big && r.top + r.height / 2 > innerHeight * .52); co.classList.toggle('mid', !strip && !on); co.classList.toggle('side', side);
+    const free = side ? innerWidth - r.right - 30 : 0; box.style.width = free > 270 && innerWidth > 600 ? Math.min(400, free) + 'px' : '';
+    if(strip && e && e !== seen){ seen = e; const mb = $('#mBox'); if(mb && mb.scrollHeight > mb.clientHeight + 4 && r.bottom > mb.getBoundingClientRect().bottom - 6) mb.scrollTop = mb.scrollHeight; } };
+  const iv = setInterval(place, 80);
+  const ok = v => { if(id !== TUT_RUN || !live) throw new Error('tut-stop'); return v; };
+  /* 말풍선. act가 있으면 그 약속(사람이 직접 누르는 일)이 끝날 때까지, 없으면 [다음]을 누를 때까지 */
+  const say = async o => { ok(); no++; target = o.at || null; co.classList.toggle('act', !!o.act); co.classList.toggle('strip', !!o.strip); const g = GUIDE[o.g || 'point'] || GUIDE.hello;
+    $c('.cGuide').innerHTML = g ? '<img src="' + g + '" alt="">' : '<img class="sub" data-name="piece_3" alt=""><small>이야기꾼</small>'; loadPics($c('.cGuide')); $c('.cNo').innerHTML = Array.from({length:TOTAL}, (_, i) => '<i class="' + (i < no ? 'on' : '') + '"></i>').join('');
+    $c('h3').innerHTML = o.t; $c('.cHtml').innerHTML = o.h || ''; $c('.cBtn').innerHTML = o.act ? '<span class="cDo">👉 ' + (o.todo || '직접 눌러 보세요') + '</span>' : '<button class="btn" id="cNext">' + (o.btn || '다음 →') + '</button>'; place(); box.classList.remove('pop'); void box.offsetWidth; box.classList.add('pop');
+    if(o.act) await o.act(); else await new Promise(r => { $c('#cNext').onclick = () => { sPage(); r(); }; }); ok(); };
+  const hide = () => { target = null; co.classList.add('idle'); }, unhide = () => co.classList.remove('idle');
+  const walk = async (P, to, ms) => { while(P.pos < to){ P.pos++; renderTokens(); sTick(); const t = $('#sp' + P.pos); if(t && innerWidth <= 980) t.scrollIntoView({block:'center'}); await sleep(ms || 300); ok(); } };
+  const script = async () => {
+    G = newGame(['park', 'dolsoe', 'lee', 'jeong'].map(k => CARDS.find(c => c.id === k)), R, 'dice'); G.mode = 'solo'; G.demo = true; G.cur = 0; G.turnNo = 0; G.logs = [];
+    G.players.forEach((P, k) => { P.human = k === 0; P.ai = k > 0; P.ready = true; P.who = {sid:'', name:k ? '컴퓨터' : '나'}; }); const P = G.players[0];
+    show('game'); buildBoard(); VIEW = 'one'; drawBoard(); gameChrome(); $('#roomTag').textContent = '튜토리얼 · 연습용 박씨네'; $('#log').innerHTML = ''; renderTokens(); renderSide(); setBanner('none', P); $('#throwBtn').textContent = '🎲 주사위 던지기'; sGong(); await sleep(500); ok();
+    await say({g:'hello', t:'어서 오세요! 나는 이야기꾼입니다', h:'조선 후기에 태어난 우리 집안을 <b>4대 동안</b> 일으키는 게임이에요. 연습용 <b>박씨네</b>로 함께 걸어 봅시다.'});
+    await say({at:'#board .zRow', t:'인생길은 아래에서 위로!', h:'<b>출발 1690</b>에서 시작해 구불구불한 길을 올라갑니다. 한 대를 다 걸으면 <b>사다리</b>를 타고 다음 대로 올라가요.'});
+    await say({at:'#pList > :first-child', t:'여기가 우리 집 형편', h:'🪙 돈, 🍚 곡식, 🌾 땅, 그리고 <b>신분</b>이 보여요. 맨 아래 🎯 <b>목표</b>를 이루면 30점!'});
+    /* 주사위 */
+    const tb = $('#throwBtn');
+    await say({at:'#throwBtn', t:'주사위를 던져 봅시다', h:'나온 수만큼 말이 움직입니다.', todo:'[주사위 던지기]를 누르세요', act:() => new Promise(r => { tb.disabled = false; tb.onclick = () => { tb.disabled = true; r(); }; })});
+    hide(); await animDice(3); ok(); pathPreview(0, 3); await sleep(500); ok(); await walk(P, 1, 450); { const pay = passSpace(G, P, 1); P.rolls = []; floatMoney(P, pay.sum); renderSide(); floatMoney(P, pay.sum); } await sleep(700); unhide();
+    await say({at:'#sp1', t:'장날, 돈이 들어왔어요!', h:'<b>「지나쳐도 적용」</b> 딱지가 있는 칸은 지나가기만 해도 일이 생겨요. 딱지가 없는 칸은 <b>딱 멈춰야</b> 합니다.'});
+    hide(); await walk(P, 2, 350); unhide();
+    await say({strip:1, at:'#mBox .tagH', t:'⛔ 역사 칸: 실제로 있었던 사건', h:'<span class="tagH">📜 실제 역사</span>는 진짜 있었던 일, <span class="tagR">🎲 게임 규칙</span>은 게임을 위해 정한 것입니다.', todo:'다 읽고 [계속]을 누르세요', act:() => cardFlow(P, landCard(G, P, false))});
+    hide(); await walk(P, 3, 350); pathPreview(0, 0); unhide();
+    await say({strip:1, at:'#mBox .opts', t:'🔀 갈림길: 어느 길로 갈까?', h:'인생에는 고를 일이 많아요. 우리 집에 맞는 길을 고르세요.', todo:'하나를 고르고 [계속]을 누르세요', act:() => laneFlow(P, 3)});
+    /* 룰렛 */
+    hide(); await walk(P, 9, 170); unhide();
+    await say({strip:1, at:'#rlBtn', t:'🎡 룰렛이 운명을 정합니다', h:'추수 날씨, 과거 시험, 족보 사기는 룰렛으로 정해요. 칸이 넓을수록 잘 나옵니다.', todo:'[룰렛 돌리기]를 누르세요', act:async () => { co.classList.add('spin'); await weatherModal(P, {weather:true, w:'good', monae:P.monae, title:'🌦 추수 날씨 룰렛'}); co.classList.remove('spin'); closeModal(); P.grain += P.monae ? 3 : 2; renderSide(); renderTokens(); }});
+    /* 대 잇기 */
+    hide(); await walk(P, 17, 170); unhide();
+    await say({at:'#sp17', t:'🕯 대 잇기', h:'늙은 가장이 <b>세금</b>을 내고, <b>자식</b>이 다음 가장이 됩니다. 세금이 모자라면 땅과 집이 팔려요. 혼인 칸에서 꼭 가정을 이루세요!'});
+    hide(); sFanfare(false); P.gen = 2; P.pos = 18; VGO = -1; drawBoard(); renderTokens(); renderSide(); await sleep(900); ok(); unhide();
+    { const mb = $('#mapBar'); if(mb && innerWidth <= 980) mb.scrollIntoView({block:'start'}); }
+    await say({g:'cheer', at:'#mapBar', t:'사다리를 타고 2대로!', h:'이렇게 <b>4대</b>를 걸어 <b>1858년</b>에 도착합니다. 네 집이 한 대를 끝낼 때마다 <b>중간 발표</b>도 있어요.'});
+    await say({t:'🪜 신분의 사다리를 오르자', h:'<div class="cLad">' + RUNGS.slice().reverse().map(([r, n], i) => '<span style="--i:' + i + '">' + n + '</span>').join('') + '</div><p>돈으로 <b>공명첩</b>과 <b>족보</b>를 사고, 공부해서 <b>과거</b>를 보고, 이웃의 <b>인정</b>을 쌓으면 올라갑니다.</p>'});
+    await say({t:'🏆 1858년, 누가 1등일까?', h:'<div class="cSum"><span>💰 재산</span>+<span>🙇 인정</span>+<span>🪜 사다리</span>+<span>🎯 목표 30점</span></div><p>돈만 많다고 1등이 아니에요. 막히면 위쪽 <b>❓ 도움말</b>을 누르고, 판의 <b>칸</b>을 눌러 미리 볼 수 있습니다.</p>'});
+    await say({g:'cheer', t:'준비 끝! 이제 진짜 집안을 만나러 갑시다', h:'태어날 집안은 <b>고를 수 없어요.</b> 노비일 수도, 양반일 수도 있습니다.', btn:'집안 카드 보기 →'});
+  };
+  const quit = new Promise(r => { $c('.cSkip').onclick = () => r('skip'); if(maxSec) setTimeout(() => r('time'), Math.max(5, maxSec) * 1000); });
+  let how = 'done'; try{ how = await Promise.race([script().then(() => 'done', e => { if(e.message !== 'tut-stop') console.error(e); return 'stop'; }), quit]); } finally {
+    live = false; TUT_RUN++; clearInterval(iv); co.remove(); closeModal(); hideTip(); modalCB = null; pathPreview(0, 0); document.body.classList.remove('tut'); TUTO = false; teachBar('');
+    G = keep.G; NET.on = keep.on; SKIP = keep.SKIP; FAST = keep.FAST; VIEW = keep.VIEW; TAUGHT = {}; if(ROOM) ls.set(tutKey(), 1); }
+  if(how === 'time') toast('⏱ 튜토리얼 시간이 끝났어요. 이제 집안 카드를 읽어 봅시다.');
+  return how;
+}
+/* ================= 🖼 게임 소개 포스터: 첫 화면의 [게임 방법 보기] ================= */
+const POSTERS = [1, 2, 3].map(n => '게임 소개 포스터(' + n + ').png');
+function openPosters(){
+  let k = 0; const ov = document.createElement('div'); ov.id = 'posterOv'; ov.innerHTML = '<div class="pvBox"><button class="pvB pvX" aria-label="닫기">✕</button><button class="pvB pvL" aria-label="앞 장">‹</button><div class="pvScroll"><img alt=""></div><div class="pvHint">옆으로 밀어서 보세요 ↔</div><div class="pvAlt hidden">' + $('#howTxt').innerHTML + '</div><button class="pvB pvR" aria-label="다음 장">›</button><div class="pvDots"></div></div>'; document.body.appendChild(ov);
+  const im = ov.querySelector('img'), alt = ov.querySelector('.pvAlt'); const close = () => { ov.remove(); removeEventListener('keydown', key); };
+  const draw = () => { im.classList.remove('hidden'); alt.classList.add('hidden'); im.dataset.t = 0; im.src = encodeURI(POSTERS[k]); ov.querySelector('.pvScroll').scrollLeft = 0; im.alt = '게임 소개 포스터 ' + (k + 1); ov.querySelector('.pvL').disabled = k === 0; ov.querySelector('.pvR').disabled = k === POSTERS.length - 1; ov.querySelector('.pvDots').innerHTML = POSTERS.map((_, i) => '<button data-i="' + i + '" class="' + (i === k ? 'on' : '') + '" aria-label="' + (i + 1) + '장"></button>').join(''); ov.querySelectorAll('.pvDots button').forEach(b => b.onclick = () => { k = +b.dataset.i; draw(); }); };
+  im.onerror = () => { if(im.dataset.t === '0'){ im.dataset.t = 1; im.src = encodeURI('img/' + POSTERS[k]); return; } im.classList.add('hidden'); alt.classList.remove('hidden'); }; /* 그림 파일이 없으면 글로 보여 준다 */
+  const go = d => { const n = clamp(k + d, 0, POSTERS.length - 1); if(n !== k){ k = n; sPage(); draw(); } }, key = e => { if(e.key === 'Escape') close(); if(e.key === 'ArrowRight') go(1); if(e.key === 'ArrowLeft') go(-1); }; addEventListener('keydown', key);
+  ov.querySelector('.pvL').onclick = () => go(-1); ov.querySelector('.pvR').onclick = () => go(1); ov.querySelector('.pvX').onclick = close; ov.onclick = e => { if(e.target === ov) close(); };
+  let x0 = null; ov.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, {passive:true}); ov.addEventListener('touchend', e => { if(x0 === null) return; const d = e.changedTouches[0].clientX - x0; x0 = null; if(Math.abs(d) > 45 && innerWidth > innerHeight) go(d < 0 ? 1 : -1); }); draw();
+}
+$('#howBtn').onclick = openPosters;
+/* ================= ▶ 가이드 영상: index.html 맨 위에 적은 유튜브 주소를 새 창으로 연다. 주소가 없으면 단추도 없다 ================= */
+function vidUrl(k){ const u = String((window.GUIDE_VIDEO || {})[k] || '').trim(); return /^https:\/\/([a-z]+\.)?(youtube\.com|youtu\.be)\//.test(u) ? u : ''; }
+function openVid(k){ window.open(vidUrl(k), '_blank', 'noopener'); }
+if(vidUrl('학생용')){ $('#vidBtn').classList.remove('hidden'); $('#vidBtn').onclick = () => openVid('학생용'); }
 /* ============ 저장소: 토론 광장·기울어진 저울과 같은 Firebase 프로젝트·규칙을 그대로 씀 (경로 tg/방코드) ============
    방 코드는 'SD'로 시작해 다른 게임 방과 겹치지 않음. 연결이 안 되면 '체험 모드'(이 브라우저 안에서만) */
 const FIREBASE = {
@@ -4218,7 +4404,7 @@ $('#practiceBtn').onclick = () => { audioOn(); ROOM = null; formMsg(''); setupSc
 $('#startBtn').onclick = async () => {
   if(starting) return; audioOn();
   const room = $('#inRoom').value.trim().toUpperCase();
-  if(!room){ formMsg('선생님이 알려 준 방 코드를 입력하세요. (혼자 해 보려면 [연습하기])'); $('#inRoom').focus(); return; }
+  if(!room){ formMsg('선생님이 알려 준 방 코드를 입력하세요. (혼자 해 보려면 [컴퓨터와 연습하기])'); $('#inRoom').focus(); return; }
   starting = true; formMsg(''); $('#startBtn').textContent = '방을 확인하는 중…';
   try{
     await getDB();
@@ -4311,13 +4497,17 @@ function onNetPlayers(){
       if(G.feed && G.feed !== NS.lastFeed){ NS.lastFeed = G.feed; toast(G.feed); }
       if(old) G.players.forEach((P, k) => { if(old[k] !== P.pos){ const t = $('#sp' + P.pos); if(t){ t.classList.add('flash'); setTimeout(() => t.classList.remove('flash'), 900); } } }); }
   }
-  if(G && !NS.shown){ NS.shown = true;
+  if(G && !NS.shown){ NS.shown = true; const tw = tutOn() ? TUT_MAX : 0; /* 튜토리얼이 있는 방은 카드 읽기 시간을 그만큼 늦춘다 */
     const enter = async intro => { show('game'); buildBoard(); gameChrome(); renderTokens(); renderSide(); $('#log').innerHTML = (G.logs || []).map(x => '<p>' + fmt(x) + '</p>').join(''); if(intro){ await tour(); renderTokens(); renderSide(); } NS.board = true; netTick(); };
     /* 이미 시작한 판에 다시 들어오면(새로 고침·재접속) 집안 카드 읽기 시간 없이 바로 판으로 */
-    const el = G.t0 ? (Date.now() - G.t0) / 1000 : 0; const left = Math.ceil(CARD_SEC - el);
+    const el = G.t0 ? (Date.now() - G.t0) / 1000 : 0; const left = Math.ceil(CARD_SEC + tw - el);
     const started = (G.turnNo || 0) > 0 || G.players.some(P => P.ready || P.pos > 0) || left <= 0;
     if(started){ enter(); toast('진행 중인 판으로 다시 들어왔어요.'); return; }
-    showCards(() => enter(true), left); /* 읽기 시간 도중에 다시 들어오면 남은 시간만 */ const gb = $('#goGame'); if(gb) gb.textContent = gName(NS.gid) + ' 판으로 →'; return; }
+    const cards = () => { const l = Math.max(5, Math.ceil(CARD_SEC + tw - (G.t0 ? (Date.now() - G.t0) / 1000 : 0))); let tell = 0; const all = () => (LOBBY_PS[UID] || {}).status !== 'tutok' && ++tell % 4 === 0 && DB.updatePlayer(ROOM.code, UID, {status:'tutok', seenAt:Date.now()}).catch(() => {}); const ok4 = () => NS.mem.every(u => (LOBBY_PS[u] || {}).status === 'tutok' || ((RDOC && RDOC.away) || {})[u]);
+      showCards(() => enter(true), l, tw ? () => { all(); return ok4() ? CARD_SEC : 0; } : null); /* 읽기 시간 도중에 다시 들어오면 남은 시간만 */ const gb = $('#goGame'); if(gb) gb.textContent = gName(NS.gid) + ' 판으로 →'; };
+    if(tw){ const fin = async () => { try{ await DB.updatePlayer(ROOM.code, UID, {status:'tutok', seenAt:Date.now()}); }catch(e){} const b = bestState(); if(b && b.gseq > NS.seq){ NS.seq = b.gseq; loadG(b.gs); } if(G.turnNo > 0 || G.players.some(P => P.pos > 0)) enter(); else cards(); };
+      if(needTut()) tutorial(TUT_MAX - el).then(fin); else fin(); }
+    else cards(); return; }
   netTick();
 }
 async function netTick(){
@@ -4378,12 +4568,13 @@ function tcShell(inner){ $('#tcInner').innerHTML = '<div class="tcHead"><h2 clas
   $('#tcBack').onclick = () => { tcUnwatch(); show('title'); }; }
 let TSET = null;
 async function tcHome(){
-  const w = ls.get('sd_weights3', DEFAULT_W); TSET = Object.assign({mode:'solo', move:'dice', gsize:4}, ls.get('sd_tset', {}));
+  const w = ls.get('sd_weights3', DEFAULT_W); TSET = Object.assign({mode:'solo', move:'dice', gsize:4, tut:'on'}, ls.get('sd_tset', {}));
   const seg = (id, key, opts) => '<div class="seg tset" id="' + id + '">' + opts.map(([v, n, d]) => '<button data-k="' + key + '" data-v="' + v + '"' + (String(TSET[key]) === String(v) ? ' class="on"' : '') + '>' + n + (d ? '<small>' + d + '</small>' : '') + '</button>').join('') + '</div>';
-  tcShell('<div class="panel navyCard" style="margin-top:16px"><p class="sub" id="tcConn">서버에 연결하는 중…</p>'
+  tcShell('<div class="panel navyCard" style="margin-top:16px">' + (vidUrl('교사용') ? '<button class="howBtn vidT" id="vidT" style="float:right">▶ 교사용 가이드 영상</button>' : '') + '<p class="sub" id="tcConn">서버에 연결하는 중…</p>'
     + '<h3>1. 게임 방식</h3>' + seg('sMode', 'mode', [['solo', '🤖 개인 대결', '학생 1명 + 컴퓨터 3집'], ['group', '👥 모둠별 대결', '접속한 학생을 섞어 모둠으로, 각자 기기로 함께'], ['choice', '🙋 학생에게 선택권', '학생이 컴퓨터/모둠 중 고르고, 모둠을 고른 학생끼리만 섞기']])
     + '<div id="gsizeBox"><h3>모둠 인원</h3>' + seg('sSize', 'gsize', [[3, '3명'], [4, '4명'], [5, '5명']]) + '</div>'
-    + '<div class="row" style="justify-content:flex-start;margin-top:12px"><input id="memoIn" maxlength="20" placeholder="방 이름(선택) 예: 3학년 2반" style="padding:12px 14px;border-radius:999px;border:1px solid var(--line);background:#fffaf0;color:var(--cream);font-size:15px;font-family:inherit;min-width:220px"><button class="big primary" id="newRoom">새 방 만들기</button></div>'
+    + '<h3>2. 튜토리얼</h3>' + seg('sTut', 'tut', [['on', '📖 튜토리얼 포함', '시작하기 전에 학생마다 약 2분 동안 직접 눌러 보며 방법을 배운다'], ['off', '⏩ 튜토리얼 없이', '이미 해 본 반이라면 바로 집안 카드부터']])
+    + '<h3>3. 방 만들기</h3><div class="row" style="justify-content:flex-start;margin-top:12px"><input id="memoIn" maxlength="20" placeholder="방 이름(선택) 예: 3학년 2반" style="padding:12px 14px;border-radius:999px;border:1px solid var(--line);background:#fffaf0;color:var(--cream);font-size:15px;font-family:inherit;min-width:220px"><button class="big primary" id="newRoom">새 방 만들기</button></div>'
     + '<details class="more"><summary>집안 카드 비율 바꾸기</summary><p class="sub">숫자가 클수록 그 집안이 자주 나와요 (0이면 안 나옴, 한 판에 같은 집안은 한 번만). 기본값: ' + CARDS.map(c => c.fam + ' ' + DEFAULT_W[c.id]).join(' · ') + ' (시뮬레이션으로 맞춘 수업용 비율)</p><div class="wtGrid">'
     + CARDS.map(c => '<label>' + esc(c.fam) + ' <small style="color:var(--muted)">' + esc(ST[c.st].n) + '</small><input type="number" min="0" max="9" data-id="' + c.id + '" value="' + (w[c.id] != null ? w[c.id] : c.w) + '"></label>').join('') + '</div></details>'
     + '<h3 style="margin-top:16px">이 기기에서 만든 방</h3><div class="roomList" id="roomList"></div></div>');
@@ -4391,14 +4582,14 @@ async function tcHome(){
   document.querySelectorAll('.tset button').forEach(b => b.onclick = () => { TSET[b.dataset.k] = b.dataset.k === 'gsize' ? +b.dataset.v : b.dataset.v; ls.set('sd_tset', TSET); sync(); }); sync();
   const rl = myRooms(); $('#roomList').innerHTML = rl.length ? rl.slice().reverse().map(r => '<button data-c="' + esc(r.code) + '">' + esc(r.code) + '<small>' + esc(nowStr(r.at)) + (r.memo ? ' · ' + esc(r.memo) : '') + (r.mode ? ' · ' + esc(MODE_N[r.mode] || '') : '') + '</small></button>').join('') : '<p class="sub">아직 만든 방이 없습니다.</p>';
   document.querySelectorAll('#roomList button').forEach(b => b.onclick = () => tcRoom(b.dataset.c));
-  $('#newRoom').onclick = tcNewRoom;
+  $('#newRoom').onclick = tcNewRoom; if($('#vidT')) $('#vidT').onclick = () => openVid('교사용');
   await getDB(); const c = $('#tcConn'); if(c) c.textContent = DB.mock ? '체험 모드입니다(이 브라우저 안에서만 저장). 실제 수업에서는 인터넷에 연결된 상태로 여세요.' : '서버에 연결되었습니다. 반마다 새 방을 만들면 결과를 반별로 볼 수 있어요.';
 }
 async function tcNewRoom(){
   await getDB();
   const memo = (($('#memoIn') && $('#memoIn').value) || '').trim().slice(0, 20);
   const weights = {}; document.querySelectorAll('.wtGrid input').forEach(i => { weights[i.dataset.id] = clamp(Math.round(+i.value || 0), 0, 9); });
-  ls.set('sd_weights3', weights);
+  ls.set('sd_weights3', Object.assign({}, weights)); weights._tut = TSET.tut === 'off' ? 0 : 1; /* 튜토리얼 포함 여부는 이미 쓰던 weights에 함께 담는다(서버 규칙을 바꾸지 않으려고) */
   let code = ''; for(let k = 0; k < 6; k++){ code = 'SD' + Array.from({length:4}, () => CODE_CH[Math.floor(Math.random() * CODE_CH.length)]).join(''); if(!(await DB.getRoom(code))) break; }
   try{ await DB.createRoom(code, {hostUid:UID, kind:KIND, title:'사다리를 오르는 사람들(주제 10)', memo, weights, mode:TSET.mode, move:TSET.move, gsize:TSET.gsize, createdAt:Date.now()}); }
   catch(e){ console.error(e); toast('방을 만들지 못했어요. 인터넷 연결을 확인해 주세요.'); return; }
@@ -4410,7 +4601,7 @@ async function tcRoom(code){
   const doc = await DB.getRoom(code); if(!doc){ toast('이 방을 찾을 수 없어요.'); return; } TDOC = doc;
   const link = location.origin + location.pathname + '?room=' + code; const grp = doc.mode === 'group' || doc.mode === 'choice';
   tcShell('<div class="tcGrid"><div class="panel navyCard"><p class="kicker">방 코드</p><div class="codeBig goldText">' + esc(code) + '</div><div class="qr" id="qr"></div><p class="linkTxt">' + esc(link) + '</p>'
-    + '<p class="sub">' + esc(MODE_N[doc.mode || 'solo']) + (grp ? ' · 모둠 ' + (doc.gsize || 4) + '명' : '') + ' · 🎲 주사위</p>'
+    + '<p class="sub">' + esc(MODE_N[doc.mode || 'solo']) + (grp ? ' · 모둠 ' + (doc.gsize || 4) + '명' : '') + ' · 🎲 주사위 · ' + (doc.weights && doc.weights._tut ? '📖 튜토리얼 포함' : '튜토리얼 없음') + '</p>'
     + '<div class="tcBtns" style="margin-top:10px"><button class="chip" id="copyLink">링크 복사</button><button class="chip" id="otherRoom">다른 방</button></div></div>'
     + '<div class="panel navyCard"><h3>우리 반 호적 <small style="font-size:13px;color:var(--muted);font-weight:400">학생 한 명 한 명의 최근 결과</small></h3><div class="chart" id="chart"></div><div class="tcRow2" style="margin-top:12px"><div><h3 style="font-size:16px">신분을 바꾼 방법</h3><div class="rankList" id="methList"></div></div><div><h3 style="font-size:16px">엔딩</h3><div class="rankList" id="endList"></div></div></div></div></div>'
     + (grp ? '<div class="panel navyCard" id="grpPanel"></div>' : '')
@@ -4510,7 +4701,7 @@ function chartSVG(done){
     + '<tr><td>끝난 뒤</td>' + b.map(v => '<td>' + v + '명<br><small>' + Math.round(v / n * 100) + '%</small></td>').join('') + '</tr></tbody></table></div>'
     + '<p class="sub" style="margin-top:6px">게임을 끝낸 학생 ' + done.length + '명 (컴퓨터 이웃은 빼고 셈). 목표를 이룬 학생 ' + done.filter(p => p.goalOk).length + '명. 토의: 양반이 늘어난 가장 큰 계기는? 호적상 양반은 정말 대접이 달라졌나?</p>' + REAL_HTML;
 }
-const ST_TXT = {lobby:'모둠 대기', choosing:'고르는 중', netplay:'모둠 게임 중', solo:'컴퓨터와 하는 중', playing:'하는 중'};
+const ST_TXT = {lobby:'모둠 대기', choosing:'고르는 중', netplay:'모둠 게임 중', tutok:'집안 카드 읽는 중', solo:'컴퓨터와 하는 중', playing:'하는 중'};
 const modeTxt = p => p.mode ? (p.mode === 'net' ? '모둠 대결' : '컴퓨터 3집') : '';
 function renderPlayers(){
   const ps = sortedPlayers(); const b = $('#pBody'); if(!b) return;
